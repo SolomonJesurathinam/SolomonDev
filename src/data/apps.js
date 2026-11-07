@@ -429,5 +429,89 @@ Since no user data is stored on external servers, there is no remote cloud data 
 If you have any questions or concerns regarding this Privacy Policy or data practices, please reach out to us at:
 **solomon.jesurathinam@gmail.com**
     `
+  },
+  {
+    id: "wend",
+    name: "Wend",
+    packageId: "com.solomonj.wend",
+    category: "Education",
+    shortDesc: "A minimalist word path puzzle game. Connect letters along tactile winding paths, navigate maze obstacles, and solve brain-teasing levels.",
+    longDesc: `Wend is an engaging word path puzzle and brain game designed for casual players and word puzzle enthusiasts alike. Your goal is to trace letter paths across grid boards, navigate around central obstacle walls, and discover hidden words to solve each handcrafted challenge.
+
+Featuring clean tactile visuals, gentle haptic vibration feedback, 100 progressive campaign levels across 4 chapters, daily puzzle challenges, and strategic booster powers (Spark, Scan, Reveal), Wend stores all of your progress, stars, and coin balances strictly locally on your device for a 100% private, offline-first experience.`,
+    features: [
+      "Tactile Word Paths: Drag and connect adjacent letter tiles to discover hidden words",
+      "100 Handcrafted Campaign Levels: Progress through Apprentice, Decryption, Master, and Grandmaster chapters",
+      "Tactical Power-Ups: Use Spark (letter flash), Scan (ghost trail sweep), and Reveal boosters",
+      "Daily Challenge Mode: Solve fresh daily puzzles and build your monthly trophy streak",
+      "Haptic Tactile Feedback: Enjoy subtle tactile vibration cues when dragging and completing words",
+      "100% Privacy-First & Offline: Game progress and settings are stored locally on your device with zero tracking"
+    ],
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.solomonj.wend",
+    badgeType: "badge-education",
+    iconName: "Gamepad2",
+    privacyPolicy: `
+# Privacy Policy for Wend
+
+**Last Updated:** November 7, 2026
+
+At **Solomon Dev**, we care deeply about your privacy. This Privacy Policy describes how the **Wend: Word Path Puzzle** mobile application handles user data.
+
+---
+
+## 1. Overview of Data Practices
+The Wend application is designed with a strict privacy-first approach. We do **not** collect, store, or transmit any personal identifiable information (PII) such as your real name, email address, phone number, contact list, device location, or sensitive personal data.
+
+All user-generated game progress—such as completed levels, stars earned (1–3 stars), coin balance, hint booster inventories (Spark, Scan, Reveal), daily puzzle streaks, sound/music settings, and haptic vibration preferences—is stored **entirely locally on your device** via secure local sandbox storage (\`SharedPreferences\`) and is **never** sent to or stored on external servers.
+
+---
+
+## 2. Device Permissions & System Usage
+To deliver smooth, responsive word puzzle gameplay and features, the application utilizes the following device capabilities and permissions:
+
+* **Internet Access (\`android.permission.INTERNET\`):** Used exclusively to fetch and display advertisements provided by Google AdMob (banner ads, interstitial level-transition ads, and rewarded hint videos). No personal gameplay data or personal information is transmitted by our application.
+* **Access Network State (\`android.permission.ACCESS_NETWORK_STATE\`):** Allows the app to check whether an active internet connection is available before attempting to request banner, interstitial, or rewarded advertisements from Google AdMob.
+* **Google Advertising ID (\`com.google.android.gms.permission.AD_ID\`):** Required on Android 13+ (API level 33+) by Google AdMob to deliver non-personalized or personalized ads, detect and prevent ad fraud, and apply frequency capping.
+* **Haptic Vibration (\`android.permission.VIBRATE\`):** Provides gentle tactile feedback during gameplay when dragging paths across letter tiles, spelling valid words, completing puzzles, or encountering invalid paths. Can be toggled off at any time in the in-game settings menu.
+* **Wake Lock (\`android.permission.WAKE_LOCK\`):** Used by the Google Mobile Ads SDK to prevent the device screen from sleeping unexpectedly during rewarded video ad playback.
+* **Local App Sandbox Storage:** Used to store puzzle progress, campaign level stars, booster counts, and game configurations privately within the app's protected sandbox directory on your device. No sensitive external storage permissions (\`READ_EXTERNAL_STORAGE\` or \`WRITE_EXTERNAL_STORAGE\`) are requested or required.
+
+---
+
+## 3. Third-Party Services
+The application integrates with **Google AdMob (Google LLC)** to serve in-game advertisements (banners, interstitials, and optional rewarded videos for hints/lives). Google AdMob may collect and process device identifiers, Google Advertising IDs (AAID), and IP addresses to serve ads, combat fraud, and analyze ad metrics in compliance with Google's Privacy Policy.
+
+* **Google Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
+* **Google Ad Settings:** You can manage or opt out of personalized advertising at any time through your Android device settings under **Settings > Privacy > Ads**.
+
+---
+
+## 4. Children’s Privacy
+Wend is a family-friendly word puzzle game suitable for general audiences of all ages. We do not knowingly collect any personally identifiable information from children under the age of 13 (or under 16 in the European Economic Area). If you believe that a child has provided us with personal information, please contact us immediately, and we will take prompt action.
+
+---
+
+## 5. Data Deletion Policy & Instructions
+Because Wend **does not require account registration, login credentials, or cloud synchronization**, we do not maintain or store any of your personal gameplay data on remote servers or external databases.
+
+Since no user data is stored on external cloud servers, there is no remote cloud data to request deletion of.
+
+### How to delete your local data at any time:
+1. **Local App Progress & Settings:** You can permanently delete all local game progress, cleared levels, star ratings, coin balances, booster inventories, and preferences at any time by clearing the app's storage on your device: **Settings > Apps > Wend > Storage > Clear Storage / Clear Data** *(Alternatively, uninstalling the app permanently deletes all associated local data)*.
+2. **Advertising Identifiers:** You can reset or delete your device's advertising tracking identifier at any time via Android system settings: **Settings > Privacy > Ads > Reset / Delete Advertising ID**.
+
+---
+
+## 6. Changes to This Privacy Policy
+We may periodically update this Privacy Policy to reflect app updates, regulatory requirements, or service improvements. Any updates will be published with a revised "Last Updated" date.
+
+---
+
+## 7. Contact Us
+If you have any questions, feedback, or concerns regarding this Privacy Policy or our data practices, please reach out to us at:
+
+**Email:** [solomon.jesurathinam@gmail.com](mailto:solomon.jesurathinam@gmail.com)  
+**Developer:** Solomon Dev
+    `
   }
 ];

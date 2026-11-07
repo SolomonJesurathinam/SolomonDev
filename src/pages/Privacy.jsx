@@ -38,6 +38,14 @@ export default function Privacy() {
 
   const getAppSafetyFacts = (appId) => {
     switch (appId) {
+      case 'wend':
+      case 'zip':
+        return [
+          { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero PII' },
+          { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: '100% On-Device' },
+          { icon: <Key size={16} />, label: 'Permissions', value: 'Vibration & Network' },
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'AdMob Ads Only' }
+        ];
       case 'ipynb-viewer':
       case 'ipynb-viewer-pro':
         return [
@@ -70,66 +78,129 @@ export default function Privacy() {
     }
   };
 
-  // Simple Markdown Parser to render styled HTML elements
+  // Helper to format inline markdown (bold, links, code)
+  const renderFormattedText = (text) => {
+    if (!text) return null;
+    const regex = /(\[.*?\]\(.*?\)|\*\*.*?\*\*|`.*?`)/g;
+    const parts = text.split(regex);
+    return parts.map((part, i) => {
+      if (!part) return null;
+      if (part.startsWith('[') && part.includes('](') && part.endsWith(')')) {
+        const match = part.match(/^\[(.*?)\]\((.*?)\)$/);
+        if (match) {
+          const [, linkText, linkUrl] = match;
+          return (
+            <a key={i} href={linkUrl} target="_blank" rel="noopener noreferrer">
+              {linkText}
+            </a>
+          );
+        }
+      }
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={i}>{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith('`') && part.endsWith('`')) {
+        return <code key={i}>{part.slice(1, -1)}</code>;
+      }
+      return part;
+    });
+  };
+
+  // Markdown Parser to render styled HTML elements with list & heading support
   const renderMarkdown = (text) => {
     if (!text) return null;
     
-    let isInsideList = false;
+    let currentListType = null; // 'ul' | 'ol'
     const listBuffer = [];
     const elements = [];
+
+    const flushList = (keySuffix) => {
+      if (listBuffer.length > 0 && currentListType) {
+        if (currentListType === 'ul') {
+          elements.push(
+            <ul key={`ul-${keySuffix}`} style={{ marginBottom: '16px', paddingLeft: '20px' }}>
+              {[...listBuffer]}
+            </ul>
+          );
+        } else {
+          elements.push(
+            <ol key={`ol-${keySuffix}`} style={{ marginBottom: '16px', paddingLeft: '24px' }}>
+              {[...listBuffer]}
+            </ol>
+          );
+        }
+        listBuffer.length = 0;
+        currentListType = null;
+      }
+    };
 
     const lines = text.split('\n');
 
     lines.forEach((line, idx) => {
       const trimmedLine = line.trim();
 
-      // Handle list item consolidation
-      if (trimmedLine.startsWith('- ')) {
-        isInsideList = true;
+      // Handle horizontal rule
+      if (trimmedLine === '---' || trimmedLine === '***') {
+        flushList(idx);
+        elements.push(<hr key={`hr-${idx}`} />);
+        return;
+      }
+
+      // Handle unordered list items
+      if (trimmedLine.startsWith('- ') || trimmedLine.startsWith('* ')) {
+        if (currentListType && currentListType !== 'ul') {
+          flushList(idx);
+        }
+        currentListType = 'ul';
         const itemText = trimmedLine.substring(2);
-        const parts = itemText.split('**');
         listBuffer.push(
           <li key={`li-${idx}`}>
-            {parts.map((part, i) => i % 2 === 1 ? <strong key={i}>{part}</strong> : part)}
+            {renderFormattedText(itemText)}
           </li>
         );
         return;
-      } else if (isInsideList && !trimmedLine.startsWith('- ')) {
-        isInsideList = false;
-        elements.push(
-          <ul key={`ul-${idx}`} style={{ marginBottom: '16px', paddingLeft: '20px' }}>
-            {[...listBuffer]}
-          </ul>
-        );
-        listBuffer.length = 0; // Clear buffer
       }
+
+      // Handle ordered list items (e.g. "1. ", "2. ")
+      const olMatch = trimmedLine.match(/^(\d+)\.\s+(.*)$/);
+      if (olMatch) {
+        if (currentListType && currentListType !== 'ol') {
+          flushList(idx);
+        }
+        currentListType = 'ol';
+        const itemText = olMatch[2];
+        listBuffer.push(
+          <li key={`oli-${idx}`}>
+            {renderFormattedText(itemText)}
+          </li>
+        );
+        return;
+      }
+
+      // If not in a list item, flush any buffered list
+      flushList(idx);
 
       // Handle standard markdown headers and paragraphs
       if (trimmedLine.startsWith('# ')) {
-        elements.push(<h1 key={idx}>{trimmedLine.substring(2)}</h1>);
+        elements.push(<h1 key={idx}>{renderFormattedText(trimmedLine.substring(2))}</h1>);
+      } else if (trimmedLine.startsWith('## ')) {
+        elements.push(<h2 key={idx}>{renderFormattedText(trimmedLine.substring(3))}</h2>);
       } else if (trimmedLine.startsWith('### ')) {
-        elements.push(<h3 key={idx}>{trimmedLine.substring(4)}</h3>);
+        elements.push(<h3 key={idx}>{renderFormattedText(trimmedLine.substring(4))}</h3>);
       } else if (trimmedLine === '') {
-        if (lines[idx-1]?.trim() !== '') {
+        if (lines[idx - 1]?.trim() !== '') {
           elements.push(<div key={`br-${idx}`} style={{ height: '8px' }}></div>);
         }
       } else {
-        const parts = trimmedLine.split('**');
         elements.push(
           <p key={idx} style={{ marginBottom: '16px' }}>
-            {parts.map((part, i) => i % 2 === 1 ? <strong key={i}>{part}</strong> : part)}
+            {renderFormattedText(trimmedLine)}
           </p>
         );
       }
     });
 
-    if (listBuffer.length > 0) {
-      elements.push(
-        <ul key="ul-final" style={{ marginBottom: '16px', paddingLeft: '20px' }}>
-          {[...listBuffer]}
-        </ul>
-      );
-    }
+    flushList('final');
 
     return elements;
   };
