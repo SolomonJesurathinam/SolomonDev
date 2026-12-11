@@ -47,6 +47,12 @@ export default function Privacy() {
           { icon: <Globe size={16} />, label: 'Internet Use', value: 'AdMob Ads Only' }
         ];
       case 'ipynb-viewer':
+        return [
+          { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero PII • Ephemeral Cloud' },
+          { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: 'On-Device + Optional Cache' },
+          { icon: <Key size={16} />, label: 'Permissions', value: 'SAF Files & Network' },
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Offline-First • Optional Cloud & Ads' }
+        ];
       case 'ipynb-viewer-pro':
         return [
           { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero Collection' },

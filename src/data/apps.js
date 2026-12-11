@@ -4,18 +4,18 @@ export const apps = [
     name: "Ipynb Viewer",
     packageId: "com.solomonj.ipynbviewer",
     category: "Productivity",
-    shortDesc: "Open and view Jupyter Notebook (.ipynb) files directly on your mobile device.",
-    longDesc: `Ipynb Viewer is a lightweight and powerful tool for developers, data scientists, and students. It allows you to open, render, and view Jupyter Notebook (.ipynb) files directly on your phone or tablet.
+    shortDesc: "Offline-first Jupyter Notebook (.ipynb) & data science studio with Native rendering, 2D/3D Plotly charts, folder sync, and Dark/Light PDF exports.",
+    longDesc: `Ipynb Viewer 3.0 is a fast, offline-first Jupyter Notebook (.ipynb) and data science viewer for developers, researchers, and students on Android.
 
-The app renders notebooks using locally-cached HTML to protect your data privacy while offering fast performance. It also supports converting notebooks into PDF documents with custom styling and options (like page orientation) for quick sharing, reading, and documentation. You can open files directly from your local storage, file managers, or Google Drive (including Google Colab files).`,
+Read notebooks natively offline with Markdown, LaTeX math, Python & JSON syntax highlighting, interactive 2D/3D Plotly charts, Bokeh, Altair/Vega-Lite, and GeoJSON maps—plus switch seamlessly between Native, Web Core, Web Lite, and optional Cloud (JupyterLab / Reveal.js Slides) engines. Connect local or Google Drive folders, open GitHub or Google Colab URLs directly, hide code/outputs/markdown, enter distraction-free fullscreen, and export edge-to-edge Dark/Light PDFs, standalone HTML, extracted charts, clean stripped notebooks, or Python/Markdown files. Also supports .py, .md, .csv, .tsv, and .json companion files.`,
     features: [
-      "Open and view Jupyter Notebook (.ipynb) files on mobile or tablet",
-      "Local HTML rendering with multiple rendering modes supported",
-      "Convert Jupyter Notebooks (.ipynb) into high-quality PDFs",
-      "Customize PDF options (Portrait, Landscape, and other layout features)",
-      "Access and open notebooks from Google Drive and local storage",
-      "Experimental support for original Jupyter NbConversion rendering",
-      "Zoom controls and adjustable text scaling for clear readability"
+      "Offline Native Reader with Markdown, LaTeX math, Python/JSON highlighting, and offline 2D/3D Plotly charts",
+      "Support for Bokeh, Altair/Vega-Lite, GeoJSON maps, HTML5 Canvas, animated GIFs, SVGs, and legacy nbformat 3.0+",
+      "Multiple render engines: Native, Web Core, Web Lite, and optional Cloud (JupyterLab, Classic & Reveal.js Slides)",
+      "Hide Code, Hide Outputs, and Hide Markdown toggles across engines + Distraction-Free Fullscreen mode",
+      "Connect Local & Google Drive folders via Android SAF + open GitHub / Google Colab URLs directly",
+      "Export edge-to-edge Light/Dark PDFs, Standalone HTML, Extract All Charts, Strip Outputs (.ipynb), .py, and .md",
+      "Built-in companion viewers for .py, .md, .csv, .tsv, and .json files"
     ],
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.solomonj.ipynbviewer",
     badgeType: "badge-productivity",
@@ -23,25 +23,78 @@ The app renders notebooks using locally-cached HTML to protect your data privacy
     privacyPolicy: `
 # Privacy Policy for Ipynb Viewer
 
-**Last Updated:** June 11, 2026
+**Last Updated:** December 11, 2026
 
-At Solomon J, we care deeply about your privacy. This Privacy Policy describes how the **Ipynb Viewer** application handles data.
+At **Solomon Dev**, we care deeply about your privacy. This Privacy Policy explains how the **Ipynb Viewer** Android application (\`com.solomonj.ipynbviewer\`) handles your files, device data, and privacy preferences.
 
-### 1. Information Collection and Use
-Ipynb Viewer is designed to work fully offline and does not collect, store, or transmit any personal information, Jupyter notebooks, or files. All rendering, file reading, and PDF conversions happen completely on your device.
+---
 
-### 2. Device Permissions
-To function correctly, the app may request the following permissions:
-- **Read/Write Storage:** To open Jupyter Notebook (.ipynb) files stored on your device and to save converted PDF files.
+## 1. Overview of Data Practices
+Ipynb Viewer is built with an **offline-first, privacy-first architecture**. We do **not** require account registration, sign-in, or personal profiles, and we do **not** collect personally identifiable information (PII) such as your name, email address, phone number, contacts, or precise physical location.
 
-### 3. Third-Party Services
-The application may use Google Play Services which may collect information used to identify your device for analytics purposes.
+- **Local Offline Viewing (Default):** Opening, parsing, searching, rendering (Native, Web Core, and Web Lite engines), and exporting notebooks (PDF, HTML, Python, Markdown, Chart Extraction, and Strip Outputs) happen **100% locally on your device**.
+- **Local Offline Cache & Recents:** To ensure fast reopening and offline access, opened notebooks (up to 50 MB per file, 100 MB total cache) and reading preferences (theme, font size, recent list, starred notebooks, and scroll position) are stored privately inside the app's protected on-device sandbox directory.
 
-### 4. Data Safety
-We do not sell, trade, or transfer your data to outside parties. Since all processes occur locally, your files and intellectual property remain 100% yours and secure.
+---
 
-### 5. Contact Us
-If you have any questions or feedback regarding this Privacy Policy, feel free to contact us at: **solomon.jesurathinam@gmail.com**
+## 2. Optional Online Features & Ephemeral File Processing
+Certain optional features require an internet connection and are **only triggered when you explicitly choose to use them**:
+
+- **Optional Cloud Render (Ephemeral Processing):** If you explicitly select **Cloud Render** (JupyterLab, Classic, Reveal.js Slides, or Basic templates) and confirm the in-app privacy prompt, your selected \`.ipynb\` file (capped at 20 MB) is transmitted over encrypted **HTTPS** to our conversion service (\`soloyolo-ipynb-converter.hf.space\`) solely to convert the notebook into HTML using \`nbconvert\`. **This file data is processed strictly ephemerally in real time and is not stored permanently on our servers.** Once converted, the resulting HTML is returned to your device and cached locally for offline reuse.
+- **GitHub & Direct Notebook URLs:** When you paste a GitHub, Google Colab, or direct \`.ipynb\` URL, the app downloads the notebook directly over HTTPS to your device's private offline cache.
+- **Optional Online Chart & Map Assets:** Standard charts (including 2D/3D Plotly, HTML5 Canvas, PNG, JPEG, GIF, and SVG) render 100% offline. For specialized outputs that rely on external runtimes (such as Bokeh, Altair/Vega-Lite, or GeoJSON OpenStreetMap tiles via Leaflet), the viewer may load public CDN libraries or map tiles when online and falls back gracefully when offline.
+
+---
+
+## 3. Connected Folders, Google Drive & Device Permissions
+Ipynb Viewer requests only the minimum capabilities needed to work reliably on Android:
+
+* **Storage Access Framework (SAF) — Local & Google Drive Folders:** When you pick a single file or connect a Local or Google Drive folder, Android's system document picker grants the app read-only access strictly to the files or folders you select. We never scan unauthorized directories, never access your Google account credentials, and never upload your Google Drive files to our servers (unless you explicitly choose optional Cloud Render for a specific file).
+* **Legacy External Storage (\`WRITE_EXTERNAL_STORAGE\`, Android 9 and below only):** Used strictly on older Android versions (API 28 and below) to save exported PDF, HTML, Python, Markdown, clean \`.ipynb\`, or extracted chart files to your \`Documents/IpynbViewer\` folder. On Android 10+, exports use modern scoped storage (\`MediaStore\`) without broad storage permissions.
+* **Internet & Network State (\`INTERNET\`, \`ACCESS_NETWORK_STATE\`):** Used for optional Cloud Render, GitHub URL downloads, optional online chart/map libraries, Google Play Billing, and serving advertisements.
+* **Google Advertising ID (\`com.google.android.gms.permission.AD_ID\`):** Used on Android 13+ by advertising partners (subject to your consent in EEA/UK/Switzerland) to serve ads, prevent ad fraud, and apply frequency capping.
+
+---
+
+## 4. Advertising, Mediation, Consent & In-App Purchases
+To keep core offline notebook reading and basic Light PDF/Print exports free, the app displays advertisements (banners, home native/MREC, capped app-open ads, and optional rewarded ads for a 30-minute Studio Pass):
+
+- **Google AdMob (Google LLC)** and **Unity Ads (Unity Technologies)** (via AdMob Bidding mediation) may collect and process device identifiers, Google Advertising ID (AAID), IP address, and basic ad interaction/diagnostic signals to serve ads, measure performance, and prevent fraud.
+- **GDPR / EEA Consent (Google UMP):** Users in the European Economic Area (EEA), the UK, and Switzerland are presented with a Google-certified consent form before ads are requested. You can review or withdraw your consent anytime via **Settings > Ad Privacy Preferences** inside the app.
+- **Google Play Billing & In-App Review:** Optional one-time purchases (**Remove Ads Forever**) and optional in-app rating prompts are processed securely by **Google Play**. We never see or store your payment card or billing details.
+
+Review our third-party partners' privacy policies:
+* **Google Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
+* **Unity Ads Privacy Policy:** [https://unity.com/legal/game-player-and-app-user-privacy-policy](https://unity.com/legal/game-player-and-app-user-privacy-policy)
+
+---
+
+## 5. Data Retention & Deletion Policy (Including Google Data)
+Because Ipynb Viewer does **not** use user accounts, login credentials, or cloud databases, we do **not** permanently store any of your personal data, notebook files, or Google Drive data on remote servers. Any notebook uploaded through the optional **Cloud Render** feature is processed ephemerally and discarded immediately after conversion—there is no permanent remote user data retained on our servers.
+
+### How to delete your data & revoke access at any time:
+1. **Delete Cached Notebooks & Cloud Renders In-App:** Open **Settings > Clear Cache** inside Ipynb Viewer to permanently delete all locally cached offline notebook copies and cached cloud renders (your original files on device or Google Drive are never deleted).
+2. **Disconnect Google Drive or Local Folders:** Open **Folders** inside the app and disconnect/remove any linked local or Google Drive folder at any time to immediately revoke the app's persisted folder permission.
+3. **Delete All Local App Data:** You can permanently erase all recent history, starred notebooks, preferences, and cached files via Android **Settings > Apps > Ipynb Viewer > Storage > Clear Storage / Clear Data**, or by uninstalling the app.
+4. **Reset or Delete Google Advertising Data:** You can reset or permanently delete your Google Advertising ID and opt out of personalized ads at any time in Android **Settings > Privacy > Ads > Delete Advertising ID** (or manage consent via **Settings > Ad Privacy Preferences** in EEA/UK/Switzerland). To manage or delete data associated with your Google account or Google Ad Services, visit [Google My Activity](https://myactivity.google.com/) and [Google Ad Center](https://myadcenter.google.com/).
+
+---
+
+## 6. Children's Privacy
+Ipynb Viewer is a developer and productivity utility intended for general audiences and is not directed to children under the age of 13 (or under 16 in the EEA). We do not knowingly collect personally identifiable information from children.
+
+---
+
+## 7. Changes to This Privacy Policy
+We may update this Privacy Policy periodically to reflect new app capabilities, legal requirements, or third-party SDK updates. Any revisions will be posted on this page with an updated "Last Updated" date.
+
+---
+
+## 8. Contact Us
+If you have any questions, privacy inquiries, or data deletion requests regarding Ipynb Viewer, please contact us at:
+
+**Email:** [solomon.jesurathinam@gmail.com](mailto:solomon.jesurathinam@gmail.com)  
+**Developer:** Solomon Dev
     `
   },
   {
