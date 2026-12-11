@@ -55,10 +55,10 @@ export default function Privacy() {
         ];
       case 'ipynb-viewer-pro':
         return [
-          { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero Collection' },
-          { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: '100% On-Device' },
-          { icon: <Key size={16} />, label: 'Permissions', value: 'Storage Read/Write' },
-          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Completely Offline' }
+          { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero PII • Zero Ads' },
+          { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: 'On-Device + Optional Cache' },
+          { icon: <Key size={16} />, label: 'Permissions', value: 'SAF Files • Zero AD_ID' },
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Offline-First • Optional Cloud' }
         ];
       case 'pdfolio':
         return [
