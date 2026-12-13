@@ -70,7 +70,7 @@ Breaking any rule below can silently break static SEO or trigger React hydration
 ## 4. Domain & Deployment Checklist
 
 - **Current Canonical Domain:** `SITE_URL = 'https://solomonj.com'` in [src/config/site.js](../src/config/site.js#L3) (matching [public/robots.txt](../public/robots.txt) and `dist/sitemap.xml`).
-- **Legacy Pages Host Compatibility:** Keep `solomondev.pages.dev` active without redirecting away until Google Play / AdMob `app-ads.txt` verification completes for `solomonj.com`. `www.solomonj.com` redirects (`301` preserving query strings) to `https://solomonj.com`.
+- **Legacy Pages Host Cleanup (After AdMob Verification):** Keep `solomondev.pages.dev` active temporarily while Play Console review completes and AdMob verifies `https://solomonj.com/app-ads.txt`. Once AdMob shows `solomonj.com/app-ads.txt` verified, safely remove/retire `solomondev.pages.dev`. Meanwhile `www.solomonj.com` redirects (`301` preserving query strings) to `https://solomonj.com`.
 - **Pre-Deploy Verification:** Always run `npm run verify` (and `npm run audit:chrome` when changing layout/SSR routes) before pushing to `main`, then verify `https://solomonj.com/sitemap.xml` inside Google Search Console.
 - **Optional Supabase Schema Upgrades:**
   - Server-side persistent blog views/comments can be turned on later via SQL in `AdminAnalyticsOverview.jsx` + toggling `SUPABASE_BLOG_COMMENTS_ENABLED` / `SUPABASE_BLOG_VIEWS_RPC_ENABLED` inside [src/config/site.js](../src/config/site.js).
