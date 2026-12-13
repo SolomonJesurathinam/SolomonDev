@@ -1,22 +1,38 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronUp, MessageSquare, Send, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronUp, MessageSquare, Send, Sparkles, ArrowRight, X } from 'lucide-react';
 import { getFeatureRequests, getApps, addFeatureRequest, voteFeature } from '../data/db';
+import { getAppMedia } from '../data/appMedia';
+import { formatShortDate } from '../config/site';
+import { usePageMeta } from '../hooks/usePageMeta';
 import CustomDropdown from '../components/CustomDropdown';
 
 const CATEGORIES = ['Feature', 'UI Improvement', 'Performance', 'Security', 'Bug Fix'];
 const STATUSES = ['All', 'Under Review', 'Planned', 'In Progress', 'Released'];
 
+const STATUS_PILL = {
+  Released: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  'In Progress': 'border-cyan-200 bg-cyan-50 text-cyan-700',
+  Planned: 'border-blue-200 bg-blue-50 text-blue-700',
+};
+
+const CATEGORY_PILL = {
+  Feature: 'border-indigo-200 bg-indigo-50 text-indigo-700',
+  'UI Improvement': 'border-pink-200 bg-pink-50 text-pink-700',
+  Performance: 'border-cyan-200 bg-cyan-50 text-cyan-700',
+  Security: 'border-red-200 bg-red-50 text-red-700',
+  'Bug Fix': 'border-orange-200 bg-orange-50 text-orange-700',
+};
+
 export default function FeatureRequests() {
   const [apps, setApps] = useState([]);
   const [features, setFeatures] = useState([]);
   const [loading, setLoading] = useState(true);
-  
-  // Filters
+
   const [selectedApp, setSelectedApp] = useState('All');
   const [selectedStatus, setSelectedStatus] = useState('All');
-  const [sortBy, setSortBy] = useState('votes'); // 'votes' | 'newest'
+  const [sortBy, setSortBy] = useState('votes');
 
-  // Form State
   const [showForm, setShowForm] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newDesc, setNewDesc] = useState('');
@@ -28,11 +44,17 @@ export default function FeatureRequests() {
   const [votingLock, setVotingLock] = useState({});
   const votingRefs = useRef({});
 
+  usePageMeta({
+    title: 'Suggest Feature Requests | Solomon J',
+    description:
+      'Submit and vote on upcoming features for Solomon J Android productivity, finance, and learning apps.',
+    path: '/features',
+  });
+
   useEffect(() => {
     async function loadData() {
       const appData = await getApps();
       setApps(appData);
-      document.title = 'Suggest Feature Requests | Solomon J';
       if (appData.length > 0) {
         setNewApp(appData[0].id);
       }
@@ -53,7 +75,6 @@ export default function FeatureRequests() {
     loadFeatures();
   }, [selectedApp, selectedStatus, sortBy]);
 
-  // Load votes from local storage voter fingerprint map
   useEffect(() => {
     const votes = JSON.parse(localStorage.getItem('my_feature_votes') || '{}');
     setVotedMap(votes);
@@ -62,37 +83,37 @@ export default function FeatureRequests() {
   const handleVote = async (requestId, type) => {
     if (votingRefs.current[requestId]) return;
     votingRefs.current[requestId] = true;
-    setVotingLock(prev => ({ ...prev, [requestId]: true }));
+    setVotingLock((prev) => ({ ...prev, [requestId]: true }));
 
     const currentVote = votedMap[requestId];
     const isUpvoting = currentVote !== 'up';
     const newVoteType = isUpvoting ? 'up' : null;
-
     const originalVotedState = currentVote;
-    const originalVotesCount = features.find(f => f.id === requestId)?.votes || 0;
+    const originalVotesCount = features.find((f) => f.id === requestId)?.votes || 0;
 
-    // Optimistically update counts and colors instantly
-    setVotedMap(prev => ({ ...prev, [requestId]: newVoteType }));
-    setFeatures(prev => prev.map(f => {
-      if (f.id === requestId) {
-        const modifier = isUpvoting ? 1 : -1;
-        return { ...f, votes: Math.max(0, (f.votes || 0) + modifier) };
-      }
-      return f;
-    }));
+    setVotedMap((prev) => ({ ...prev, [requestId]: newVoteType }));
+    setFeatures((prev) =>
+      prev.map((f) => {
+        if (f.id === requestId) {
+          return { ...f, votes: Math.max(0, (f.votes || 0) + (isUpvoting ? 1 : -1)) };
+        }
+        return f;
+      })
+    );
 
-    // Trigger vote request
     const { data, error } = await voteFeature(requestId, type);
 
     if (error) {
-      // Rollback on error
-      setVotedMap(prev => ({ ...prev, [requestId]: originalVotedState }));
-      setFeatures(prev => prev.map(f => f.id === requestId ? { ...f, votes: originalVotesCount } : f));
+      setVotedMap((prev) => ({ ...prev, [requestId]: originalVotedState }));
+      setFeatures((prev) =>
+        prev.map((f) => (f.id === requestId ? { ...f, votes: originalVotesCount } : f))
+      );
       console.error('Voting failed:', error);
     } else if (data) {
-      // Ensure local state and localstorage syncs with the database value safely
-      setFeatures(prev => prev.map(f => f.id === requestId ? { ...f, votes: data.votes } : f));
-      setVotedMap(prev => {
+      setFeatures((prev) =>
+        prev.map((f) => (f.id === requestId ? { ...f, votes: data.votes } : f))
+      );
+      setVotedMap((prev) => {
         const next = { ...prev, [requestId]: newVoteType };
         localStorage.setItem('my_feature_votes', JSON.stringify(next));
         return next;
@@ -100,7 +121,7 @@ export default function FeatureRequests() {
     }
 
     votingRefs.current[requestId] = false;
-    setVotingLock(prev => ({ ...prev, [requestId]: false }));
+    setVotingLock((prev) => ({ ...prev, [requestId]: false }));
   };
 
   const handleFormSubmit = async (e) => {
@@ -108,16 +129,15 @@ export default function FeatureRequests() {
     if (!newTitle.trim() || !newDesc.trim() || !newApp || submitting) return;
 
     setSubmitting(true);
-    const featureData = {
+    const { data, error } = await addFeatureRequest({
       title: newTitle.trim(),
       description: newDesc.trim(),
       app_id: newApp,
       category: newCat,
       status: 'Under Review',
-      votes: 1
-    };
+      votes: 1,
+    });
 
-    const { data, error } = await addFeatureRequest(featureData);
     if (!error && data) {
       const updatedVotes = { ...votedMap, [data.id]: 'up' };
       localStorage.setItem('my_feature_votes', JSON.stringify(updatedVotes));
@@ -128,328 +148,256 @@ export default function FeatureRequests() {
       setSubmitSuccess(true);
       setTimeout(() => setSubmitSuccess(false), 3000);
       setShowForm(false);
-      
-      // Reload list
       loadFeatures();
     }
     setSubmitting(false);
   };
 
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'Released': return 'var(--accent-green)';
-      case 'In Progress': return 'var(--accent-cyan)';
-      case 'Planned': return 'var(--primary)';
-      case 'Fixed': return 'var(--accent-green)';
-      case 'Investigating': return 'var(--secondary)';
-      case 'Closed': return 'var(--text-muted)';
-      default: return '#f59e0b'; // Under Review
-    }
-  };
-
-  const getCategoryColor = (category) => {
-    switch (category) {
-      case 'Feature': 
-        return {
-          color: '#4f46e5',
-          bg: 'rgba(79, 70, 229, 0.08)',
-          border: 'rgba(79, 70, 229, 0.2)'
-        };
-      case 'UI Improvement':
-        return {
-          color: '#db2777',
-          bg: 'rgba(219, 39, 119, 0.08)',
-          border: 'rgba(219, 39, 119, 0.2)'
-        };
-      case 'Performance':
-        return {
-          color: '#0891b2',
-          bg: 'rgba(8, 145, 178, 0.08)',
-          border: 'rgba(8, 145, 178, 0.2)'
-        };
-      case 'Security':
-        return {
-          color: '#dc2626',
-          bg: 'rgba(220, 38, 38, 0.08)',
-          border: 'rgba(220, 38, 38, 0.2)'
-        };
-      case 'Bug Fix':
-        return {
-          color: '#ea580c',
-          bg: 'rgba(234, 88, 12, 0.08)',
-          border: 'rgba(234, 88, 12, 0.2)'
-        };
-      default:
-        return {
-          color: '#64748b',
-          bg: 'rgba(100, 116, 139, 0.08)',
-          border: 'rgba(100, 116, 139, 0.2)'
-        };
-    }
-  };
-
   return (
-    <div className="container fade-in" style={{ paddingTop: '100px', paddingBottom: '100px' }}>
-      
-      {/* Header section */}
-      <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--text-primary)', marginBottom: '0.75rem' }}>
-          Community Feature Suggestions
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto 2rem' }}>
-          Upvote suggestions or share your own ideas to help shape the development roadmap.
-        </p>
-
-        <button 
-          onClick={() => setShowForm(!showForm)} 
-          className="btn btn-primary"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-        >
-          <Sparkles size={16} />
-          <span>{showForm ? 'Close Suggestion Form' : 'Suggest a New Feature'}</span>
-        </button>
-      </div>
-
-      {/* Suggestion submission Form */}
-      {showForm && (
-        <div style={{
-          maxWidth: '640px',
-          margin: '0 auto 2.5rem',
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-color)',
-          borderRadius: '16px',
-          padding: '2rem',
-          boxShadow: 'var(--card-shadow)'
-        }} className="fade-in">
-          <form onSubmit={handleFormSubmit}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <MessageSquare size={18} style={{ color: 'var(--primary)' }} />
-              Submit Suggestion
-            </h3>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-              <div>
-                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>Select Application</label>
-                <CustomDropdown
-                  options={apps.map(app => ({ value: app.id, label: app.name }))}
-                  value={newApp}
-                  onChange={setNewApp}
-                />
-              </div>
-
-              <div>
-                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>Category</label>
-                <CustomDropdown
-                  options={CATEGORIES}
-                  value={newCat}
-                  onChange={setNewCat}
-                />
-              </div>
-            </div>
-
-            <div style={{ marginBottom: '1rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>Feature Title</label>
-              <input 
-                type="text" required value={newTitle} onChange={(e) => setNewTitle(e.target.value)}
-                placeholder="e.g. Export results directly to CSV"
-                style={{ width: '100%', padding: '0.75rem', border: '1px solid var(--border-color)', borderRadius: '8px', outline: 'none' }}
-              />
-            </div>
-
-            <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.8rem', fontWeight: '600', color: 'var(--text-secondary)' }}>Detailed Explanation</label>
-              <textarea 
-                rows={4} required value={newDesc} onChange={(e) => setNewDesc(e.target.value)}
-                placeholder="Explain what problem this feature solves and how it should work..."
-                style={{ width: '100%', padding: '0.75rem', border: '1px solid var(--border-color)', borderRadius: '8px', outline: 'none', resize: 'vertical' }}
-              />
-            </div>
-
-            <button type="submit" disabled={submitting} className="btn btn-primary" style={{ width: '100%', padding: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-              <Send size={15} />
-              <span>{submitting ? 'Submitting...' : 'Submit Suggestion'}</span>
-            </button>
-          </form>
-        </div>
-      )}
-
-      {/* Success Banner */}
-      {submitSuccess && (
-        <div style={{
-          maxWidth: '640px',
-          margin: '0 auto 1.5rem',
-          background: 'rgba(16, 185, 129, 0.08)',
-          border: '1px solid rgba(16, 185, 129, 0.18)',
-          color: 'var(--accent-green)',
-          padding: '1rem',
-          borderRadius: '12px',
-          textAlign: 'center',
-          fontWeight: '600'
-        }}>
-          Thank you! Your feature suggestion has been submitted successfully.
-        </div>
-      )}
-
-      {/* Filters and Search Bar */}
-      <div style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        gap: '1rem',
-        marginBottom: '2rem',
-        background: 'var(--bg-card)',
-        border: '1px solid var(--border-color)',
-        borderRadius: '16px',
-        padding: '1rem 1.5rem',
-        boxShadow: 'var(--card-shadow)'
-      }}>
-        {/* Left: Filters */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <label style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>App</label>
-            <CustomDropdown
-              options={[
-                { value: 'All', label: 'All Apps' },
-                ...apps.map(app => ({ value: app.id, label: app.name }))
-              ]}
-              value={selectedApp}
-              onChange={setSelectedApp}
-              style={{ width: '180px' }}
-            />
+    <div className="bg-white py-12 sm:py-16">
+      <div className="mx-auto w-full max-w-[1520px] px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col justify-between gap-6 border-b border-zinc-200 pb-8 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold tracking-widest text-zinc-500 uppercase">
+              Community Voting · Feature Board
+            </p>
+            <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl">
+              Feature Requests
+            </h1>
+            <p className="mt-3 text-base text-zinc-600">
+              Suggest new capabilities or upvote existing requests to prioritize upcoming updates.
+            </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <label style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>Status</label>
-            <CustomDropdown
-              options={STATUSES.map(status => ({ value: status, label: status === 'All' ? 'All Statuses' : status }))}
-              value={selectedStatus}
-              onChange={setSelectedStatus}
-              style={{ width: '150px' }}
-            />
-          </div>
-        </div>
-
-        {/* Right: Sort options */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <label style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>Sort By</label>
-          <CustomDropdown
-            options={[
-              { value: 'votes', label: 'Most Upvotes' },
-              { value: 'newest', label: 'Newest First' }
-            ]}
-            value={sortBy}
-            onChange={setSortBy}
-            style={{ width: '150px' }}
-          />
-        </div>
-      </div>
-
-      {/* Main Suggestions Grid */}
-      {loading ? (
-        <div style={{ textAlign: 'center', padding: '4rem 0' }}>
-          <div className="loading-spinner"></div>
-        </div>
-      ) : features.length === 0 ? (
-        <div style={{
-          textAlign: 'center',
-          padding: '4rem 2rem',
-          background: 'var(--bg-card)',
-          border: '1px dashed var(--border-color)',
-          borderRadius: '16px'
-        }}>
-          <MessageSquare size={32} style={{ color: 'var(--text-muted)', marginBottom: '0.75rem' }} />
-          <p style={{ color: 'var(--text-secondary)' }}>No feature suggestions found matching these criteria.</p>
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '800px', margin: '0 auto' }}>
-          {features.map(feat => (
-            <div 
-              key={feat.id}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '1.5rem',
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-color)',
-                borderRadius: '16px',
-                padding: '1.5rem',
-                textAlign: 'left',
-                boxShadow: 'var(--card-shadow)',
-                transition: 'var(--transition-smooth)'
-              }}
-              className="card-glow"
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/roadmap"
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-400 hover:bg-white"
             >
-              {/* Left: Detail */}
-              <div style={{ flexGrow: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '0.7rem', fontWeight: '700', padding: '0.15rem 0.5rem', borderRadius: '4px', backgroundColor: 'rgba(79, 70, 229, 0.06)', color: 'var(--primary)' }}>
-                    {feat.apps?.name || 'General'}
-                  </span>
-                  <span style={{ 
-                    fontSize: '0.7rem', 
-                    fontWeight: '700', 
-                    textTransform: 'uppercase', 
-                    padding: '0.15rem 0.5rem', 
-                    borderRadius: '4px', 
-                    color: getCategoryColor(feat.category).color,
-                    backgroundColor: getCategoryColor(feat.category).bg,
-                    border: '1px solid',
-                    borderColor: getCategoryColor(feat.category).border
-                  }}>
-                    {feat.category}
-                  </span>
-                  <span style={{ 
-                    fontSize: '0.7rem', 
-                    fontWeight: '700', 
-                    color: getStatusColor(feat.status), 
-                    padding: '0.15rem 0.45rem', 
-                    borderRadius: '10px', 
-                    border: '1px solid', 
-                    borderColor: getStatusColor(feat.status), 
-                    backgroundColor: `${getStatusColor(feat.status)}08` 
-                  }}>{feat.status}</span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    {new Date(feat.created_at).toLocaleDateString()}
-                  </span>
-                </div>
+              <span>View Roadmap</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setShowForm((v) => !v)}
+              className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
+            >
+              {showForm ? <X className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+              <span>{showForm ? 'Close Form' : 'Suggest a Feature'}</span>
+            </button>
+          </div>
+        </div>
 
-                <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{feat.title}</h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: '1.5' }}>{feat.description}</p>
+        {/* Submission Form */}
+        {showForm && (
+          <form
+            onSubmit={handleFormSubmit}
+            className="mt-8 max-w-2xl rounded-3xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8"
+          >
+            <h2 className="mb-5 flex items-center gap-2 font-heading text-xl font-bold text-zinc-950">
+              <MessageSquare className="h-5 w-5 text-blue-600" />
+              <span>Submit Feature Idea</span>
+            </h2>
+
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                    Select Application
+                  </label>
+                  <CustomDropdown
+                    options={apps.map((app) => ({ value: app.id, label: app.name }))}
+                    value={newApp}
+                    onChange={setNewApp}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                    Category
+                  </label>
+                  <CustomDropdown options={CATEGORIES} value={newCat} onChange={setNewCat} />
+                </div>
               </div>
 
-              {/* Right: Upvote pill */}
-              <button 
-                onClick={() => handleVote(feat.id, 'up')}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px',
-                  padding: '12px 18px',
-                  borderRadius: '14px',
-                  border: '1px solid',
-                  borderColor: votedMap[feat.id] === 'up' ? 'var(--primary)' : 'rgba(0, 0, 0, 0.08)',
-                  backgroundColor: votedMap[feat.id] === 'up' ? 'rgba(79, 70, 229, 0.08)' : 'rgba(0, 0, 0, 0.01)',
-                  color: votedMap[feat.id] === 'up' ? 'var(--primary)' : 'var(--text-secondary)',
-                  cursor: 'pointer',
-                  minWidth: '64px',
-                  flexShrink: 0
-                }}
-                className="upvote-pill"
+              <div>
+                <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                  Feature Title
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  placeholder="e.g. Export results directly to CSV"
+                  className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-950 outline-none focus:border-zinc-950"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                  Detailed Explanation
+                </label>
+                <textarea
+                  rows={4}
+                  required
+                  value={newDesc}
+                  onChange={(e) => setNewDesc(e.target.value)}
+                  placeholder="Explain what problem this solves and how it should work..."
+                  className="w-full resize-y rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-950 outline-none focus:border-zinc-950"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-60"
               >
-                <ChevronUp size={20} style={{ transform: votedMap[feat.id] === 'up' ? 'translateY(-1px) scale(1.15)' : 'none', transition: 'transform 0.2s' }} />
-                <span style={{ fontWeight: '800', fontSize: '1rem', color: votedMap[feat.id] === 'up' ? 'var(--primary)' : 'var(--text-primary)' }}>
-                  {feat.votes || 0}
-                </span>
+                <Send className="h-4 w-4" />
+                <span>{submitting ? 'Submitting...' : 'Submit Suggestion'}</span>
               </button>
             </div>
-          ))}
-        </div>
-      )}
+          </form>
+        )}
 
+        {submitSuccess && (
+          <div className="mt-6 max-w-2xl rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-700">
+            Thank you! Your feature suggestion has been submitted.
+          </div>
+        )}
+
+        {/* Filter Toolbar */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[11px] font-semibold text-zinc-500 uppercase">App</span>
+              <CustomDropdown
+                options={[
+                  { value: 'All', label: 'All Apps' },
+                  ...apps.map((app) => ({ value: app.id, label: app.name })),
+                ]}
+                value={selectedApp}
+                onChange={setSelectedApp}
+                style={{ width: '185px' }}
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[11px] font-semibold text-zinc-500 uppercase">Status</span>
+              <CustomDropdown
+                options={STATUSES.map((status) => ({
+                  value: status,
+                  label: status === 'All' ? 'All Statuses' : status,
+                }))}
+                value={selectedStatus}
+                onChange={setSelectedStatus}
+                style={{ width: '155px' }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[11px] font-semibold text-zinc-500 uppercase">Sort</span>
+            <CustomDropdown
+              options={[
+                { value: 'votes', label: 'Most Upvotes' },
+                { value: 'newest', label: 'Newest First' },
+              ]}
+              value={sortBy}
+              onChange={setSortBy}
+              style={{ width: '155px' }}
+            />
+          </div>
+        </div>
+
+        {/* Requests Feed */}
+        <div className="mt-8">
+          {loading ? (
+            <div className="py-20 text-center">
+              <div className="loading-spinner" />
+            </div>
+          ) : features.length === 0 ? (
+            <div className="rounded-3xl border border-zinc-200 bg-zinc-50/70 p-12 text-center">
+              <MessageSquare className="mx-auto mb-3 h-9 w-9 text-zinc-400" />
+              <h2 className="font-heading text-lg font-bold text-zinc-950">
+                No Open Feature Requests Yet
+              </h2>
+              <p className="mx-auto mt-1 max-w-md text-sm text-zinc-600">
+                Have an idea for Ipynb Viewer, EMI Buddy, PDFolio, or Universal Reader? Submit it directly to the roadmap.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowForm(true)}
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Suggest the First Feature</span>
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {features.map((feat) => {
+                const isVoted = votedMap[feat.id] === 'up';
+                const media = getAppMedia({ id: feat.app_id });
+                return (
+                  <div
+                    key={feat.id}
+                    className="flex items-center justify-between gap-5 rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs transition-colors hover:border-zinc-300"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-2.5 flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-zinc-800">
+                          <img
+                            src={media.icon}
+                            alt={`${feat.apps?.name || 'App'} icon`}
+                            width="16"
+                            height="16"
+                            className="h-4 w-4 rounded object-cover"
+                          />
+                          {feat.apps?.name || 'General'}
+                        </span>
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase ${
+                            CATEGORY_PILL[feat.category] || 'border-zinc-200 bg-zinc-50 text-zinc-600'
+                          }`}
+                        >
+                          {feat.category}
+                        </span>
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase ${
+                            STATUS_PILL[feat.status] || 'border-amber-200 bg-amber-50 text-amber-700'
+                          }`}
+                        >
+                          {feat.status}
+                        </span>
+                        <span className="font-mono text-[11px] text-zinc-400">
+                          {formatShortDate(feat.created_at)}
+                        </span>
+                      </div>
+
+                      <h2 className="font-heading text-lg font-bold text-zinc-950">{feat.title}</h2>
+                      <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{feat.description}</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={votingLock[feat.id]}
+                      onClick={() => handleVote(feat.id, 'up')}
+                      className={`flex min-w-[62px] shrink-0 flex-col items-center justify-center rounded-2xl border px-3 py-2.5 transition-all ${
+                        isVoted
+                          ? 'border-zinc-950 bg-zinc-950 text-white'
+                          : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400'
+                      }`}
+                    >
+                      <ChevronUp className="h-5 w-5" />
+                      <span className="font-mono text-sm font-bold">{feat.votes || 0}</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

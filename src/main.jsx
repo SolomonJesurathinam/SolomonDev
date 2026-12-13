@@ -1,11 +1,21 @@
-import { StrictMode } from 'react'
-import { hydrateRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import './index.css';
+import App from './App.jsx';
 
-hydrateRoot(
-  document.getElementById('root'),
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
+const rootEl = document.getElementById('root');
+
+if (rootEl.hasChildNodes()) {
+  hydrateRoot(
+    rootEl,
+    <StrictMode>
+      <App />
+    </StrictMode>
+  );
+} else {
+  createRoot(rootEl).render(
+    <StrictMode>
+      <App />
+    </StrictMode>
+  );
+}

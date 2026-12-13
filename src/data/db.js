@@ -1,5 +1,9 @@
 import { supabase } from '../supabaseClient';
 import { apps as staticApps } from './apps';
+import { APP_GUIDES, getStaticGuideById } from './appGuides';
+import { STUDIO_RESOURCES } from './studioResources';
+import { STUDIO_CHANGELOGS } from './studioChangelogs';
+import { getBlogSlug, isUuid } from '../config/site';
 
 export { supabase };
 
@@ -221,10 +225,29 @@ export const getApps = async () => {
   }
   
   if (data && data.length > 0) {
-    const merged = [...data];
-    // Dynamically append any new apps defined in apps.js that aren't yet in the database
+    const merged = data.map((row) => {
+      const localMatch = staticApps.find(
+        (s) => s.id === row.id || s.packageId === row.package_id
+      );
+      if (!localMatch) return row;
+      return {
+        ...row,
+        name: localMatch.name,
+        package_id: localMatch.packageId,
+        category: localMatch.category,
+        short_desc: localMatch.shortDesc,
+        long_desc: localMatch.longDesc,
+        features: localMatch.features,
+        play_store_url: localMatch.playStoreUrl,
+        version: localMatch.version,
+        versionCode: localMatch.versionCode,
+        lastUpdated: localMatch.lastUpdated,
+        installsLabel: localMatch.installsLabel,
+        activeLabel: localMatch.activeLabel,
+      };
+    });
     for (const staticApp of staticApps) {
-      if (!merged.some(a => a.id === staticApp.id || a.package_id === staticApp.packageId)) {
+      if (!merged.some((a) => a.id === staticApp.id || a.package_id === staticApp.packageId)) {
         merged.push({
           id: staticApp.id,
           name: staticApp.name,
@@ -235,7 +258,12 @@ export const getApps = async () => {
           features: staticApp.features,
           play_store_url: staticApp.playStoreUrl,
           badge_type: staticApp.badgeType,
-          icon_name: staticApp.iconName
+          icon_name: staticApp.iconName,
+          version: staticApp.version,
+          versionCode: staticApp.versionCode,
+          lastUpdated: staticApp.lastUpdated,
+          installsLabel: staticApp.installsLabel,
+          activeLabel: staticApp.activeLabel,
         });
       }
     }
@@ -244,46 +272,85 @@ export const getApps = async () => {
   return staticApps;
 };
 
-// 2. Fetch Single App
+// 2. Fetch Single App (local static catalog enriches stale DB descriptions cleanly)
 export const getAppById = async (id) => {
+  const localMatch = staticApps.find((a) => a.id === id);
   const { data, error } = await supabase
     .from('apps')
     .select('*')
     .eq('id', id)
     .single();
-  if (error) {
-    console.error(`Error fetching app ${id}:`, error);
-    return staticApps.find(a => a.id === id) || null;
+  if (error || !data) {
+    return localMatch || null;
+  }
+  if (localMatch) {
+    return {
+      ...data,
+      name: localMatch.name,
+      package_id: localMatch.packageId,
+      category: localMatch.category,
+      short_desc: localMatch.shortDesc,
+      long_desc: localMatch.longDesc,
+      features: localMatch.features,
+      play_store_url: localMatch.playStoreUrl,
+      version: localMatch.version,
+      versionCode: localMatch.versionCode,
+      lastUpdated: localMatch.lastUpdated,
+      installsLabel: localMatch.installsLabel,
+      activeLabel: localMatch.activeLabel,
+    };
   }
   return data;
 };
 
-// 3. Fetch Blogs
+// 3. Fetch Blogs (App Guides + Live Supabase Dev Notes)
 export const getBlogs = async (includeDrafts = false) => {
   let query = supabase.from('blog_posts').select('*');
   if (!includeDrafts) {
     query = query.eq('published', true);
   }
   const { data, error } = await query.order('created_at', { ascending: false });
+  const remotePosts = error ? [] : data || [];
   if (error) {
     console.error('Error fetching blogs:', error);
-    return [];
   }
-  return data || [];
+  if (includeDrafts) {
+    return remotePosts;
+  }
+  const remoteIds = new Set(remotePosts.map((p) => p.id));
+  const staticGuides = APP_GUIDES.filter((g) => !remoteIds.has(g.id));
+  return [...staticGuides, ...remotePosts].sort(
+    (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+  );
 };
 
-// 4. Fetch Single Blog Post
-export const getBlogById = async (id) => {
+// 4. Fetch Single Blog Post (by static guide ID, Supabase UUID, or clean URL slug)
+export const getBlogById = async (idOrSlug) => {
+  const staticGuide = getStaticGuideById(idOrSlug);
+  if (staticGuide) return staticGuide;
+
+  if (isUuid(idOrSlug)) {
+    const { data, error } = await supabase
+      .from('blog_posts')
+      .select('*')
+      .eq('id', idOrSlug)
+      .single();
+    if (error) {
+      console.error(`Error fetching blog post ${idOrSlug}:`, error);
+      return null;
+    }
+    return data;
+  }
+
   const { data, error } = await supabase
     .from('blog_posts')
     .select('*')
-    .eq('id', id)
-    .single();
-  if (error) {
-    console.error(`Error fetching blog post ${id}:`, error);
+    .eq('published', true);
+  if (error || !data) {
+    if (error) console.error(`Error resolving blog slug ${idOrSlug}:`, error);
     return null;
   }
-  return data;
+  return data.find((post) => getBlogSlug(post) === idOrSlug || String(post.id) === idOrSlug) || null;
 };
 
 // 5. Update Blog Views
@@ -472,8 +539,8 @@ export const addBugReport = async (bug) => {
   return { data, error };
 };
 
-// 12. Fetch Changelogs
-export const getChangelogs = async (appId = '') => {
+// 12. Fetch Changelogs (Verified Studio Changelogs + real post-seed Supabase releases)
+export const getChangelogs = async (appId = '', includeStudio = true) => {
   let query = supabase.from('changelogs').select('*, apps(name)');
   if (appId) {
     query = query.eq('app_id', appId);
@@ -481,22 +548,45 @@ export const getChangelogs = async (appId = '') => {
   const { data, error } = await query.order('release_date', { ascending: false });
   if (error) {
     console.error('Error fetching changelogs:', error);
-    return [];
   }
-  return data || [];
+  // Filter out initial legacy 2026-07-13 mock seed rows while preserving newer admin entries
+  const liveRemote = (data || []).filter((row) => {
+    if (!includeStudio) return true;
+    return String(row.release_date || '') > '2026-07-13';
+  });
+
+  if (!includeStudio) {
+    return liveRemote;
+  }
+
+  const normalizeKey = (row) =>
+    `${row.app_id}::${String(row.version || '').replace(/^v/i, '').split(' ')[0].trim()}`;
+  const seenKeys = new Set(liveRemote.map(normalizeKey));
+  const studioFiltered = STUDIO_CHANGELOGS.filter(
+    (log) => (!appId || log.app_id === appId) && !seenKeys.has(normalizeKey(log))
+  );
+
+  return [...liveRemote, ...studioFiltered].sort(
+    (a, b) => new Date(b.release_date || 0).getTime() - new Date(a.release_date || 0).getTime()
+  );
 };
 
-// 13. Fetch Resources
-export const getResources = async () => {
+// 13. Fetch Resources (Live Supabase rows, optionally merged with Studio Toolkit)
+export const getResources = async (includeStudio = false) => {
   const { data, error } = await supabase
     .from('resources')
     .select('*')
     .order('created_at', { ascending: false });
+  const remoteRows = error ? [] : data || [];
   if (error) {
     console.error('Error fetching resources:', error);
-    return [];
   }
-  return data || [];
+  if (!includeStudio) {
+    return remoteRows;
+  }
+  const remoteIds = new Set(remoteRows.map((r) => r.id));
+  const curated = STUDIO_RESOURCES.filter((s) => !remoteIds.has(s.id));
+  return [...curated, ...remoteRows];
 };
 
 // 14. Submit Contact Message

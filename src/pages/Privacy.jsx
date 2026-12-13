@@ -1,39 +1,45 @@
-import React, { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { apps } from '../data/apps';
-import * as Icons from 'lucide-react';
-import { ShieldCheck, FileText, ChevronRight, EyeOff, Key, Globe, CheckCircle } from 'lucide-react';
+import { getAppMedia } from '../data/appMedia';
+import { SITE_URL, SUPPORT_EMAIL } from '../config/site';
+import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  ShieldCheck,
+  ChevronRight,
+  EyeOff,
+  Key,
+  Globe,
+  CheckCircle2,
+  Copy,
+  Check,
+  Mail,
+  ArrowUpRight,
+} from 'lucide-react';
 
 export default function Privacy() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [copiedUrl, setCopiedUrl] = useState(false);
   const appIdParam = searchParams.get('app');
 
   // Find app based on parameter, default to first app if not found
-  const selectedApp = apps.find(a => a.id === appIdParam) || apps[0];
+  const selectedApp = apps.find((a) => a.id === appIdParam) || apps[0];
+
+  usePageMeta({
+    title: selectedApp ? `Privacy Policy - ${selectedApp.name} | Solomon J` : 'Privacy Hub | Solomon J',
+    description: `Official Play Store Privacy Policy and Data Safety disclosure for ${selectedApp.name} (${selectedApp.packageId}) built by Solomon J.`,
+    path: '/privacy',
+  });
 
   useEffect(() => {
-    // Ensure the parameter matches the active selection on load if none was specified
     if (!appIdParam) {
       setSearchParams({ app: selectedApp.id }, { replace: true });
-    }
-    if (selectedApp) {
-      document.title = `Privacy Policy - ${selectedApp.name} | Solomon J`;
-    } else {
-      document.title = 'Privacy Center | Solomon J';
     }
   }, [appIdParam, selectedApp, setSearchParams]);
 
   const handleAppSelect = (id) => {
+    setCopiedUrl(false);
     setSearchParams({ app: id });
-  };
-
-  const getCategoryColor = (category) => {
-    switch (category?.toLowerCase()) {
-      case 'productivity': return { primary: '#0ea5e9', bg: 'rgba(14, 165, 233, 0.06)' };
-      case 'finance': return { primary: '#10b981', bg: 'rgba(16, 185, 129, 0.06)' };
-      case 'education': return { primary: '#f59e0b', bg: 'rgba(245, 158, 11, 0.06)' };
-      default: return { primary: '#6366f1', bg: 'rgba(99, 102, 241, 0.06)' };
-    }
   };
 
   const getAppSafetyFacts = (appId) => {
@@ -44,47 +50,46 @@ export default function Privacy() {
           { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero PII' },
           { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: '100% On-Device' },
           { icon: <Key size={16} />, label: 'Permissions', value: 'Vibration & Network' },
-          { icon: <Globe size={16} />, label: 'Internet Use', value: 'AdMob Ads Only' }
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'AdMob Ads Only' },
         ];
       case 'ipynb-viewer':
         return [
-          { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero PII • Ephemeral Cloud' },
+          { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero PII · Ephemeral Cloud' },
           { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: 'On-Device + Optional Cache' },
           { icon: <Key size={16} />, label: 'Permissions', value: 'SAF Files & Network' },
-          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Offline-First • Optional Cloud & Ads' }
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Offline-First · Optional Cloud & Ads' },
         ];
       case 'ipynb-viewer-pro':
         return [
-          { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero PII • Zero Ads' },
+          { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero PII · Zero Ads' },
           { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: 'On-Device + Optional Cache' },
-          { icon: <Key size={16} />, label: 'Permissions', value: 'SAF Files • Zero AD_ID' },
-          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Offline-First • Optional Cloud' }
+          { icon: <Key size={16} />, label: 'Permissions', value: 'SAF Files · Zero AD_ID' },
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Offline-First · Optional Cloud' },
         ];
       case 'pdfolio':
         return [
           { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero Collection' },
           { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: '100% On-Device' },
           { icon: <Key size={16} />, label: 'Permissions', value: 'Camera & Storage' },
-          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Completely Offline' }
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Completely Offline' },
         ];
       case 'universal-reader':
         return [
           { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero Collection' },
           { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: '100% On-Device' },
           { icon: <Key size={16} />, label: 'Permissions', value: 'Storage Read-Only' },
-          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Completely Offline' }
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Completely Offline' },
         ];
       default:
         return [
           { icon: <EyeOff size={16} />, label: 'Data Collection', value: 'Zero Collection' },
           { icon: <ShieldCheck size={16} />, label: 'Data Storage', value: '100% On-Device' },
           { icon: <Key size={16} />, label: 'Permissions', value: 'Zero Required' },
-          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Completely Offline' }
+          { icon: <Globe size={16} />, label: 'Internet Use', value: 'Completely Offline' },
         ];
     }
   };
 
-  // Helper to format inline markdown (bold, links, code)
   const renderFormattedText = (text) => {
     if (!text) return null;
     const regex = /(\[.*?\]\(.*?\)|\*\*.*?\*\*|`.*?`)/g;
@@ -96,7 +101,12 @@ export default function Privacy() {
         if (match) {
           const [, linkText, linkUrl] = match;
           return (
-            <a key={i} href={linkUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              key={i}
+              href={linkUrl}
+              target={linkUrl.startsWith('mailto:') ? undefined : '_blank'}
+              rel={linkUrl.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+            >
               {linkText}
             </a>
           );
@@ -112,11 +122,10 @@ export default function Privacy() {
     });
   };
 
-  // Markdown Parser to render styled HTML elements with list & heading support
   const renderMarkdown = (text) => {
     if (!text) return null;
-    
-    let currentListType = null; // 'ul' | 'ol'
+
+    let currentListType = null;
     const listBuffer = [];
     const elements = [];
 
@@ -124,13 +133,13 @@ export default function Privacy() {
       if (listBuffer.length > 0 && currentListType) {
         if (currentListType === 'ul') {
           elements.push(
-            <ul key={`ul-${keySuffix}`} style={{ marginBottom: '16px', paddingLeft: '20px' }}>
+            <ul key={`ul-${keySuffix}`} className="mb-4 list-disc space-y-1.5 pl-5">
               {[...listBuffer]}
             </ul>
           );
         } else {
           elements.push(
-            <ol key={`ol-${keySuffix}`} style={{ marginBottom: '16px', paddingLeft: '24px' }}>
+            <ol key={`ol-${keySuffix}`} className="mb-4 list-decimal space-y-1.5 pl-6">
               {[...listBuffer]}
             </ol>
           );
@@ -145,29 +154,22 @@ export default function Privacy() {
     lines.forEach((line, idx) => {
       const trimmedLine = line.trim();
 
-      // Handle horizontal rule
       if (trimmedLine === '---' || trimmedLine === '***') {
         flushList(idx);
-        elements.push(<hr key={`hr-${idx}`} />);
+        elements.push(<hr key={`hr-${idx}`} className="my-6 border-zinc-200" />);
         return;
       }
 
-      // Handle unordered list items
       if (trimmedLine.startsWith('- ') || trimmedLine.startsWith('* ')) {
         if (currentListType && currentListType !== 'ul') {
           flushList(idx);
         }
         currentListType = 'ul';
         const itemText = trimmedLine.substring(2);
-        listBuffer.push(
-          <li key={`li-${idx}`}>
-            {renderFormattedText(itemText)}
-          </li>
-        );
+        listBuffer.push(<li key={`li-${idx}`}>{renderFormattedText(itemText)}</li>);
         return;
       }
 
-      // Handle ordered list items (e.g. "1. ", "2. ")
       const olMatch = trimmedLine.match(/^(\d+)\.\s+(.*)$/);
       if (olMatch) {
         if (currentListType && currentListType !== 'ol') {
@@ -175,31 +177,29 @@ export default function Privacy() {
         }
         currentListType = 'ol';
         const itemText = olMatch[2];
-        listBuffer.push(
-          <li key={`oli-${idx}`}>
-            {renderFormattedText(itemText)}
-          </li>
-        );
+        listBuffer.push(<li key={`oli-${idx}`}>{renderFormattedText(itemText)}</li>);
         return;
       }
 
-      // If not in a list item, flush any buffered list
       flushList(idx);
 
-      // Handle standard markdown headers and paragraphs
       if (trimmedLine.startsWith('# ')) {
-        elements.push(<h1 key={idx}>{renderFormattedText(trimmedLine.substring(2))}</h1>);
+        elements.push(
+          <h2 key={idx} className="!mt-0 !border-b !border-zinc-200 !pb-3 !text-2xl !font-bold !text-zinc-950">
+            {renderFormattedText(trimmedLine.substring(2))}
+          </h2>
+        );
       } else if (trimmedLine.startsWith('## ')) {
         elements.push(<h2 key={idx}>{renderFormattedText(trimmedLine.substring(3))}</h2>);
       } else if (trimmedLine.startsWith('### ')) {
         elements.push(<h3 key={idx}>{renderFormattedText(trimmedLine.substring(4))}</h3>);
       } else if (trimmedLine === '') {
         if (lines[idx - 1]?.trim() !== '') {
-          elements.push(<div key={`br-${idx}`} style={{ height: '8px' }}></div>);
+          elements.push(<div key={`br-${idx}`} className="h-2" />);
         }
       } else {
         elements.push(
-          <p key={idx} style={{ marginBottom: '16px' }}>
+          <p key={idx} className="mb-4">
             {renderFormattedText(trimmedLine)}
           </p>
         );
@@ -207,181 +207,212 @@ export default function Privacy() {
     });
 
     flushList('final');
-
     return elements;
   };
 
-  const displayHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'solomonj.dev' : window.location.host;
+  const siteHost = new URL(SITE_URL).host;
+  const displayHost =
+    typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1'
+      ? window.location.host
+      : siteHost;
+
+  const directPolicyUrl = `${SITE_URL}/privacy/?app=${selectedApp.id}`;
+  const selectedMedia = getAppMedia(selectedApp);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(directPolicyUrl);
+      setCopiedUrl(true);
+      setTimeout(() => setCopiedUrl(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   return (
-    <div className="container fade-in" style={{ paddingTop: '120px', paddingBottom: '100px' }}>
-      {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-        <span className="badge badge-accent">Play Store Compliance</span>
-        <h1 className="title-large" style={{ marginTop: '0.5rem', marginBottom: '1rem' }}>
-          Privacy <span className="text-gradient-purple">Hub</span>
-        </h1>
-        <p className="subtitle" style={{ maxWidth: '600px', margin: '0 auto' }}>
-          Review official, transparent privacy statements for each application. Your data always remains yours.
-        </p>
-      </div>
+    <div className="bg-white py-12 sm:py-16">
+      <div className="mx-auto w-full max-w-[1520px] px-5 sm:px-8 lg:px-12">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold tracking-widest text-zinc-500 uppercase">
+            Play Store Compliance · All 11 Applications
+          </p>
+          <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl">
+            Privacy Hub
+          </h1>
+          <p className="mt-3 text-base text-zinc-600">
+            Official, transparent privacy policies and Google Play Data Safety disclosures. Every app runs offline-first with zero forced accounts.
+          </p>
+        </div>
 
-      <div className="privacy-layout-grid">
-        {/* Sidebar Nav */}
-        <aside className="privacy-sidebar-nav">
-          <div style={{ padding: '1.25rem', borderBottom: '1px solid var(--border-color)', marginBottom: '0.5rem', textAlign: 'left' }}>
-            <h2 style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--text-primary)' }}>Select Application</h2>
-            <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '4px' }}>Choose an app to review its compliance</p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '0.75rem' }}>
-            {apps.map((app) => {
-              const colors = getCategoryColor(app.category);
-              const isSelected = selectedApp.id === app.id;
-              const AppIcon = Icons[app.iconName || 'FileCode'] || Icons.FileCode;
-              return (
-                <button
-                  key={app.id}
-                  onClick={() => handleAppSelect(app.id)}
-                  className={`privacy-nav-item ${isSelected ? 'active' : ''}`}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.85rem',
-                    padding: '0.85rem 1rem',
-                    borderRadius: '12px',
-                    border: '1px solid',
-                    borderColor: isSelected ? 'var(--accent-purple)' : 'transparent',
-                    backgroundColor: isSelected ? 'rgba(79, 70, 229, 0.04)' : 'transparent',
-                    color: isSelected ? 'var(--primary)' : 'var(--text-secondary)',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    width: '100%',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  <div style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '8px',
-                    backgroundColor: colors.bg,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: colors.primary,
-                    flexShrink: 0
-                  }}>
-                    <AppIcon size={18} />
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ 
-                      fontSize: '0.9rem', 
-                      fontWeight: '700', 
-                      color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis'
-                    }}>
-                      {app.name}
-                    </div>
-                    <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)', fontFamily: 'monospace', marginTop: '2px' }}>
-                      {app.packageId || `com.solomondev.${app.id}`}
-                    </div>
-                  </div>
-                  <ChevronRight size={14} style={{ opacity: isSelected ? 1 : 0.3, flexShrink: 0 }} />
-                </button>
-              );
-            })}
-          </div>
-        </aside>
-
-        {/* Content Viewer */}
-        <main className="privacy-document-viewer">
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'space-between',
-            alignItems: 'center', 
-            marginBottom: '2rem',
-            flexWrap: 'wrap',
-            gap: '12px',
-            borderBottom: '1px solid var(--border-color)',
-            paddingBottom: '1.5rem',
-            textAlign: 'left'
-          }}>
-            <div>
-              <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
-                {selectedApp.name}
-              </h2>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'monospace', marginTop: '4px' }}>
-                Package: {selectedApp.packageId || `com.solomondev.${selectedApp.id}`}
-              </div>
+        <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          {/* App Selector Sidebar */}
+          <aside className="rounded-3xl border border-zinc-200 bg-zinc-50/70 p-4 lg:col-span-3">
+            <div className="mb-3 border-b border-zinc-200/80 px-2 pb-3">
+              <h2 className="font-heading text-sm font-bold text-zinc-950">Select Application</h2>
+              <p className="mt-0.5 text-xs text-zinc-500">11 verified Play Store policies</p>
             </div>
-            
-            <div style={{ 
-              display: 'inline-flex', 
-              gap: '8px', 
-              alignItems: 'center', 
-              padding: '6px 14px',
-              backgroundColor: 'rgba(16, 185, 129, 0.05)',
-              border: '1px solid rgba(16, 185, 129, 0.15)',
-              borderRadius: '20px'
-            }}>
-              <CheckCircle size={14} style={{ color: '#10b981' }} />
-              <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: '700', color: '#10b981' }}>
-                Verified Official Policy
-              </span>
+            <div className="flex flex-col gap-1.5">
+              {apps.map((app) => {
+                const isSelected = selectedApp.id === app.id;
+                const media = getAppMedia(app);
+                return (
+                  <button
+                    key={app.id}
+                    type="button"
+                    onClick={() => handleAppSelect(app.id)}
+                    className={`flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-all ${
+                      isSelected
+                        ? 'border-zinc-950 bg-zinc-950 text-white shadow-xs'
+                        : 'border-transparent bg-transparent text-zinc-700 hover:border-zinc-200 hover:bg-white'
+                    }`}
+                  >
+                    <img
+                      src={media.icon}
+                      alt={`${app.name} icon`}
+                      width="34"
+                      height="34"
+                      className="h-8.5 w-8.5 shrink-0 rounded-xl border border-zinc-200/80 bg-white object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div
+                        className={`truncate font-heading text-sm font-bold ${
+                          isSelected ? 'text-white' : 'text-zinc-950'
+                        }`}
+                      >
+                        {app.name}
+                      </div>
+                      <div
+                        className={`truncate font-mono text-[11px] ${
+                          isSelected ? 'text-zinc-400' : 'text-zinc-500'
+                        }`}
+                      >
+                        {app.packageId || `com.solomonj.${app.id}`}
+                      </div>
+                    </div>
+                    <ChevronRight
+                      size={14}
+                      className={`shrink-0 ${isSelected ? 'text-white' : 'text-zinc-400'}`}
+                    />
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          </aside>
 
-          <div className="privacy-markdown">
-            {renderMarkdown(selectedApp.privacyPolicy)}
-          </div>
-        </main>
-
-        {/* Compliance Facts Side Panel */}
-        <aside className="privacy-compliance-panel">
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '1.25rem' }}>
-            <ShieldCheck size={18} style={{ color: 'var(--primary)' }} />
-            <h3 style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--text-primary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Data Safety Facts
-            </h3>
-          </div>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {getAppSafetyFacts(selectedApp.id).map((fact, idx) => (
-              <div key={idx} style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
-                <div style={{
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '6px',
-                  backgroundColor: 'rgba(79, 70, 229, 0.04)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--primary)',
-                  flexShrink: 0
-                }}>
-                  {fact.icon}
-                </div>
+          {/* Main Policy Reader */}
+          <main className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-6">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-6">
+              <div className="flex items-center gap-3.5">
+                <img
+                  src={selectedMedia.icon}
+                  alt={`${selectedApp.name} icon`}
+                  width="44"
+                  height="44"
+                  className="h-11 w-11 shrink-0 rounded-2xl border border-zinc-200 bg-zinc-50 object-cover shadow-2xs"
+                />
                 <div>
-                  <div style={{ fontSize: '0.725rem', color: 'var(--text-muted)', fontWeight: '600' }}>{fact.label}</div>
-                  <div style={{ fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: '700', marginTop: '2px' }}>{fact.value}</div>
+                  <h2 className="font-heading text-2xl font-bold tracking-tight text-zinc-950">
+                    {selectedApp.name}
+                  </h2>
+                  <div className="mt-0.5 font-mono text-xs text-zinc-500">
+                    {selectedApp.packageId || `com.solomonj.${selectedApp.id}`}
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
 
-          <div style={{ 
-            marginTop: '2rem', 
-            paddingTop: '1.25rem', 
-            borderTop: '1px solid var(--border-color)',
-            fontSize: '0.75rem',
-            color: 'var(--text-secondary)',
-            lineHeight: '1.5'
-          }}>
-            <div style={{ fontWeight: '700', color: 'var(--text-primary)', marginBottom: '4px' }}>Compliance Notice</div>
-            This policy is hosted in compliance with Google Play Store Guidelines on verified domain <span style={{ fontFamily: 'monospace', fontWeight: '600' }}>{displayHost}</span>.
-          </div>
-        </aside>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-700 transition-colors hover:border-zinc-400 hover:bg-white"
+                >
+                  {copiedUrl ? (
+                    <>
+                      <Check size={13} className="text-emerald-600" />
+                      <span>Copied URL</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} />
+                      <span>Copy Policy URL</span>
+                    </>
+                  )}
+                </button>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-mono text-[11px] font-semibold text-emerald-700 uppercase">
+                  <CheckCircle2 size={13} />
+                  <span>Verified Policy</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="privacy-markdown">{renderMarkdown(selectedApp.privacyPolicy)}</div>
+          </main>
+
+          {/* Right Data Safety Summary Card */}
+          <aside className="flex flex-col gap-5 lg:col-span-3">
+            <div className="rounded-3xl border border-zinc-200 bg-zinc-50/70 p-6">
+              <div className="mb-5 flex items-center gap-2">
+                <ShieldCheck size={18} className="text-emerald-600" />
+                <h3 className="font-mono text-xs font-semibold tracking-wider text-zinc-950 uppercase">
+                  Data Safety Facts
+                </h3>
+              </div>
+
+              <div className="flex flex-col gap-4">
+                {getAppSafetyFacts(selectedApp.id).map((fact, idx) => (
+                  <div key={idx} className="flex items-start gap-3">
+                    <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700">
+                      {fact.icon}
+                    </div>
+                    <div>
+                      <div className="font-mono text-[10.5px] font-semibold text-zinc-500 uppercase">
+                        {fact.label}
+                      </div>
+                      <div className="mt-0.5 text-xs font-bold text-zinc-950">{fact.value}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 border-t border-zinc-200 pt-4 text-xs leading-relaxed text-zinc-600">
+                <div className="mb-1 font-semibold text-zinc-950">Compliance Notice</div>
+                Hosted in compliance with Google Play Store Guidelines on{' '}
+                <span className="font-mono font-semibold text-zinc-900">{displayHost}</span>.
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-6 text-white">
+              <div className="font-mono text-[10.5px] font-semibold tracking-wider text-zinc-400 uppercase">
+                Privacy Requests
+              </div>
+              <h3 className="mt-1.5 font-heading text-base font-bold text-white">
+                Questions or data deletion?
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                Contact support directly with your app name or package ID.
+              </p>
+
+              <div className="mt-4 flex flex-col gap-2">
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}?subject=Privacy%20Inquiry:%20${encodeURIComponent(selectedApp.name)}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono text-xs font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
+                >
+                  <Mail size={13} />
+                  <span>{SUPPORT_EMAIL}</span>
+                </a>
+                <Link
+                  to={`/apps/${selectedApp.id}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
+                >
+                  <span>View App Details</span>
+                  <ArrowUpRight size={13} />
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   );

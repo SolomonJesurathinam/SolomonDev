@@ -1,0 +1,5806 @@
+{
+  "questions": [
+    {
+      "id": "Genesis1",
+      "bookGroup": "Genesis",
+      "ansIdx": 1,
+      "en": {
+        "q": "What did God create on the fifth day?",
+        "options": [
+          "Stars",
+          "Birds",
+          "Reptiles"
+        ],
+        "ref": "Genesis 1:21"
+      },
+      "ta": {
+        "q": "கடவுள் ஐந்தாம் நாளில் எவற்றை உருவாக்கினார்?",
+        "options": [
+          "விண்மீன்கள்",
+          "பறவைகள்",
+          "ஊர்வன"
+        ],
+        "ref": "ஆதியாகமம் 1:21"
+      }
+    },
+    {
+      "id": "Genesis2",
+      "bookGroup": "Genesis",
+      "ansIdx": 0,
+      "en": {
+        "q": "Husband shall leave his mother and father and be with his wife. Why ?",
+        "options": [
+          "Because they are one body",
+          "Because she is the flesh of his flesh",
+          "Because she is taken from the rib"
+        ],
+        "ref": "Genesis 2:24"
+      },
+      "ta": {
+        "q": "கணவன் தன் தாய் தந்தையைவிட்டு மனைவியுடன் ஒன்றித்திருப்பான் . ஏன்?",
+        "options": [
+          "இருவரும் ஒரே உடலாய் இருப்பதால்",
+          "சதையின் சதையாய் ஆனதால்",
+          "விலா எலும்பில் இருந்து எடுக்கப்பட்டதால்"
+        ],
+        "ref": "ஆதியாகமம் 2:24"
+      }
+    },
+    {
+      "id": "Genesis3",
+      "bookGroup": "Genesis",
+      "ansIdx": 2,
+      "en": {
+        "q": "\"Why did you make me angry?\" Who said these words?",
+        "options": [
+          "Cain",
+          "Abel",
+          "God"
+        ],
+        "ref": "Genesis 4:6"
+      },
+      "ta": {
+        "q": "நீ ஏன் சினமுற்றிருக்கிறாய்?இது யாருடைய கூற்று?",
+        "options": [
+          "காயீன்",
+          "ஆபேல்",
+          "ஆண்டவர்"
+        ],
+        "ref": "ஆதியாகமம் 4:6"
+      }
+    },
+    {
+      "id": "Genesis4",
+      "bookGroup": "Genesis",
+      "ansIdx": 0,
+      "en": {
+        "q": "How many years did Adam live?",
+        "options": [
+          "930",
+          "912",
+          "950"
+        ],
+        "ref": "Genesis 5:5"
+      },
+      "ta": {
+        "q": "ஆதாம் எத்தனை வருஷம் வாழ்ந்தான்?",
+        "options": [
+          "930",
+          "912",
+          "950"
+        ],
+        "ref": "ஆதியாகமம் 5:5"
+      }
+    },
+    {
+      "id": "Genesis5",
+      "bookGroup": "Genesis",
+      "ansIdx": 0,
+      "en": {
+        "q": "Why did God grieve for creating human beings in this world?",
+        "options": [
+          "The evil thoughts of human beings",
+          "They did not obey God",
+          "They forget the Creator"
+        ],
+        "ref": "Genesis 6:5,6"
+      },
+      "ta": {
+        "q": "மண்ணுலகில் மனிதரை உருவாக்கியதற்காக ஆண்டவர் ஏன் மனம் வருந்தினார்?",
+        "options": [
+          "மனித இதயத்தின் சிந்தனை முழுதும் தீமையே",
+          "கடவுளுக்கு கீழ்படியாததால்",
+          "ஆண்டவரை மறந்ததால்"
+        ],
+        "ref": "ஆதியாகமம் 6:5,6"
+      }
+    },
+    {
+      "id": "Genesis6",
+      "bookGroup": "Genesis",
+      "ansIdx": 1,
+      "en": {
+        "q": "During the days of Noah how many days did the flood increase?",
+        "options": [
+          "40 days",
+          "150 days",
+          "15 days"
+        ],
+        "ref": "Genesis 7:24"
+      },
+      "ta": {
+        "q": "நோவாவின் காலத்தில் எத்தனை நாள் மண்ணுலகில் வெள்ளம் பாய்ந்து பெருகிற்று?",
+        "options": [
+          "40 நாள்",
+          "150 நாள்",
+          "15 நாள்"
+        ],
+        "ref": "ஆதியாகமம் 7:24"
+      }
+    },
+    {
+      "id": "Genesis7",
+      "bookGroup": "Genesis",
+      "ansIdx": 2,
+      "en": {
+        "q": "What did God give as a sign of first covenant?",
+        "options": [
+          "Circumcision",
+          "Clouds",
+          "Rainbow"
+        ],
+        "ref": "Genesis 9:13"
+      },
+      "ta": {
+        "q": "முதல் உடன்படிக்கையின் அடையாளமாக ஆண்டவர் எதை கொடுத்தார்?",
+        "options": [
+          "விருத்தசேதனம்",
+          "மேகம்",
+          "வானவில்"
+        ],
+        "ref": "ஆதியாகமம் 9:13"
+      }
+    },
+    {
+      "id": "Genesis8",
+      "bookGroup": "Genesis",
+      "ansIdx": 0,
+      "en": {
+        "q": "\"Lord! What will you give me?\". What was Abraham desperate about?",
+        "options": [
+          "A child",
+          "A blessing",
+          "A Right"
+        ],
+        "ref": "Genesis 15:2"
+      },
+      "ta": {
+        "q": "ஆண்டவரே! எனக்கு என்ன தருவீர்?என ஆபிராம் ஏங்கியது எதற்காக?",
+        "options": [
+          "குழந்தைக்காக",
+          "ஆசீருக்காக",
+          "உரிமைக்காக"
+        ],
+        "ref": "ஆதியாகமம் 15:2"
+      }
+    },
+    {
+      "id": "Genesis9",
+      "bookGroup": "Genesis",
+      "ansIdx": 2,
+      "en": {
+        "q": "Who was the son who died before his father died?",
+        "options": [
+          "Terah",
+          "Nahor",
+          "Haran"
+        ],
+        "ref": "Genesis 11:28"
+      },
+      "ta": {
+        "q": "தந்தை இறப்பதற்கு முன்னே இறந்த மகன் யார்?",
+        "options": [
+          "தெராகு",
+          "நாகோர்",
+          "ஹாரான்"
+        ],
+        "ref": "ஆதியாகமம் 11:28"
+      }
+    },
+    {
+      "id": "Genesis10",
+      "bookGroup": "Genesis",
+      "ansIdx": 0,
+      "en": {
+        "q": "Where do we read these lines, \"She is my sister!\"?",
+        "options": [
+          "in Genesis chapter 12, 20",
+          "in Genesis chapter 12, 18",
+          "in Genesis chapter 19, 20"
+        ],
+        "ref": "Genesis 12:13; 20:2"
+      },
+      "ta": {
+        "q": "நீ என் சகோதரி எனச்சொல்லிவிடு, என்ற வரியை எங்கெங்கு வாசிக்கிறோம்?",
+        "options": [
+          "தொடக்கநூல் (ஆதியாகமம்) 12 மற்றும் 20ம் அதிகாரத்தில்",
+          "தொடக்கநூல் (ஆதியாகமம்) 12 மற்றும் 18ம் அதிகாரத்தில்",
+          "தொடக்கநூல் (ஆதியாகமம்) 19 மற்றும் 20ம் அதிகாரத்தில்"
+        ],
+        "ref": "ஆதியாகமம் 12:13; 20:2"
+      }
+    },
+    {
+      "id": "Genesis11",
+      "bookGroup": "Genesis",
+      "ansIdx": 0,
+      "en": {
+        "q": "Who was the priest of the Most High God?",
+        "options": [
+          "Melchizedek",
+          "The king of Sodom",
+          "king of Salem"
+        ],
+        "ref": "Genesis 14:18"
+      },
+      "ta": {
+        "q": "உன்னத கடவுளின் அர்ச்சராக இருந்தவர் பெயர் என்ன?",
+        "options": [
+          "மெல்கிசேதேக்கு",
+          "சோதோம் ராஜா",
+          "சாலேம் ராஜா"
+        ],
+        "ref": "ஆதியாகமம் 14:18"
+      }
+    },
+    {
+      "id": "Genesis12",
+      "bookGroup": "Genesis",
+      "ansIdx": 2,
+      "en": {
+        "q": "\"I have now seen the One who sees me\", who said these words?",
+        "options": [
+          "Ishmael",
+          "Sarah",
+          "Hagar"
+        ],
+        "ref": "Genesis 16:13"
+      },
+      "ta": {
+        "q": "என்னை காண்பவரை நானும் இங்கே கண்டேன் அல்லவா? இது யாருடைய கூற்று?",
+        "options": [
+          "இஸ்மயேல்",
+          "சாரா",
+          "ஆகார்"
+        ],
+        "ref": "ஆதியாகமம் 16:13"
+      }
+    },
+    {
+      "id": "Genesis13",
+      "bookGroup": "Genesis",
+      "ansIdx": 0,
+      "en": {
+        "q": "Who was the father and the sons who were circumcised on the same day?",
+        "options": [
+          "Abraham, Ishmael",
+          "Abraham, Isaac",
+          "Lot and Isaac"
+        ],
+        "ref": "Genesis 17:26"
+      },
+      "ta": {
+        "q": "ஒரே நாளில் தகப்பனுக்கும் மகனுக்கும் விருத்தசேதனம் செய்யப்பட்டது யார் யாருக்கு?",
+        "options": [
+          "ஆபிரகாம்,இஸ்மயேல்",
+          "ஆபிரகாம்,ஈசாக்கு",
+          "லோத்து,ஈசாக்கு"
+        ],
+        "ref": "ஆதியாகமம் 17:26"
+      }
+    },
+    {
+      "id": "Genesis14",
+      "bookGroup": "Genesis",
+      "ansIdx": 1,
+      "en": {
+        "q": "What did God make the Heavens pour on Sodom and Gomorrah?",
+        "options": [
+          "Rain and Snow",
+          "Sulphur and Fire",
+          "Fire, Thunder and Lightening"
+        ],
+        "ref": "Genesis 19:24"
+      },
+      "ta": {
+        "q": "சோதோம்,கொமோரா நகர்களின்மேல் ஆண்டவர் எதை வானத்திலிருந்து பொழியச்செய்தார்?",
+        "options": [
+          "மழையும்,பனியும்",
+          "கந்தகமும்,நெருப்பும்",
+          "நெருப்பும்,இடி,மின்னல்"
+        ],
+        "ref": "ஆதியாகமம் 19:24"
+      }
+    },
+    {
+      "id": "Genesis15",
+      "bookGroup": "Genesis",
+      "ansIdx": 0,
+      "en": {
+        "q": "\"Behold, I have given your brother 1,000 pieces of silver.\" Who gave this to whom?",
+        "options": [
+          "Abimelech to Sarah",
+          "Abraham to Abimelech",
+          "God to Abraham"
+        ],
+        "ref": "Genesis 20:16"
+      },
+      "ta": {
+        "q": "இதோ, உன் சகோதரருக்கு 1000 வெள்ளிக்காசு கொடுத்துள்ளேன். யார் யாருக்கு கொடுத்தது?",
+        "options": [
+          "அபிமெலேக்கு சாராவிடம்",
+          "ஆபிரகாம் அபிமேலேக்கிடம்",
+          "கடவுள் ஆபிரகாமுக்கு"
+        ],
+        "ref": "ஆதியாகமம் 20:16"
+      }
+    },
+    {
+      "id": "Genesis16",
+      "bookGroup": "Genesis",
+      "ansIdx": 1,
+      "en": {
+        "q": "What did Rebecca do as soon as she saw Isaac?",
+        "options": [
+          "She devoted herself to Isaac",
+          "She took her veil and covered herself",
+          "She introduced herself to Isaac"
+        ],
+        "ref": "Genesis 24:65"
+      },
+      "ta": {
+        "q": "ரெபேக்கா ஈசாக்கை கண்டவுடன் என்ன செய்தாள்?",
+        "options": [
+          "ஈசாக்கை பணிந்துக்கொண்டாள்.",
+          "தம் முக்காட்டை எடுத்து தம்மை மூடிக்கொண்டாள்.",
+          "தான் யாரென்று ஈசாக்குக்கு அறிமுகப்படுத்திக்கொண்டாள்."
+        ],
+        "ref": "ஆதியாகமம் 24:65"
+      }
+    },
+    {
+      "id": "Genesis17",
+      "bookGroup": "Genesis",
+      "ansIdx": 2,
+      "en": {
+        "q": "Certain matters against the son distressed Abraham. Which son was it?",
+        "options": [
+          "Simran",
+          "Isaac",
+          "Ishmael"
+        ],
+        "ref": "Genesis 21:11"
+      },
+      "ta": {
+        "q": "தன் மகனுக்கு எதிரான வார்த்தை ஆபிரகாமுக்கு மிகுந்த வேதனையாயிருந்தது. யார் அந்த மகன்?",
+        "options": [
+          "சிம்ரான்",
+          "ஈசாக்கு",
+          "இஸ்மயேல்"
+        ],
+        "ref": "ஆதியாகமம் 21:11"
+      }
+    },
+    {
+      "id": "Exodus1",
+      "bookGroup": "Exodus",
+      "ansIdx": 2,
+      "en": {
+        "q": "What was Moses's reply when Pharaoh said, \"Go, sacrifice to your God here in this land\"?",
+        "options": [
+          "We will sacrifice to the Lord only in the desert",
+          "Wont the Egyptians hit us?",
+          "The sacrifices we offer the LORD our God would be detestable to the Egyptians"
+        ],
+        "ref": "Exodus 8:26"
+      },
+      "ta": {
+        "q": "இந்த நாட்டிலேயே உங்கள் கடவுளுக்கு பலியிடுங்கள் என்று சொன்ன பார்வோனுக்கு மோசேயின் பதில் என்ன?",
+        "options": [
+          "பாலைநிலத்தில்தான் நாங்கள் கடவுளுக்கு பலியிடுவோம்",
+          "எகிப்தியர் எங்களை அடிப்பார்களே.",
+          "எகிப்தியருக்கு அருவருப்பானதை எங்கள் கடவுளாகிய ஆண்டவருக்கு நாங்கள் பலியிடுவதாகுமே."
+        ],
+        "ref": "யாத்திராகமம் 8:26"
+      }
+    },
+    {
+      "id": "Exodus2",
+      "bookGroup": "Exodus",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did the Hebrew midwives reply to the Egyptian King",
+        "options": [
+          "They are vigorous and they give birth before the midwives arrive",
+          "We fear God",
+          "We will not kill the infants"
+        ],
+        "ref": "Exodus 1:19"
+      },
+      "ta": {
+        "q": "எகிப்திய மன்னன் கூறியதற்கு எபிரேய மருத்துவ பெண்களின் பதில் என்ன?",
+        "options": [
+          "மருத்துவப்பெண் [நாங்கள்] வருமுன்னரே அவர்களுக்கு பிள்ளைப்பேறு ஆகிவிடுகிறது.",
+          "நாங்கள் கடவுளுக்கு அஞ்சி இருக்கிறோம்.",
+          "குழந்தைகளை நாங்கள் கொல்லமாட்டோம்."
+        ],
+        "ref": "யாத்திராகமம் 1:19"
+      }
+    },
+    {
+      "id": "Exodus3",
+      "bookGroup": "Exodus",
+      "ansIdx": 1,
+      "en": {
+        "q": "Who were the sons of Amram?",
+        "options": [
+          "Korah and Nepheg",
+          "Aaron and Moses",
+          "Libni and Shimei"
+        ],
+        "ref": "Exodus 6:20"
+      },
+      "ta": {
+        "q": "அம்ராம் பெற்ற பிள்ளைகள் யார்? யார்?",
+        "options": [
+          "கோராகு,நெபேகு",
+          "ஆரோன்,மோசே",
+          "லிப்னி,சிமெயி"
+        ],
+        "ref": "யாத்திராகமம் 6:20"
+      }
+    },
+    {
+      "id": "Exodus4",
+      "bookGroup": "Exodus",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did Moses say when Pharaoh said, \"Get out of my sight! Make sure you do not appear before me again\"?",
+        "options": [
+          "I will never appear before you again",
+          "Give me the sacrifices that should be given to our Lord",
+          "Pharaoh, Don't you trust God even after seeing so many wonders He had made?"
+        ],
+        "ref": "Exodus 10:29"
+      },
+      "ta": {
+        "q": "இனி என் முகத்தில் விழிக்காதே, என்று பார்வோன் கூறியதற்கு மோசேயின் பதில் என்ன?",
+        "options": [
+          "இனி உன் முகத்தில் விழிக்கப்போவதில்லை",
+          "எங்கள் ஆண்டவருக்கு செலுத்துவதற்கான பலிகளை என் கையில் தாரும்",
+          "பார்வோனே, இத்தனை அற்புத,அதிசய,அடையாளங்களை கண்டும் இன்னும் கடவுளை நம்பவில்லையா?"
+        ],
+        "ref": "யாத்திராகமம் 10:29"
+      }
+    },
+    {
+      "id": "Exodus5",
+      "bookGroup": "Exodus",
+      "ansIdx": 2,
+      "en": {
+        "q": "What did the Lord say when His anger burned against Moses?",
+        "options": [
+          "I will speak on behalf of you",
+          "Aaron will be like God to you",
+          "I will help both of you speak and teach you what to do"
+        ],
+        "ref": "Exodus 4:15"
+      },
+      "ta": {
+        "q": "ஆண்டவர் மோசேயின் மேல் சினம் கொண்டு கூறியது என்ன?",
+        "options": [
+          "உனக்கு பதிலாக நானே பேசுவேன்",
+          "ஆரோன் உனக்கு கடவுள் போல இருப்பான்",
+          "நான் உன் வாயிலும் ஆரோன் வாயிலும் இருந்துக்கொண்டு நான் செய்ய வேண்டியதை அறிவுறுத்துவேன்"
+        ],
+        "ref": "யாத்திராகமம் 4:15"
+      }
+    },
+    {
+      "id": "Exodus6",
+      "bookGroup": "Exodus",
+      "ansIdx": 1,
+      "en": {
+        "q": "To whom did God say \"I am who I am\"",
+        "options": [
+          "Pharaoh said Moses",
+          "God said to Moses",
+          "God said to the Israelites"
+        ],
+        "ref": "Exodus 3:14"
+      },
+      "ta": {
+        "q": "இருக்கின்றவராக இருக்கின்றவர் நானே!இது யார் யாரிடம் கூறியது?",
+        "options": [
+          "பார்வோன் மோசேயிடம் கூறியது",
+          "கடவுள் மோசேயிடம் கூறியது",
+          "கடவுள் இஸ்ரயேல் மக்களிடம் கூறியது"
+        ],
+        "ref": "யாத்திராகமம் 3:14"
+      }
+    },
+    {
+      "id": "Exodus7",
+      "bookGroup": "Exodus",
+      "ansIdx": 0,
+      "en": {
+        "q": "How did God answer when Moses spoke to HIM at the mount Sinai ?",
+        "options": [
+          "through thunders",
+          "descended on Fire",
+          "through the sound of trumpet"
+        ],
+        "ref": "Exodus 19:19"
+      },
+      "ta": {
+        "q": "சீனாய் மலையில் மோசே பேசியபொழுது கடவுள் எவ்வாறு விடையளித்தார்?",
+        "options": [
+          "இடிமுழக்கத்தில் விடையளித்தார்",
+          "நெருப்பில் இருந்து இறங்கி வந்து விடையளித்தார்",
+          "எக்காள சத்தத்தோடு விடையளித்தார்"
+        ],
+        "ref": "யாத்திராகமம் 19:19"
+      }
+    },
+    {
+      "id": "Exodus8",
+      "bookGroup": "Exodus",
+      "ansIdx": 1,
+      "en": {
+        "q": "There will be loud wailing throughout Egypt - worse than there has ever been or ever will be again. Why ?",
+        "options": [
+          "because Israelites left Egypt",
+          "Every firstborn son in Egypt will die, from the firstborn of Pharaoh who sits on the throne to the firstborn of the slave girl who is at her hand mill",
+          "God is going to distinguish the Israelites and the Egyptians"
+        ],
+        "ref": "Exodus 11:5; 12:29"
+      },
+      "ta": {
+        "q": "இதுவரை இருந்திராததும் இனி இருக்கப்போகாததுமான பெரும் புலம்பல் எகிப்து நாடெங்கும் கேட்கும்,ஏன்?",
+        "options": [
+          "இஸ்ரவேலர் எகிப்தைவிட்டு புறப்பட்டதால்",
+          "பார்வோனின் தலைமகன் முதல் மாவரைக்கும் அடிமைப்பெண்ணின் தலைமகன் வரை இறந்து விடுவர் என்பதால்",
+          "ஆண்டவர் இஸ்ரவேலரையும்,எகிப்தியரையும்,வேறுபடுத்தி செயலாற்ற போவதால்"
+        ],
+        "ref": "யாத்திராகமம் 11:5; 12:29"
+      }
+    },
+    {
+      "id": "Exodus9",
+      "bookGroup": "Exodus",
+      "ansIdx": 2,
+      "en": {
+        "q": "How long, wide and high is the Ark of the Covenant?",
+        "options": [
+          "Two and a half cubits long, a cubit wide, and a cubit high",
+          "One and a half cubits long, two and a half cubit wide, and a cubit high",
+          "Two and a half cubits long, a cubit and a half cubit wide, and a cubit and a half high"
+        ],
+        "ref": "Exodus 25:10"
+      },
+      "ta": {
+        "q": "உடன்படிக்கை பேழையின் நீளம்,அகலம்,உயரம்,எவ்வளவு?",
+        "options": [
+          "நீளம் இரண்டரை முழம்,அகலம் ஒரு முழம்,உயரம் ஒரு முழம்",
+          "நீளம் ஒன்றரை முழம்,அகலம் இரண்டரை முழம்,உயரம் ஒரு முழம்",
+          "நீளம் இரண்டரை முழம்,அகலம் ஒன்றரை முழம்,உயரம் ஒன்றரை முழம்."
+        ],
+        "ref": "யாத்திராகமம் 25:10"
+      }
+    },
+    {
+      "id": "Exodus10",
+      "bookGroup": "Exodus",
+      "ansIdx": 1,
+      "en": {
+        "q": "What song did Miriam sing playing her tambourine?",
+        "options": [
+          "Who is like you Lord?",
+          "The horse and a horse rider, He has hurdled into the sea",
+          "You uprooted the enemies through your might"
+        ],
+        "ref": "Exodus 15:20"
+      },
+      "ta": {
+        "q": "மிரியாம் கஞ்சிரா கொட்டி பல்லவியாக பாடிய பாட்டு யாது?",
+        "options": [
+          "ஆண்டவரே,தெய்வங்களுள் உமக்கு நிகரானவர் எவர்?",
+          "குதிரையையும்,குதிரை வீரனையும் கடலுக்குள் மூழ்கடித்தார்",
+          "உம் மாபெரும் மாட்சியால் உமது எதிரிகளை தகர்த்தெரிந்தீர்"
+        ],
+        "ref": "யாத்திராகமம் 15:20"
+      }
+    },
+    {
+      "id": "Exodus11",
+      "bookGroup": "Exodus",
+      "ansIdx": 2,
+      "en": {
+        "q": "What is the Feast of Harvest?",
+        "options": [
+          "To gather the fruits of labour",
+          "To bring God into the house",
+          "Harvest of the first fruit of the crops you sow in the field"
+        ],
+        "ref": "Exodus 23:16"
+      },
+      "ta": {
+        "q": "அறுவடை விழா என்றால் என்ன?",
+        "options": [
+          "உழைப்பின் பயனை ஓன்று சேர்ப்பது",
+          "கடவுளாகிய ஆண்டவரின் இல்லத்துக்கு கொண்டு வருவது",
+          "வயலில் விதைத்து பயிராகும் உழைப்பின் முதல் விளைச்சல் ஆகும்"
+        ],
+        "ref": "யாத்திராகமம் 23:16"
+      }
+    },
+    {
+      "id": "Exodus12",
+      "bookGroup": "Exodus",
+      "ansIdx": 0,
+      "en": {
+        "q": "How many years did the Israelites dwell in Egypt?",
+        "options": [
+          "430 years",
+          "400 years",
+          "410 years"
+        ],
+        "ref": "Exodus 12:40"
+      },
+      "ta": {
+        "q": "இஸ்ரயேல் மக்கள் எகிப்து நாட்டில் எத்தனை ஆண்டுகள் வாழ்ந்தனர்?",
+        "options": [
+          "430 ஆண்டுகள்.வாழ்ந்தனர்",
+          "400 ஆண்டுகள் வாழ்ந்தனர்",
+          "410 ஆண்டுகள் வாழ்ந்தனர்"
+        ],
+        "ref": "யாத்திராகமம் 12:40"
+      }
+    },
+    {
+      "id": "Exodus13",
+      "bookGroup": "Exodus",
+      "ansIdx": 0,
+      "en": {
+        "q": "How much is one shekel?",
+        "options": [
+          "20 gerahs",
+          "10 gerahs",
+          "2 gerahs"
+        ],
+        "ref": "Exodus 30:13"
+      },
+      "ta": {
+        "q": "ஒரு செக்கேல் என்பது எவ்வளவு?",
+        "options": [
+          "20 கேரா",
+          "10 கேரா",
+          "2 கேரா"
+        ],
+        "ref": "யாத்திராகமம் 30:13"
+      }
+    },
+    {
+      "id": "Exodus14",
+      "bookGroup": "Exodus",
+      "ansIdx": 1,
+      "en": {
+        "q": "Why was the place called Massa?",
+        "options": [
+          "Because the Israelites quarreled at that place",
+          "They tested the Lord if He is among them or not",
+          "Because the water came out of the rock"
+        ],
+        "ref": "Exodus 17:7"
+      },
+      "ta": {
+        "q": "\"மாசா\" என்று பெயரிட்டு அழைக்கப்பட்டது ஏன்?எதனால்?",
+        "options": [
+          "இஸ்ரயேல் மக்கள் அந்த இடத்தில் வாதாடியதால்",
+          "ஆண்டவர் தம்மோடு இருக்கிறாரா?இல்லையா?என்று சோதித்ததால்",
+          "பாறையில் இருந்து தண்ணீர் வந்ததால்"
+        ],
+        "ref": "யாத்திராகமம் 17:7"
+      }
+    },
+    {
+      "id": "Exodus15",
+      "bookGroup": "Exodus",
+      "ansIdx": 2,
+      "en": {
+        "q": "Who said, \"The Egyptians you see today you will never see again\"",
+        "options": [
+          "God",
+          "Aaron",
+          "Moses"
+        ],
+        "ref": "Exodus 14:13"
+      },
+      "ta": {
+        "q": "இன்று நீங்கள் காணும் எகிப்தியரை இனிமேல் என்றுமே காணப்போவதில்லை. இது யாருடைய கூற்று?",
+        "options": [
+          "ஆண்டவர்",
+          "ஆரோன்",
+          "மோசே"
+        ],
+        "ref": "யாத்திராகமம் 14:13"
+      }
+    },
+    {
+      "id": "Exodus16",
+      "bookGroup": "Exodus",
+      "ansIdx": 1,
+      "en": {
+        "q": "How should the breastpiece for the decision making be fashioned?",
+        "options": [
+          "Place the precious stones on it",
+          "fill it with the work of the skilled craftsman",
+          "work with Scarlet yarn"
+        ],
+        "ref": "Exodus 28:15"
+      },
+      "ta": {
+        "q": "தீர்ப்பு கூறும் மார்புப் பட்டை எவ்வாறு அமைய வேண்டும்?",
+        "options": [
+          "கற்களை வரிசையாக அதின்மேல் பதிக்க வேண்டும்",
+          "கலை வேலைப்பாட்டுடன் அமைய வேண்டும்.",
+          "கருஞ்சிவப்பு,சிவப்பு நிற நூலால் முறுக்கேற்றி அமைக்க வேண்டும்"
+        ],
+        "ref": "யாத்திராகமம் 28:15"
+      }
+    },
+    {
+      "id": "Exodus17",
+      "bookGroup": "Exodus",
+      "ansIdx": 0,
+      "en": {
+        "q": "Which will separate the Holy Place and the Most Holy Place?",
+        "options": [
+          "Curtain",
+          "Ark of the Covenant",
+          "Mercy Seat"
+        ],
+        "ref": "Exodus 26:33"
+      },
+      "ta": {
+        "q": "தூயகத்தையும்,திருத்தூயகத்தையும் பிரிப்பது எது?",
+        "options": [
+          "தொங்குதிரை",
+          "உடன்படிக்கை பேழை",
+          "இரக்கத்தின் இருக்கை"
+        ],
+        "ref": "யாத்திராகமம் 26:33"
+      }
+    },
+    {
+      "id": "1 Samuel1",
+      "bookGroup": "Samuel",
+      "ansIdx": 2,
+      "en": {
+        "q": "Which of Elkanah's wives had children first?",
+        "options": [
+          "Abigail",
+          "Hannah",
+          "Peninnah"
+        ],
+        "ref": "1 Samuel 1:1,2"
+      },
+      "ta": {
+        "q": "எல்க்கானாவின் எந்த மனைவிக்கு குழந்தைகள் இருந்தன ?",
+        "options": [
+          "அபிகாயில்",
+          "அன்னா",
+          "பெனின்னா"
+        ],
+        "ref": "1 சாமுவேல் 1:1,2"
+      }
+    },
+    {
+      "id": "1 Samuel2",
+      "bookGroup": "Samuel",
+      "ansIdx": 1,
+      "en": {
+        "q": "What did Eli think as he observed Hannah pray?",
+        "options": [
+          "She was a true Israelite",
+          "She was drunk",
+          "She was in intercessory prayer"
+        ],
+        "ref": "1 Samuel 1:12,16"
+      },
+      "ta": {
+        "q": "அன்னா மன்றாடிக்கொண்டிருந்த போது ஏலி என்ன கருதினார்?",
+        "options": [
+          "அவள் ஒரு தூய இஸ்ராயேல்",
+          "குடிக்காரி",
+          "ஆழிந்த பிரார்த்தனை"
+        ],
+        "ref": "1 சாமுவேல் 1:12,16"
+      }
+    },
+    {
+      "id": "1 Samuel3",
+      "bookGroup": "Samuel",
+      "ansIdx": 0,
+      "en": {
+        "q": "Where was Saul when Samuel wanted to present him to the people at Mizpah?",
+        "options": [
+          "Hid among the stuff",
+          "Looking for the asses",
+          "Looking for some anointing oil"
+        ],
+        "ref": "1 Samuel 10:17,22"
+      },
+      "ta": {
+        "q": "சாமுவேல் மக்களை மிஸ்பாவில் ஆண்டவட் திருமுன் அழைத்தபோது சவுல் எங்கே இருந்தார்?",
+        "options": [
+          "பொருட்குவியலிடையே ஒளிந்து இருந்தான்",
+          "கழுதைகளைப் பார்த்துக் கொண்டிருந்தான்",
+          "சில அபிஷேக எண்ணையைத் தேடிக்கொண்டிருந்தான்"
+        ],
+        "ref": "1 சாமுவேல் 10:17,22"
+      }
+    },
+    {
+      "id": "1 Samuel4",
+      "bookGroup": "Samuel",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did Samuel's mother bring him each year?",
+        "options": [
+          "A coat",
+          "Money",
+          "Food"
+        ],
+        "ref": "1 Samuel 2:18,19"
+      },
+      "ta": {
+        "q": "சாமுவேலின் தாய் அவனுக்காக ஆண்டுதோறும் என்ன கொடுப்பாள்?",
+        "options": [
+          "ஒரு சிற்றாடை",
+          "பணம்",
+          "உணவு"
+        ],
+        "ref": "1 சாமுவேல் 2:18,19"
+      }
+    },
+    {
+      "id": "1 Samuel5",
+      "bookGroup": "Samuel",
+      "ansIdx": 0,
+      "en": {
+        "q": "Who did Samuel think had called him at night?",
+        "options": [
+          "Eli",
+          "God",
+          "His mother"
+        ],
+        "ref": "1 Samuel 3:1,8"
+      },
+      "ta": {
+        "q": "இரவில் யார் அழைத்தார் என்று சாமுவேல் நினைத்தார்?",
+        "options": [
+          "ஏலி",
+          "கடவுள்",
+          "தாய்"
+        ],
+        "ref": "1 சாமுவேல் 3:1,8"
+      }
+    },
+    {
+      "id": "1 Samuel6",
+      "bookGroup": "Samuel",
+      "ansIdx": 1,
+      "en": {
+        "q": "What did Eli tell Samuel to say when he realized it was the LORD calling?",
+        "options": [
+          "Go back to sleep until you have another dream",
+          "Speak, LORD; for your servant hears",
+          "Lord, what wilt thou have me to do?"
+        ],
+        "ref": "1 Samuel 3:8,10"
+      },
+      "ta": {
+        "q": "ஆண்டவர் தாம் சாமுவேலை அழைத்தார் என்று ஏலி தெரிந்துக் கொண்டபிறகு அவனிடம் என்ன கூறினார்?",
+        "options": [
+          "அடுத்த கனவு வரும் வரை போய் தூங்கு",
+          "ஆண்டவரே பேசும் உம் அடியான் கேட்கிறேன்",
+          "ஆண்டவரே நான் என்ன செய்யும்படி நீர் எனக்கு சித்தமாயிருக்கிறீர் என்றான்"
+        ],
+        "ref": "1 சாமுவேல் 3:8,10"
+      }
+    },
+    {
+      "id": "1 Samuel7",
+      "bookGroup": "Samuel",
+      "ansIdx": 2,
+      "en": {
+        "q": "What did Israel do when they brought the Ark of the Covenant into camp?",
+        "options": [
+          "Built an altar",
+          "Hid in their tents",
+          "Shouted with a great shout"
+        ],
+        "ref": "1 Samuel 4:5"
+      },
+      "ta": {
+        "q": "ஆண்டவரது உடன்படிக்கை பேழை பாளையத்திற்குள் வந்ததும் இஸ்ரயேலர் என்ன செய்தனர்?",
+        "options": [
+          "பலிபீடம் அமைத்தார்கள்",
+          "கூடாரங்களில் ஒளிந்துக்கொண்டார்கள்",
+          "பெரும் ஆரவாரம் செய்தனர்"
+        ],
+        "ref": "1 சாமுவேல் 4:5"
+      }
+    },
+    {
+      "id": "1 Samuel8",
+      "bookGroup": "Samuel",
+      "ansIdx": 1,
+      "en": {
+        "q": "From what tribe was Saul?",
+        "options": [
+          "Asher",
+          "Benjamin",
+          "Joseph"
+        ],
+        "ref": "1 Samuel 9:21,24"
+      },
+      "ta": {
+        "q": "சவுல் எந்த குலத்தை சார்ந்தவர்?",
+        "options": [
+          "ஆசேர்",
+          "பென்யமின்",
+          "யோசேப்பு"
+        ],
+        "ref": "1 சாமுவேல் 9:21,24"
+      }
+    },
+    {
+      "id": "1 Samuel9",
+      "bookGroup": "Samuel",
+      "ansIdx": 2,
+      "en": {
+        "q": "What name means \"The glory is departed from Israel: for the ark of God is taken\"?",
+        "options": [
+          "Abner",
+          "Absalom",
+          "Ichabod"
+        ],
+        "ref": "1 Samuel 4:21,22"
+      },
+      "ta": {
+        "q": "'இஸ்ரயேலினின்று மாட்சி அகன்று விட்டது' என்னும் பொருள்பட பெயர் என்ன?",
+        "options": [
+          "அப்னேர்",
+          "அப்சலோம்",
+          "இக்கபோது"
+        ],
+        "ref": "1 சாமுவேல் 4:21,22"
+      }
+    },
+    {
+      "id": "1 Samuel10",
+      "bookGroup": "Samuel",
+      "ansIdx": 1,
+      "en": {
+        "q": "What happened when the ark was set beside Dagon?",
+        "options": [
+          "An earthquake shook the place",
+          "Dagon fell down twice before the ark",
+          "Fire came out of the ark"
+        ],
+        "ref": "1 Samuel 5:1,5"
+      },
+      "ta": {
+        "q": "கடவுளின் பேழையை தாகோன் சிலை அருகில் வைத்தபோது என்ன நடந்தது?",
+        "options": [
+          "அந்த இடத்தில் பூமி அதிர்ந்தது",
+          "தாகோன் சிலை ஆண்டவரின் பேழையின் முன் முகம் குப்புறத் தரையில் இருமுறை விழுந்து கிடந்தது",
+          "ஆண்டவரின் பேழையில் தீப் பற்றி எரிந்தது"
+        ],
+        "ref": "1 சாமுவேல் 5:1,5"
+      }
+    },
+    {
+      "id": "1 Samuel11",
+      "bookGroup": "Samuel",
+      "ansIdx": 1,
+      "en": {
+        "q": "Why did God strike down 50,070 men of Bethshemesh ?",
+        "options": [
+          "They committed fornication with the inhabitants of the land",
+          "They looked into the ark of the LORD",
+          "They worshipped Baal"
+        ],
+        "ref": "1 Samuel 6:17,20"
+      },
+      "ta": {
+        "q": "ஏன் ஆண்டவர் மக்களுள் எழுபது பேரையும் ஐம்பதினாயிரம் பேரையும் சாகடித்தார்?",
+        "options": [
+          "அவர்கள் தேசத்தின் குடிகளை வேசித்தனம் பண்ணினார்கள்",
+          "அவர்கள் ஆண்டவரின் பேழைக்குள் உற்று நோக்கினர்",
+          "அவர்கள் 'பால்' ஐ வழிப்பட்டார்கள்"
+        ],
+        "ref": "1 சாமுவேல் 6:17,20"
+      }
+    },
+    {
+      "id": "1 Samuel12",
+      "bookGroup": "Samuel",
+      "ansIdx": 1,
+      "en": {
+        "q": "Who was asked to come and get the ark ?",
+        "options": [
+          "Obed-edom",
+          "The inhabitants of Kirjathjearim",
+          "The Israelites"
+        ],
+        "ref": "1 Samuel 6:21"
+      },
+      "ta": {
+        "q": "ஆண்டவரின் பேழையை எடுத்து செல்வதற்கு யாரிடம் கூறினார்கள்?",
+        "options": [
+          "ஓபேத்திடம்",
+          "கிரியத்து எயாரிம் வாழ் மக்களுக்கு",
+          "இஸ்ரயேல் மக்களுக்கு"
+        ],
+        "ref": "1 சாமுவேல் 6:21"
+      }
+    },
+    {
+      "id": "1 Samuel13",
+      "bookGroup": "Samuel",
+      "ansIdx": 0,
+      "en": {
+        "q": "How did the LORD help Israel in battle against the Philistines?",
+        "options": [
+          "The LORD thundered with a great thunder",
+          "The LORD sent lightning",
+          "The Lord sent hailstones"
+        ],
+        "ref": "1 Samuel 7:5,11"
+      },
+      "ta": {
+        "q": "எவ்வாறு ஆண்டவர் பெலிஸ்தியரிடமிருந்து இஸ்ரயேலரைக் காப்பாற்றினார்?",
+        "options": [
+          "ஆண்டவர் பெலிஸ்தியர் மீது பேரிடி முழங்கச் செய்தார்.",
+          "ஆண்டவர் மின்னலை அனுப்பினார்",
+          "ஆண்டவர் பெருங்கல் மழையை அனுப்பினார்"
+        ],
+        "ref": "1 சாமுவேல் 7:5,11"
+      }
+    },
+    {
+      "id": "1 Samuel14",
+      "bookGroup": "Samuel",
+      "ansIdx": 2,
+      "en": {
+        "q": "What did Samuel call the stone he set up near Mizpah?",
+        "options": [
+          "Bethel",
+          "Elbethel",
+          "Ebenezer"
+        ],
+        "ref": "1 Samuel 7:12,13"
+      },
+      "ta": {
+        "q": "சாமுவேல் மிஸ்பாவுக்கும் சொனாவுக்கும் நடுவில் நிறுத்தின கல்லிற்கு என்னவென்று பெயரிட்டார்?",
+        "options": [
+          "பெத்தேல்",
+          "எல்பெத்தேல்",
+          "எபனேசர்"
+        ],
+        "ref": "1 சாமுவேல் 7:12,13"
+      }
+    },
+    {
+      "id": "1 Samuel15",
+      "bookGroup": "Samuel",
+      "ansIdx": 1,
+      "en": {
+        "q": "What can be said about Saul's physical stature?",
+        "options": [
+          "His shoulders were broader",
+          "He was taller",
+          "He was stronger"
+        ],
+        "ref": "1 Samuel 9:1,2"
+      },
+      "ta": {
+        "q": "சவுலின் உடல் உயரத்தைப் பற்றி என்னவென்று கூறலாம்?",
+        "options": [
+          "அவனுடைய தோள்கள் பரந்து இருந்தது",
+          "அனைவரையும்விட உயரமானவர்",
+          "அவன் பலசாலி"
+        ],
+        "ref": "1 சாமுவேல் 9:1,2"
+      }
+    },
+    {
+      "id": "1 Samuel16",
+      "bookGroup": "Samuel",
+      "ansIdx": 2,
+      "en": {
+        "q": "What did Nahash the Ammonite threaten to do?",
+        "options": [
+          "Attack the men of Jabeshgilead",
+          "Burn the fields of the men of Jabeshgilead",
+          "Thrust out the right eyes of the men of Jabeshgilead"
+        ],
+        "ref": "1 Samuel 11:1,2"
+      },
+      "ta": {
+        "q": "யாபேசு மக்களிடம் அம்மோனியன் நாகாசு என்ன கூறினான்?",
+        "options": [
+          "கிலயாதிலுள்ள ஆண்களை தாக்கு",
+          "கிலயாதிலுள்ள பயிர்களை நாசமாக்குவேன்",
+          "ஒவ்வொருவரின் வலக் கண்ணும் பிடுங்கப்படும்"
+        ],
+        "ref": "1 சாமுவேல் 11:1,2"
+      }
+    },
+    {
+      "id": "1 Samuel17",
+      "bookGroup": "Samuel",
+      "ansIdx": 2,
+      "en": {
+        "q": "Why did God send thunder and rain during the wheat harvest?",
+        "options": [
+          "Because of their idolatry",
+          "Because they had not yet brought back the ark",
+          "So they would see that their wickedness was great, in asking for a king"
+        ],
+        "ref": "1 Samuel 12:16,19"
+      },
+      "ta": {
+        "q": "கோதுமை அறுவடையன்று இடியும் மழையும் ஏன் அனுப்பினார்?",
+        "options": [
+          "ஏனெனில் அவர்கள் சிலை வழிபாடு செய்தனர்",
+          "ஏனெனில் அவர்கள் கடவுளின் பேழையை திரும்ப அளிக்காததால்",
+          "ஓர் அரசனைக் கேட்டது, ஆண்டவர் கண்முன் செய்த மாபெரும் குற்றம்"
+        ],
+        "ref": "1 சாமுவேல் 12:16,19"
+      }
+    },
+    {
+      "id": "I Kings1",
+      "bookGroup": "Kings",
+      "ansIdx": 1,
+      "en": {
+        "q": "Who made himself king without David knowing it?",
+        "options": [
+          "Benaiah",
+          "Adonijah",
+          "Joab"
+        ],
+        "ref": "I Kings 1:5,11"
+      },
+      "ta": {
+        "q": "தாவீதுக்கு தெரியாமல் தன்னைத்தானே அரசனாக்கிக் கொண்டவன் யார்?",
+        "options": [
+          "பெனயா",
+          "அதோனியா",
+          "யோவாபு"
+        ],
+        "ref": "I இராஜாக்கள் 1:5,11"
+      }
+    },
+    {
+      "id": "I Kings2",
+      "bookGroup": "Kings",
+      "ansIdx": 2,
+      "en": {
+        "q": "Who tore Jeroboam's new garment in twelve pieces and gave him ten pieces illustrating to Jeroboam that he would become king of ten tribes?",
+        "options": [
+          "Elisha",
+          "Elijah",
+          "Ahijah"
+        ],
+        "ref": "I Kings 11:26,33"
+      },
+      "ta": {
+        "q": "யார் தாம் போர்த்தியிருந்த புது சால்வையை எடுத்து பன்னிரு துண்டுகளாய்க் கிழித்து, எரொபவாமை நோக்கி ப்த்து குலங்களின் அரசராகப் போகிறார் என்று கூறினார்?",
+        "options": [
+          "எலிசா",
+          "எலியா",
+          "அகியா"
+        ],
+        "ref": "I இராஜாக்கள் 11:26,33"
+      }
+    },
+    {
+      "id": "I Kings3",
+      "bookGroup": "Kings",
+      "ansIdx": 2,
+      "en": {
+        "q": "How many years did David reign as king?",
+        "options": [
+          "7",
+          "20",
+          "40"
+        ],
+        "ref": "I Kings 2:10,12"
+      },
+      "ta": {
+        "q": "தாவீது எத்தனை ஆண்டுகள் இஸ்ரயேலின் மீது ஆட்சி செலுத்தினான்?",
+        "options": [
+          "7",
+          "20",
+          "40"
+        ],
+        "ref": "I இராஜாக்கள் 2:10,12"
+      }
+    },
+    {
+      "id": "I Kings4",
+      "bookGroup": "Kings",
+      "ansIdx": 1,
+      "en": {
+        "q": "Who killed Joab and was put over Solomon's army?",
+        "options": [
+          "Ahimaaz",
+          "Benaiah",
+          "Cushi"
+        ],
+        "ref": "I Kings 2:28,35"
+      },
+      "ta": {
+        "q": "யார் யோவாபைக் கொன்று சாலமோனின் படைகளின் மேல் தளபதியாக நியமிக்கப்பட்டான்?",
+        "options": [
+          "அகிமாஸ்",
+          "பெனாயா",
+          "கூசி"
+        ],
+        "ref": "I இராஜாக்கள் 2:28,35"
+      }
+    },
+    {
+      "id": "I Kings5",
+      "bookGroup": "Kings",
+      "ansIdx": 0,
+      "en": {
+        "q": "Who did Solomon marry?",
+        "options": [
+          "The daughter of Pharaoh, king of Egypt",
+          "The daughter of Hiram, king of Tyre",
+          "Abishag"
+        ],
+        "ref": "I Kings 3:1,2"
+      },
+      "ta": {
+        "q": "சாலமோன் யாரை மணந்துக் கொண்டான்?",
+        "options": [
+          "எகிப்து மன்னான பார்வோனின் மகளை",
+          "தீரின் மன்னான ஈராமின் மகளை",
+          "அபிசாக்கை"
+        ],
+        "ref": "I இராஜாக்கள் 3:1,2"
+      }
+    },
+    {
+      "id": "I Kings6",
+      "bookGroup": "Kings",
+      "ansIdx": 2,
+      "en": {
+        "q": "What did Solomon build at Ezion-Geber?",
+        "options": [
+          "A house for his wives",
+          "A place to store",
+          "A navy of ships"
+        ],
+        "ref": "I Kings 9:26"
+      },
+      "ta": {
+        "q": "சாலமோன் எட்சியோன் கெபேரில் என்ன கட்டினார்?",
+        "options": [
+          "மனைவிகளுக்காக் ஒரு வீட்டை",
+          "கூடாரத்தை",
+          "கப்பல்களை"
+        ],
+        "ref": "I இராஜாக்கள் 9:26"
+      }
+    },
+    {
+      "id": "I Kings7",
+      "bookGroup": "Kings",
+      "ansIdx": 1,
+      "en": {
+        "q": "How many proverbs Solomon speak?",
+        "options": [
+          "300",
+          "3000",
+          "1005"
+        ],
+        "ref": "I Kings 4:32"
+      },
+      "ta": {
+        "q": "சாலமோன் எவ்வளவு நீதிமொழிகளை உரைத்தார்?",
+        "options": [
+          "300",
+          "3000",
+          "1005"
+        ],
+        "ref": "I இராஜாக்கள் 4:32"
+      }
+    },
+    {
+      "id": "I Kings8",
+      "bookGroup": "Kings",
+      "ansIdx": 0,
+      "en": {
+        "q": "Upon seeing the achievements and wisdom of Solomon, who said \"The half was not told me: your wisdom and prosperity exceeds the fame which I heard\"?",
+        "options": [
+          "Queen of Sheba",
+          "Pharaoh, king of Egypt",
+          "Rezon the son of Eliadah"
+        ],
+        "ref": "I Kings 10:1,10"
+      },
+      "ta": {
+        "q": "யார் சாலமோனைப் பார்த்து, \"எங்குள்ளவற்றுள் பாதியைக் கூட அவர்கள் எனக்கு சொல்லவில்லையென அறிகிறேன். உண்மையில் நான் கேள்விப்பட்டதைவிட, உம் ஞானமும் செல்வமும் மிகுதியாய் இருக்கின்றன\" என்று கூறினார்?",
+        "options": [
+          "சேபா நாட்டு அரசி",
+          "எகிப்து மன்னன் பார்வோன்",
+          "எலியாதாவின் மகன் ரெசோன்"
+        ],
+        "ref": "I இராஜாக்கள் 10:1,10"
+      }
+    },
+    {
+      "id": "I Kings9",
+      "bookGroup": "Kings",
+      "ansIdx": 2,
+      "en": {
+        "q": "From whom did Solomon request timber from cedar trees?",
+        "options": [
+          "Bezaleel",
+          "Pharaoh, king of Egypt",
+          "Hiram, king of Tyre"
+        ],
+        "ref": "I Kings 5:1,6"
+      },
+      "ta": {
+        "q": "எந்த மன்னனிடம் கேதுரு மரங்களை வெட்டித்தருமாறு கேட்டான்?",
+        "options": [
+          "பேசலேல்",
+          "எகிப்து மன்னன் பார்வோன்",
+          "தீரின் மன்னன் ஈராமின்"
+        ],
+        "ref": "I இராஜாக்கள் 5:1,6"
+      }
+    },
+    {
+      "id": "I Kings10",
+      "bookGroup": "Kings",
+      "ansIdx": 0,
+      "en": {
+        "q": "How many years after Israel left Egypt did Solomon begin to build the temple?",
+        "options": [
+          "480",
+          "400",
+          "320"
+        ],
+        "ref": "I Kings 6:1"
+      },
+      "ta": {
+        "q": "இஸ்ரயேல் மக்கள் எகிப்து நாட்டிலிருந்து வெளியேறின எந்த ஆண்டு சாலமோன் ஆண்டவரின் இல்லத்தைக் கட்டத்தொடங்கினார்?",
+        "options": [
+          "480",
+          "400",
+          "320"
+        ],
+        "ref": "I இராஜாக்கள் 6:1"
+      }
+    },
+    {
+      "id": "I Kings11",
+      "bookGroup": "Kings",
+      "ansIdx": 1,
+      "en": {
+        "q": "What did Solomon request of the Lord when people prayed toward the temple?",
+        "options": [
+          "Blessings on the kingdom of Israel",
+          "To hear from heaven",
+          "Victory over their enemies"
+        ],
+        "ref": "I Kings 8:30,32,34,36,39,43,45,49"
+      },
+      "ta": {
+        "q": "சாலமோன் ஆண்டவரின் பலிபீடத்தை நோக்கி என்ன மன்றாடினார்?",
+        "options": [
+          "இஸ்ரயேல் மக்களின் மீது அருள்",
+          "விண்ணகத்திலிருந்து கேட்டு அருள்வீராக",
+          "எதிரிகளை வெற்றிக் கொள்ள"
+        ],
+        "ref": "I இராஜாக்கள் 8:30,32,34,36,39,43,45,49"
+      }
+    },
+    {
+      "id": "I Kings12",
+      "bookGroup": "Kings",
+      "ansIdx": 0,
+      "en": {
+        "q": "Of what material was the inside of the temple overlaid?",
+        "options": [
+          "Gold",
+          "Brass",
+          "Gopher wood"
+        ],
+        "ref": "I Kings 6:21,22"
+      },
+      "ta": {
+        "q": "கோவிலின் உட்புறத்தை சாலமோன் எதனால் மூடினார்?",
+        "options": [
+          "பொன்னால்",
+          "பித்தளையால்",
+          "கேதுரு பலகை"
+        ],
+        "ref": "I இராஜாக்கள் 6:21,22"
+      }
+    },
+    {
+      "id": "I Kings13",
+      "bookGroup": "Kings",
+      "ansIdx": 1,
+      "en": {
+        "q": "How many years did it take to build the temple?",
+        "options": [
+          "3",
+          "7",
+          "13"
+        ],
+        "ref": "I Kings 6:38"
+      },
+      "ta": {
+        "q": "கோவிலைக் கட்டி முடிக்க எவ்வளவு ஆண்டுகள் ஆயின?",
+        "options": [
+          "3",
+          "7",
+          "13"
+        ],
+        "ref": "I இராஜாக்கள் 6:38"
+      }
+    },
+    {
+      "id": "I Kings14",
+      "bookGroup": "Kings",
+      "ansIdx": 0,
+      "en": {
+        "q": "How many years did it take to build Solomon's house",
+        "options": [
+          "13",
+          "7",
+          "3"
+        ],
+        "ref": "I Kings 7:1"
+      },
+      "ta": {
+        "q": "சாலமோன் தம் அரண்மனை முழுவதையும் கட்டி முடிக்க எவ்வளவு ஆண்டுகள் ஆயின?",
+        "options": [
+          "13",
+          "7",
+          "3"
+        ],
+        "ref": "I இராஜாக்கள் 7:1"
+      }
+    },
+    {
+      "id": "I Kings15",
+      "bookGroup": "Kings",
+      "ansIdx": 1,
+      "en": {
+        "q": "What filled the temple when the priests came out of the holy place?",
+        "options": [
+          "Angels",
+          "Thick smoke",
+          "The glory of the LORD"
+        ],
+        "ref": "I Kings 8:10,11"
+      },
+      "ta": {
+        "q": "குருக்கள் தூயகத்தினின்று வெளியே வருகையில் ஆண்டவரின் இல்லத்தை எதனால் நிரப்பிற்று?",
+        "options": [
+          "வானதூதர்களால்",
+          "ஒரு மேகம்",
+          "ஆண்டவரின் அருளால்"
+        ],
+        "ref": "I இராஜாக்கள் 8:10,11"
+      }
+    },
+    {
+      "id": "I Kings16",
+      "bookGroup": "Kings",
+      "ansIdx": 2,
+      "en": {
+        "q": "Whose advice did Rehoboam follow?",
+        "options": [
+          "The old men",
+          "The priests",
+          "The young men"
+        ],
+        "ref": "I Kings 12:9,15"
+      },
+      "ta": {
+        "q": "யாருடைய ஆலோசனையை ரெகபெயாம் கேட்டான்?",
+        "options": [
+          "முதியோர்",
+          "குருக்கள்",
+          "இளைஞர்"
+        ],
+        "ref": "I இராஜாக்கள் 12:9,15"
+      }
+    },
+    {
+      "id": "I Kings17",
+      "bookGroup": "Kings",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did Israel do to Adoram, who was over the tribute?",
+        "options": [
+          "Stoned him with stones",
+          "Put him in prison",
+          "Shaved off half of his beard"
+        ],
+        "ref": "I Kings 12:18"
+      },
+      "ta": {
+        "q": "இஸ்ரயேலர் அதோராமை என்ன செய்தார்கள்?",
+        "options": [
+          "கல்லால் எறிந்துக் கொன்றனர்.",
+          "சிறையில் அடைத்தனர்",
+          "பாதி தாடியை வடித்தனர்"
+        ],
+        "ref": "I இராஜாக்கள் 12:18"
+      }
+    },
+    {
+      "id": "Psalms1",
+      "bookGroup": "Psalm",
+      "ansIdx": 0,
+      "en": {
+        "q": "____________is the man that walks not in the counsel of the ungodly",
+        "options": [
+          "Blessed",
+          "Happy",
+          "Thankful"
+        ],
+        "ref": "Psalms 1:1"
+      },
+      "ta": {
+        "q": "துன்மார்க்கருடைய ஆலோசனையில் நடவாத மனுஷன் _______________",
+        "options": [
+          "பாக்கியவான்",
+          "சந்தோஷமானவன்",
+          "நன்றியுள்ளவன்"
+        ],
+        "ref": "சங்கீதம் 1:1"
+      }
+    },
+    {
+      "id": "Psalms2",
+      "bookGroup": "Psalm",
+      "ansIdx": 1,
+      "en": {
+        "q": "But you, O LORD, are a ______ for me; my glory, and the lifter up of my head",
+        "options": [
+          "Refuge",
+          "Shield",
+          "Sword"
+        ],
+        "ref": "Psalms 3:3"
+      },
+      "ta": {
+        "q": "ஆனாலும் கர்த்தாவே, நீர் என் _______________, என் மகிமையும், என் தலையை உயர்த்துகிறவருமாயிருக்கிறீர்",
+        "options": [
+          "அடைக்கலம்",
+          "கேடகம்",
+          "பட்டயம்"
+        ],
+        "ref": "சங்கீதம் 3:3"
+      }
+    },
+    {
+      "id": "Psalms3",
+      "bookGroup": "Psalm",
+      "ansIdx": 2,
+      "en": {
+        "q": "One thing have I desired of the LORD, that will I seek after; that I may ___________all the days of my life…",
+        "options": [
+          "Be an example of the believers",
+          "Be holy",
+          "Dwell in the house of the LORD"
+        ],
+        "ref": "Psalms 27:4"
+      },
+      "ta": {
+        "q": "கர்த்தரிடத்தில் ஒன்றை நான் கேட்டேன், அதையே நாடுவேன்; நான் என் ஜீவனுள்ள நாளெல்லாம் _______________ நாடுவேன்",
+        "options": [
+          "விசுவாசிகளுக்கு மாதிரியாக இருப்பதை நாடுவேன்",
+          "பரிசுத்தமாக இருப்பதை நாடுவேன்",
+          "கர்த்தருடைய ஆலயத்தில் தங்கியிருப்பதையே நாடுவேன்"
+        ],
+        "ref": "சங்கீதம் 27:4"
+      }
+    },
+    {
+      "id": "Psalms4",
+      "bookGroup": "Psalm",
+      "ansIdx": 1,
+      "en": {
+        "q": "In the __________will I direct my prayer to you, and will look up",
+        "options": [
+          "Evening",
+          "Morning",
+          "Night time"
+        ],
+        "ref": "Psalms 5:3"
+      },
+      "ta": {
+        "q": "________________ என் சத்தத்தைக் கேட்டருளுவீர்; உமக்கு நேரே வந்து காத்திருப்பேன்",
+        "options": [
+          "மாலையில்",
+          "காலையில்",
+          "இரவிலே"
+        ],
+        "ref": "சங்கீதம் 5:3"
+      }
+    },
+    {
+      "id": "Psalms5",
+      "bookGroup": "Psalm",
+      "ansIdx": 0,
+      "en": {
+        "q": "O LORD, our Lord, how excellent is your ________in all the earth!",
+        "options": [
+          "Name",
+          "Presence",
+          "Spirit"
+        ],
+        "ref": "Psalms 8:1"
+      },
+      "ta": {
+        "q": "எங்கள் ஆண்டவராகிய கர்த்தாவே, உம்முடைய _______________ பூமியெங்கும் எவ்வளவு மேன்மையுள்ளதாயிருக்கிறது",
+        "options": [
+          "நாமம்",
+          "சமூகம்",
+          "ஆவி"
+        ],
+        "ref": "சங்கீதம் 8:1"
+      }
+    },
+    {
+      "id": "Psalms6",
+      "bookGroup": "Psalm",
+      "ansIdx": 1,
+      "en": {
+        "q": "The wicked shall be turned into hell, and all the _______that forget God",
+        "options": [
+          "Children",
+          "Nations",
+          "People"
+        ],
+        "ref": "Psalms 9:17"
+      },
+      "ta": {
+        "q": "துன்மார்க்கரும், தேவனை மறக்கிற எல்லா .................. நரகத்திலே தள்ளப்படுவார்கள்",
+        "options": [
+          "பிள்ளைகள்",
+          "ஜாதிகள்",
+          "ஜனங்கள்"
+        ],
+        "ref": "சங்கீதம் 9:17"
+      }
+    },
+    {
+      "id": "Psalms7",
+      "bookGroup": "Psalm",
+      "ansIdx": 2,
+      "en": {
+        "q": "The words of the LORD are pure words: as ________tried in a furnace of earth, purified seven times",
+        "options": [
+          "Diamonds",
+          "Gold",
+          "Silver"
+        ],
+        "ref": "Psalms 12:6"
+      },
+      "ta": {
+        "q": "கர்த்தருடைய சொற்கள் மண் குகையில் ஏழுதரம் உருக்கி, புடமிடப்பட்ட _______________ சுத்த சொற்களாயிருக்கிறது",
+        "options": [
+          "வைரத்திற்கொப்பான",
+          "தங்கத்திற்கொப்பான",
+          "வெள்ளிக்கொப்பான"
+        ],
+        "ref": "சங்கீதம் 12:6"
+      }
+    },
+    {
+      "id": "Psalms8",
+      "bookGroup": "Psalm",
+      "ansIdx": 0,
+      "en": {
+        "q": "I will sing unto the LORD, because he hath dealt ___________with me",
+        "options": [
+          "Bountifully",
+          "Considerately",
+          "Graciously"
+        ],
+        "ref": "Psalms 13:6"
+      },
+      "ta": {
+        "q": "கர்த்தர் எனக்கு _______________ செய்தபடியால் அவரைப் பாடுவேன்",
+        "options": [
+          "நன்மை",
+          "பரிவு",
+          "இரக்கம்"
+        ],
+        "ref": "சங்கீதம் 13:6"
+      }
+    },
+    {
+      "id": "Psalms9",
+      "bookGroup": "Psalm",
+      "ansIdx": 1,
+      "en": {
+        "q": "The _______ hath said in his heart, There is no God",
+        "options": [
+          "Agnostic",
+          "Fool",
+          "Rebellious"
+        ],
+        "ref": "Psalms 14:1"
+      },
+      "ta": {
+        "q": "தேவன் இல்லை என்று ____________ தன் இருதயத்தில் சொல்லிக்கொள்ளுகிறான்",
+        "options": [
+          "தேவனை அறியாதவன்",
+          "மதிகெட்டவன்",
+          "கலகக்காரன்"
+        ],
+        "ref": "சங்கீதம் 14:1"
+      }
+    },
+    {
+      "id": "Psalms10",
+      "bookGroup": "Psalm",
+      "ansIdx": 2,
+      "en": {
+        "q": "Let integrity and uprightness ___________me; for I wait on you",
+        "options": [
+          "Deliver",
+          "Instruct",
+          "Preserve"
+        ],
+        "ref": "Psalms 25:21"
+      },
+      "ta": {
+        "q": "உத்தமமும் நேர்மையும் என்னைக் _____________ நான் உமக்குக் காத்திருக்கிறேன்",
+        "options": [
+          "விடுவிக்கக்கடவது",
+          "போதிக்கக்கடவது",
+          "காக்கக்கடவது"
+        ],
+        "ref": "சங்கீதம் 25:21"
+      }
+    },
+    {
+      "id": "Psalms11",
+      "bookGroup": "Psalm",
+      "ansIdx": 1,
+      "en": {
+        "q": "Keep me as the_____________, hide me under the shadow of thy wings",
+        "options": [
+          "Angels of God",
+          "Apple of the eye",
+          "Saints of the Most High"
+        ],
+        "ref": "Psalms 17:8"
+      },
+      "ta": {
+        "q": "_______________ என்னைக் காத்தருளும்,உம்முடைய செட்டைகளின் நிழலிலே என்னைக் காப்பாற்றும்.",
+        "options": [
+          "தேவ தூதர்களைப் போல",
+          "கண்மணியைப்போல",
+          "மிக உயர்ந்த பரிசுத்தவான்களைப் போல"
+        ],
+        "ref": "சங்கீதம் 17:8"
+      }
+    },
+    {
+      "id": "Psalms12",
+      "bookGroup": "Psalm",
+      "ansIdx": 0,
+      "en": {
+        "q": "The LORD liveth; and blessed be my rock; and let the God of my salvation be _________",
+        "options": [
+          "Exalted",
+          "Magnified",
+          "Praised"
+        ],
+        "ref": "Psalms 18:46"
+      },
+      "ta": {
+        "q": "கர்த்தர் ஜீவனுள்ளவர்; என் கன்மலையானவர் துதிக்கப்படுவாராக; என் இரட்சிப்பின் தேவன் ____________",
+        "options": [
+          "உயர்ந்திருப்பாராக",
+          "பெரிதாகுவராக",
+          "துதிக்கப்படுவாராக"
+        ],
+        "ref": "சங்கீதம் 18:46"
+      }
+    },
+    {
+      "id": "Psalms13",
+      "bookGroup": "Psalm",
+      "ansIdx": 0,
+      "en": {
+        "q": "The _________is the LORD's, and the fullness thereof…",
+        "options": [
+          "Earth",
+          "Sea",
+          "Solar System"
+        ],
+        "ref": "Psalms 24:1"
+      },
+      "ta": {
+        "q": "__________ அதின் நிறைவும், உலகமும் அதிலுள்ள குடிகளும் கர்த்தருடையது",
+        "options": [
+          "பூமியும்",
+          "சமுத்திரமும்",
+          "சூரிய மண்டலமும்"
+        ],
+        "ref": "சங்கீதம் 24:1"
+      }
+    },
+    {
+      "id": "Psalms14",
+      "bookGroup": "Psalm",
+      "ansIdx": 2,
+      "en": {
+        "q": "Sing unto him a new song; play _________with a loud noise",
+        "options": [
+          "Enthusiastically",
+          "Diligently",
+          "Skilfully"
+        ],
+        "ref": "Psalms 33:3"
+      },
+      "ta": {
+        "q": "அவருக்குப் புதுப்பாட்டைப் பாடுங்கள்; ஆனந்த சத்தத்தோடே வாத்தியங்களை _________ வாசியுங்கள்.",
+        "options": [
+          "ஆர்வமுடன்",
+          "விடாமுயற்சியுடன்",
+          "நேர்த்தியாய்"
+        ],
+        "ref": "சங்கீதம் 33:3"
+      }
+    },
+    {
+      "id": "Psalms15",
+      "bookGroup": "Psalm",
+      "ansIdx": 0,
+      "en": {
+        "q": "Behold, thou hast made my days as __________ ; and mine age is as nothing before thee….",
+        "options": [
+          "An handbreadth",
+          "A Shadow",
+          "A Vapor"
+        ],
+        "ref": "Psalms 39:5"
+      },
+      "ta": {
+        "q": "என் நாட்களை _______________.. என் ஆயுசு உமது பார்வைக்கு இல்லாததுபோலிருக்கிறது",
+        "options": [
+          "விரற்கடையளவாக்கினீர்",
+          "நிழலைப்போலாக்கினீர்",
+          "ஆவியைப்போலாக்கினீர்"
+        ],
+        "ref": "சங்கீதம் 39:5"
+      }
+    },
+    {
+      "id": "Psalms16",
+      "bookGroup": "Psalm",
+      "ansIdx": 2,
+      "en": {
+        "q": "He brought me up also out of _________ pit, out of the miry clay, and set my feet upon a rock",
+        "options": [
+          "A deep",
+          "A sticky",
+          "An horrible"
+        ],
+        "ref": "Psalms 40:2"
+      },
+      "ta": {
+        "q": "அவர் என்னை _________________ குழியிலும் உளையான சேற்றிலுமிருந்து தூக்கியெடுத்து, என் கால்களைக் கன்மலையின்மேல் நிறுத்தி.",
+        "options": [
+          "ஆழமான",
+          "உளையான",
+          "பயங்கரமான"
+        ],
+        "ref": "சங்கீதம் 40:2"
+      }
+    },
+    {
+      "id": "Daniel1",
+      "bookGroup": "Daniel",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did Daniel purpose in his heart that he would NOT do?",
+        "options": [
+          "Defile himself with the portion of the king's meat, nor with the wine which he drank",
+          "Marry a Babylonian girl",
+          "Worship Babylonian gods"
+        ],
+        "ref": "Daniel 1:8"
+      },
+      "ta": {
+        "q": "தானியேல் தன் உள்ளத்தில் எதை உறுதி செய்து கொண்டார்?",
+        "options": [
+          "அரசனது சிறப்புணவினாலும் அவன் பருகும் திராட்சை இரசத்தினாலும் தீட்டுப்படுத்தக் கூடாது என்று",
+          "பாபிலோன் பெண்ணை மண முடிக்க",
+          "பாபிலோன் கடவுளை வணங்க"
+        ],
+        "ref": "தானியேல் 1:8"
+      }
+    },
+    {
+      "id": "Daniel2",
+      "bookGroup": "Daniel",
+      "ansIdx": 0,
+      "en": {
+        "q": "How long would Nebuchadnezzar dwell with the beasts and eat grass?",
+        "options": [
+          "Seven years",
+          "Seven months",
+          "Three and half years"
+        ],
+        "ref": "Daniel 4:23"
+      },
+      "ta": {
+        "q": "எவ்வளவு காலம் நேபுகாத்நேசர் காட்டு விலங்குகளோடு வாழ்ந்து புல்லை மேய்த்து கிடப்பார் ?",
+        "options": [
+          "7 வருடம்",
+          "7 மாதம்",
+          "மூன்றரை ஆண்டுகள்"
+        ],
+        "ref": "தானியேல் 4:23"
+      }
+    },
+    {
+      "id": "Daniel3",
+      "bookGroup": "Daniel",
+      "ansIdx": 1,
+      "en": {
+        "q": "Who took the kingdom after Belshazzar?",
+        "options": [
+          "Alexander the Great",
+          "Darius the Median",
+          "Daniel"
+        ],
+        "ref": "Daniel 5:31"
+      },
+      "ta": {
+        "q": "பெல்சாட்சரின் அடுத்து யார் அரசை ஏற்றுக் கொண்டது ?",
+        "options": [
+          "அலெக்சாண்டர்",
+          "மேதியனாகிய தாரியு",
+          "தானியேல்"
+        ],
+        "ref": "தானியேல் 5:31"
+      }
+    },
+    {
+      "id": "Daniel4",
+      "bookGroup": "Daniel",
+      "ansIdx": 2,
+      "en": {
+        "q": "What did Daniel do after the decree was signed that anyone who prayed to any god, other than King Darius, would be cast into the den of lions?",
+        "options": [
+          "Prayed secretly",
+          "Prayed to Darius",
+          "Prayed to God three times a day as he did before"
+        ],
+        "ref": "Daniel 6:10"
+      },
+      "ta": {
+        "q": "அரசரையன்றி வேறே தெய்வத்திடம் விண்ணப்பம் செய்கின்ற மனிதன் சிங்கக் குகைக்குள் தள்ளப்படுவான் என்ற சட்டம் கையொப்பமிட்டதை அறிந்த பின் தானியேல் என்ன செய்தார்",
+        "options": [
+          "ரகசியமாய் மன்றாடினான்",
+          "அரசனிடம் செபம் செய்தான்",
+          "மூன்று வேளையும் தம் கடவுளுக்கு முன்பாக முழந்தாளிட்டு மன்றாடி அவருக்கு நன்றி செலுத்துவார்"
+        ],
+        "ref": "தானியேல் 6:10"
+      }
+    },
+    {
+      "id": "Daniel5",
+      "bookGroup": "Daniel",
+      "ansIdx": 2,
+      "en": {
+        "q": "What were the four beasts?",
+        "options": [
+          "Four angels",
+          "Four demons",
+          "Four kings"
+        ],
+        "ref": "Daniel 7:17"
+      },
+      "ta": {
+        "q": "நான்கு விலங்குகளும் எதனைக் குறிக்கின்றன?",
+        "options": [
+          "4 தேவதூதர்கள்",
+          "4 கொடியர்கள்",
+          "4 அரசர்கள்"
+        ],
+        "ref": "தானியேல் 7:17"
+      }
+    },
+    {
+      "id": "Daniel6",
+      "bookGroup": "Daniel",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did the ram with two horns represent?",
+        "options": [
+          "The kings of Media and Persia",
+          "The kings of Edom and Egypt",
+          "The kings of Assyria and Babylonia"
+        ],
+        "ref": "Daniel 8:3,4,20"
+      },
+      "ta": {
+        "q": "இரு கொம்பு உடைய செம்மறிக்கிடாய் எதை குறிக்கிறது ?",
+        "options": [
+          "மேதிய மற்றும் பாரசீக அரசர்கள்",
+          "ஏதோம் மற்றும் எகிப்து அரசர்கள்",
+          "அசீரிய மற்றும் பாபிலோனிய அரசர்கள்"
+        ],
+        "ref": "தானியேல் 8:3,4,20"
+      }
+    },
+    {
+      "id": "Daniel7",
+      "bookGroup": "Daniel",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did the he goat represent?",
+        "options": [
+          "The king of Greece",
+          "The king of Media",
+          "The king of Persia"
+        ],
+        "ref": "Daniel 8:5,8,21"
+      },
+      "ta": {
+        "q": "வெள்ளாட்டுகிடாய் எதை குறிக்கிறது ?",
+        "options": [
+          "கிரேக்க நாட்டு அரசனை",
+          "மேதிய நாட்டு அரசனை",
+          "பாரசீக நாட்டு அரசனை"
+        ],
+        "ref": "தானியேல் 8:5,8,21"
+      }
+    },
+    {
+      "id": "Daniel8",
+      "bookGroup": "Daniel",
+      "ansIdx": 1,
+      "en": {
+        "q": "Who touched Daniel while he was praying?",
+        "options": [
+          "Abednego",
+          "Gabriel",
+          "Meshach"
+        ],
+        "ref": "Daniel 9:21"
+      },
+      "ta": {
+        "q": "தானியேல் வேண்டுதல் செய்து கொண்டிருக்கும் பொழுது யார் அவனை தொட்டது ?",
+        "options": [
+          "அபுத்நெகு",
+          "கபிரியேல்",
+          "மேசாக்"
+        ],
+        "ref": "தானியேல் 9:21"
+      }
+    },
+    {
+      "id": "Jonah1",
+      "bookGroup": "Jonah",
+      "ansIdx": 2,
+      "en": {
+        "q": "Who told Jonah to go to Nineveh",
+        "options": [
+          "Amos",
+          "Hosea",
+          "The Lord"
+        ],
+        "ref": "Jonah 1:1,2"
+      },
+      "ta": {
+        "q": "யார் யோனாவை நினிவேக்கு போகச் சொன்னது ?",
+        "options": [
+          "ஆமோஸ்",
+          "ஒசாயா",
+          "ஆண்டவர்"
+        ],
+        "ref": "யோனா 1:1,2"
+      }
+    },
+    {
+      "id": "Jonah2",
+      "bookGroup": "Jonah",
+      "ansIdx": 0,
+      "en": {
+        "q": "Instead where did Jonah intend to flee?",
+        "options": [
+          "Tarshish",
+          "Joppa",
+          "Rome"
+        ],
+        "ref": "Jonah 1:3"
+      },
+      "ta": {
+        "q": "ஆண்டவரிடமிருந்து தப்பியோட எண்ணி யோனா எங்கு புறப்பட்டார் ?",
+        "options": [
+          "தர்சீஸ்",
+          "ஜோபா",
+          "ரோம்"
+        ],
+        "ref": "யோனா 1:3"
+      }
+    },
+    {
+      "id": "Jonah3",
+      "bookGroup": "Jonah",
+      "ansIdx": 1,
+      "en": {
+        "q": "What physical condition afflicted Jonah after the plant died?",
+        "options": [
+          "He became ill",
+          "He felt faint from the sun",
+          "He was injured by the wind"
+        ],
+        "ref": "Jonah 4:8"
+      },
+      "ta": {
+        "q": "செடி இறந்த பிறகு யோனாவுக்கு என்ன உடல் நிலை ஏற்பட்டது?",
+        "options": [
+          "அவர் நோய்வாய்ப்பட்டார்",
+          "வெயிலில் இருந்து மயக்கம் அடைந்ததை உணர்ந்தான்",
+          "காற்றினால் அவர் காயமடைந்தார்"
+        ],
+        "ref": "யோனா 4:8"
+      }
+    },
+    {
+      "id": "Jonah4",
+      "bookGroup": "Jonah",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did Jonah say in his prayer from inside the fish?",
+        "options": [
+          "Salvation comes from the Lord",
+          "Forgive me, Lord, for I have sinned",
+          "Lord, save me from this fish"
+        ],
+        "ref": "Jonah 2:9"
+      },
+      "ta": {
+        "q": "யோனா மீனுக்குள் இருந்து ஜெபத்தில் என்ன சொன்னார்?",
+        "options": [
+          "இரட்சிப்பு இறைவனிடமிருந்து வருகிறது",
+          "ஆண்டவரே, நான் பாவம் செய்ததால் என்னை மன்னியுங்கள்",
+          "ஆண்டவரே, இந்த மீனிடமிருந்து என்னைக் காப்பாற்றுங்கள்"
+        ],
+        "ref": "யோனா 2:9"
+      }
+    },
+    {
+      "id": "Jonah5",
+      "bookGroup": "Jonah",
+      "ansIdx": 0,
+      "en": {
+        "q": "What kind of destruction did Jonah predict for Nineveh?",
+        "options": [
+          "Overthrowing of the city",
+          "Fire and brimstone",
+          "Plague and famine"
+        ],
+        "ref": "Jonah 3:4"
+      },
+      "ta": {
+        "q": "நினிவேக்கு என்ன வகையான அழிவை யோனா முன்னறிவித்தார்?",
+        "options": [
+          "நகரம் கவிழ்க்கப்படுதல்",
+          "நெருப்பும் கந்தகமும்",
+          "கொள்ளைநோயும் பஞ்சமும்"
+        ],
+        "ref": "யோனா 3:4"
+      }
+    },
+    {
+      "id": "Jonah6",
+      "bookGroup": "Jonah",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did Jonah do after the plant died?",
+        "options": [
+          "He became angry and wished for death",
+          "He prayed for another plant",
+          "He left the place"
+        ],
+        "ref": "Jonah 4:8,9"
+      },
+      "ta": {
+        "q": "செடி இறந்த பிறகு யோனா என்ன செய்தார்?",
+        "options": [
+          "அவர் கோபமடைந்து மரணத்தை விரும்பினார்",
+          "அவர் மற்றொரு செடிக்காக பிரார்த்தனை செய்தார்",
+          "அவர் அந்த இடத்தை விட்டு வெளியேறினார்"
+        ],
+        "ref": "யோனா 4:8,9"
+      }
+    },
+    {
+      "id": "Jonah7",
+      "bookGroup": "Jonah",
+      "ansIdx": 0,
+      "en": {
+        "q": "What did the king of Nineveh do in response to Jonah's message?",
+        "options": [
+          "He rose from his throne, covered himself with sackcloth, and sat in ashes",
+          "He ordered the city to be evacuated",
+          "He challenged Jonah's God"
+        ],
+        "ref": "Jonah 3:6"
+      },
+      "ta": {
+        "q": "யோனாவின் செய்திக்கு நினிவேயின் ராஜா என்ன செய்தார்?",
+        "options": [
+          "அவர் தனது சிம்மாசனத்திலிருந்து எழுந்து, சாக்கு துணியால் தன்னை மூடிக்கொண்டு, சாம்பலில் அமர்ந்தார்",
+          "நகரை காலி செய்ய உத்தரவிட்டார்",
+          "அவர் யோனாவின் கடவுளுக்கு சவால் விடுத்தார்"
+        ],
+        "ref": "யோனா 3:6"
+      }
+    },
+    {
+      "id": "Jonah8",
+      "bookGroup": "Jonah",
+      "ansIdx": 0,
+      "en": {
+        "q": "What lesson did God teach Jonah with the plant?",
+        "options": [
+          "Compassion for people and creatures",
+          "The impermanence of life",
+          "The power of God"
+        ],
+        "ref": "Jonah 4:10,11"
+      },
+      "ta": {
+        "q": "செடியைக் கொண்டு கடவுள் யோனாவுக்கு என்ன பாடம் கற்பித்தார்?",
+        "options": [
+          "மனிதர்கள் மற்றும் உயிரினங்கள் மீது இரக்கம்",
+          "வாழ்வின் நிலையற்ற தன்மை",
+          "கடவுளின் சக்தி"
+        ],
+        "ref": "யோனா 4:10,11"
+      }
+    }
+  ],
+  "whoami": [
+    {
+      "id": "bw001",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was sold to Ishmaelite traders for twenty pieces of silver.",
+          "A coat of many colors from my father made my brothers envious.",
+          "I interpreted Pharaoh's dream of seven fat and seven lean cows."
+        ],
+        "options": [
+          "Joseph",
+          "Benjamin",
+          "Samuel",
+          "Isaac"
+        ],
+        "answer": "Joseph",
+        "ref": "Genesis 37:28; 41:41"
+      },
+      "ta": {
+        "clues": [
+          "இருபது வெள்ளிக்காசுக்காக இஸ்மவேலரிடம் விற்கப்பட்டேன்.",
+          "என் தகப்பன் கொடுத்த பலவருண அங்கி என் சகோதரருக்குப் பொறாமையைத் தந்தது.",
+          "பார்வோனின் ஏழு கொழுத்த, ஏழு இளைத்த பசுக்களின் சொப்பனத்திற்கு அர்த்தம் சொன்னேன்."
+        ],
+        "options": [
+          "யோசேப்பு",
+          "பென்யமீன்",
+          "சாமுவேல்",
+          "ஈசாக்கு"
+        ],
+        "answer": "யோசேப்பு",
+        "ref": "ஆதியாகமம் 37:28; 41:41"
+      }
+    },
+    {
+      "id": "bw002",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I was placed in a pitch-daubed papyrus basket along the Nile.",
+          "I fled to Midian after killing an Egyptian overseer.",
+          "God spoke to me out of a bush that burned yet was not consumed."
+        ],
+        "options": [
+          "Aaron",
+          "Moses",
+          "Joshua",
+          "Gideon"
+        ],
+        "answer": "Moses",
+        "ref": "Exodus 2:3; 3:2"
+      },
+      "ta": {
+        "clues": [
+          "நாணல் பெட்டியில் கீல் பூசி நைல் நதியில் விடப்பட்டேன்.",
+          "எகிப்தியனைக் கொன்றபின் மீதியான் தேசத்திற்கு ஓடிப்போனேன்.",
+          "எரிந்தும் வெந்துபோகாத முட்செடியிலிருந்து தேவன் என்னோடு பேசினார்."
+        ],
+        "options": [
+          "ஆரோன்",
+          "மோசே",
+          "யோசுவா",
+          "கிதியோன்"
+        ],
+        "answer": "மோசே",
+        "ref": "யாத்திராகமம் 2:3; 3:2"
+      }
+    },
+    {
+      "id": "bw003",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "Before facing a champion, I had already rescued lambs from a lion and a bear.",
+          "I chose five smooth stones from a brook and refused royal armor.",
+          "I played the harp to soothe King Saul when troubled."
+        ],
+        "options": [
+          "Jonathan",
+          "Solomon",
+          "David",
+          "Samson"
+        ],
+        "answer": "David",
+        "ref": "1 Samuel 17:34-40"
+      },
+      "ta": {
+        "clues": [
+          "போருக்கு முன் சிங்கத்திடமும் கரடியிடமும் இருந்து ஆடுகளைத் தப்புவித்தேன்.",
+          "ராஜாவின் கவசத்தைத் தவிர்த்து ஆற்றிலிருந்து ஐந்து கூழாங்கற்களைத் தெரிந்தெடுத்தேன்.",
+          "சவுல் ராஜா கலங்கினபோது சுரமண்டலம் வாசித்து ஆறுதல் அளித்தேன்."
+        ],
+        "options": [
+          "யோனத்தான்",
+          "சாலொமோன்",
+          "தாவீது",
+          "சிம்சோன்"
+        ],
+        "answer": "தாவீது",
+        "ref": "1 சாமுவேல் 17:34-40"
+      }
+    },
+    {
+      "id": "bw004",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "My Hebrew name was Hadassah, and my cousin Mordecai raised me.",
+          "I asked all the Jews in Susa to fast with me for three days before entering the throne room.",
+          "I spoke the famous words, 'If I perish, I perish.'"
+        ],
+        "options": [
+          "Ruth",
+          "Deborah",
+          "Vashti",
+          "Esther"
+        ],
+        "answer": "Esther",
+        "ref": "Esther 2:7; 4:16"
+      },
+      "ta": {
+        "clues": [
+          "என் எபிரெயப் பெயர் அத்சாள்; என் உறவினர் மொர்தெகாய் என்னை வளர்த்தார்.",
+          "சூசானிலுள்ள யூதர்களை மூன்று நாட்கள் என்னோடு உபவாசிக்கச் சொன்னேன்.",
+          "'நான் நாசமானாலும் நாசமாகிறேன்' என்ற வார்த்தையை உரைத்தேன்."
+        ],
+        "options": [
+          "ரூத்",
+          "தெபொராள்",
+          "வஸ்தி",
+          "எஸ்தர்"
+        ],
+        "answer": "எஸ்தர்",
+        "ref": "எஸ்தர் 2:7; 4:16"
+      }
+    },
+    {
+      "id": "bw005",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "Ravens brought me bread and meat morning and evening beside the brook Cherith.",
+          "I challenged 450 prophets of Baal on Mount Carmel.",
+          "A gentle whisper spoke to me at Horeb after wind, earthquake, and fire."
+        ],
+        "options": [
+          "Elijah",
+          "Elisha",
+          "Jeremiah",
+          "Isaiah"
+        ],
+        "answer": "Elijah",
+        "ref": "1 Kings 17:6; 2 Kings 2:11"
+      },
+      "ta": {
+        "clues": [
+          "கேரீத் ஆற்றருகே காகங்கள் காலையும் மாலையும் அப்பமும் இறைச்சியும் கொண்டுவந்தன.",
+          "கர்மேல் மலையில் 450 பாகால் தீர்க்கதரிசிகளுக்கு சவால் விட்டேன்.",
+          "பெருங்காற்று, பூமியதிர்ச்சி, அக்கினிக்குப் பின் மெல்லிய சத்தத்தை ஓரேபில் கேட்டேன்."
+        ],
+        "options": [
+          "எலியா",
+          "எலிசா",
+          "எரேமியா",
+          "ஏசாயா"
+        ],
+        "answer": "எலியா",
+        "ref": "1 இராஜாக்கள் 17:6; 2 இராஜாக்கள் 2:11"
+      }
+    },
+    {
+      "id": "bw006",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "My Chaldean name was Belteshazzar while serving in Babylon.",
+          "My friends and I ate vegetables and water rather than royal defiled food.",
+          "I interpreted King Nebuchadnezzar's dream of a multi-metal statue and the handwriting on Belshazzar's wall."
+        ],
+        "options": [
+          "Ezekiel",
+          "Daniel",
+          "Nehemiah",
+          "Ezra"
+        ],
+        "answer": "Daniel",
+        "ref": "Daniel 1:7; 6:22"
+      },
+      "ta": {
+        "clues": [
+          "பாபிலோனில் எனக்கு பெல்தெஷாத்சார் என்ற பெயர் இடப்பட்டது.",
+          "ராஜாவின் போஜனத்தைத் தவிர்த்து பருப்பு உணவுகளையும் தண்ணீரையும் உண்டோம்.",
+          "நேபுகாத்நேச்சாரின் சிலை சொப்பனத்தையும் சுவரெழுத்தையும் விளக்கினேன்."
+        ],
+        "options": [
+          "எசேக்கியேல்",
+          "தானியேல்",
+          "நெகேமியா",
+          "எஸ்றா"
+        ],
+        "answer": "தானியேல்",
+        "ref": "தானியேல் 1:7; 6:22"
+      }
+    },
+    {
+      "id": "bw007",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I was a widow from Moab who refused to return to my homeland.",
+          "I told my mother-in-law, 'Where you go I will go, and your God shall be my God.'",
+          "I gleaned barley in the fields of Boaz at Bethlehem."
+        ],
+        "options": [
+          "Naomi",
+          "Rahab",
+          "Ruth",
+          "Hannah"
+        ],
+        "answer": "Ruth",
+        "ref": "Ruth 1:16; 4:17"
+      },
+      "ta": {
+        "clues": [
+          "மறுபடியும் தாய்வீட்டுக்குத் திரும்ப மறுத்த மோவாபிய விதவை நான்.",
+          "'நீர் போகும் இடத்திற்கு நானும் வருவேன்; உம்முடைய தேவன் என்னுடைய தேவன்' என்றேன்.",
+          "பெத்லகேமிலுள்ள போவாசின் வயலில் கதிர்களைப் பொறுக்கினேன்."
+        ],
+        "options": [
+          "நகெமி",
+          "ராகாப்",
+          "ரூத்",
+          "அன்னாள்"
+        ],
+        "answer": "ரூத்",
+        "ref": "ரூத் 1:16; 4:17"
+      }
+    },
+    {
+      "id": "bw008",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I was born in Tarsus and studied under Gamaliel in Jerusalem.",
+          "I kept the coats of those who stoned Stephen.",
+          "A blinding light stopped me on the road to Damascus."
+        ],
+        "options": [
+          "Barnabas",
+          "Peter",
+          "Apollos",
+          "Paul"
+        ],
+        "answer": "Paul",
+        "ref": "Acts 9:3; 22:3"
+      },
+      "ta": {
+        "clues": [
+          "தர்சு பட்டணத்தில் பிறந்து கமாலியேலின் பாதத்தருகே கல்வி கற்றேன்.",
+          "ஸ்தேவானைக் கல்லெறிந்தவர்களின் வஸ்திரங்களைக் காத்துக்கொண்டிருந்தேன்.",
+          "தமஸ்கு வழியில் பிரகாசமான ஒளியால் தடுத்து நிறுத்தப்பட்டேன்."
+        ],
+        "options": [
+          "பர்னபா",
+          "பேதுரு",
+          "அப்பொல்லோ",
+          "பவுல்"
+        ],
+        "answer": "பவுல்",
+        "ref": "அப்போஸ்தலர் 9:3; 22:3"
+      }
+    },
+    {
+      "id": "bw009",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "My original Hebrew name was Simon, and Jesus gave me a name meaning Rock.",
+          "I walked briefly on the stormy water toward Jesus before doubting.",
+          "When the rooster crowed twice, I wept bitterly over my denial."
+        ],
+        "options": [
+          "Peter",
+          "Andrew",
+          "John",
+          "Thomas"
+        ],
+        "answer": "Peter",
+        "ref": "Matthew 14:29; Acts 2:14,41"
+      },
+      "ta": {
+        "clues": [
+          "என் இயற்பெயர் சீமோன்; இயேசு எனக்குக் கன்மலை என்று பொருள்படும் பெயரிட்டார்.",
+          "அலைகளின்மேல் இயேசுவை நோக்கிச் சிறிது தூரம் நடந்து பின் பயந்தேன்.",
+          "சேவல் இரண்டு தரம் கூவியபோது என் மறுதலிப்பை நினைத்து மனங்கசந்து அழுதேன்."
+        ],
+        "options": [
+          "பேதுரு",
+          "அந்திரேயா",
+          "யோவான்",
+          "தோமா"
+        ],
+        "answer": "பேதுரு",
+        "ref": "மத்தேயு 14:29; அப்போஸ்தலர் 2:41"
+      }
+    },
+    {
+      "id": "bw010",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I was the son of Amittai from Gath-hepher.",
+          "Instead of going east as commanded, I boarded a ship bound for Tarshish.",
+          "Stormy sailors cast lots and threw me into the sea."
+        ],
+        "options": [
+          "Nahum",
+          "Jonah",
+          "Amos",
+          "Micah"
+        ],
+        "answer": "Jonah",
+        "ref": "Jonah 1:1-17; 3:3"
+      },
+      "ta": {
+        "clues": [
+          "காத்தேப்பேர் ஊரைச் சேர்ந்த அமித்தாயின் குமாரன் நான்.",
+          "கட்டளைக்கு மாறாகத் தர்ஷீசுக்குப் போகக் கப்பல் ஏறினேன்.",
+          "கடற்காற்றில் மாலுமிகள் சீட்டுப் போட்டு என்னைக் கடலில் எறிந்தார்கள்."
+        ],
+        "options": [
+          "நாகூம்",
+          "யோனா",
+          "ஆமோஸ்",
+          "மீகா"
+        ],
+        "answer": "யோனா",
+        "ref": "யோனா 1:1-17; 3:3"
+      }
+    },
+    {
+      "id": "bw011",
+      "kind": "place",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I am a rocky island in the Aegean Sea.",
+          "An elderly apostle was exiled to my shores under Roman rule.",
+          "On the Lord's Day, a trumpet-like voice spoke behind him here."
+        ],
+        "options": [
+          "Cyprus",
+          "Crete",
+          "Patmos",
+          "Malta"
+        ],
+        "answer": "Patmos",
+        "ref": "Revelation 1:9-11"
+      },
+      "ta": {
+        "clues": [
+          "ஏஜியன் கடலில் அமைந்துள்ள பாறைகள் நிறைந்த சிறிய தீவு நான்.",
+          "ரோம ஆட்சியில் முதிர்ந்த அப்போஸ்தலர் ஒருவர் என் கரைக்கு நாடு கடத்தப்பட்டார்.",
+          "கர்த்தருடைய நாளில் எக்காள சத்தம்போன்ற குரல் இங்கே அவரோடு பேசியது."
+        ],
+        "options": [
+          "சீப்புரு",
+          "கிரேத்தா",
+          "பத்மு",
+          "மெலித்தா"
+        ],
+        "answer": "பத்மு",
+        "ref": "வெளிப்படுத்தின விசேஷம் 1:9-11"
+      }
+    },
+    {
+      "id": "bw012",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I threshed wheat secretly inside a winepress to hide from Midian.",
+          "An angel greeted me as 'mighty man of valor,' though I belonged to the weakest clan.",
+          "I tested God twice using a wool fleece and dew on the ground."
+        ],
+        "options": [
+          "Barak",
+          "Jephthah",
+          "Ehud",
+          "Gideon"
+        ],
+        "answer": "Gideon",
+        "ref": "Judges 6:11-39; 7:16"
+      },
+      "ta": {
+        "clues": [
+          "மீதியானியருக்குப் பயந்து திராட்சை ஆலையில் கோதுமை போரடித்தேன்.",
+          "எளிய குடும்பத்தானாயிருந்தும் தூதன் என்னைப் 'பராக்கிரமசாலியே' என்றழைத்தார்.",
+          "ஆட்டுமயிர்க் கற்றையில் பனியை வைத்து தேவனை இருமுறை சோதித்தேன்."
+        ],
+        "options": [
+          "பாராக்",
+          "யெப்தா",
+          "ஏகூத்",
+          "கிதியோன்"
+        ],
+        "answer": "கிதியோன்",
+        "ref": "நியாயாதிபதிகள் 6:11-39; 7:16"
+      }
+    },
+    {
+      "id": "bw013",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I lived in a house built directly into the city wall.",
+          "I hid two Israelite scouts beneath stalks of flax on my roof.",
+          "I hung a scarlet cord out my window as a covenant sign."
+        ],
+        "options": [
+          "Rahab",
+          "Deborah",
+          "Tamar",
+          "Jael"
+        ],
+        "answer": "Rahab",
+        "ref": "Joshua 2:6-18; 6:25"
+      },
+      "ta": {
+        "clues": [
+          "நகர மதிலின்மேல் கட்டப்பட்ட வீட்டில் வசித்தேன்.",
+          "என் வீட்டு மேல் தளத்தில் சணல் தட்டைகளுக்குள் இரு வேவுகாரரை ஒளித்துவைத்தேன்.",
+          "பாதுகாப்பு அடையாளமாக என் ஜன்னலில் சிவப்பு நூல் கயிற்றைத் தொங்கவிட்டேன்."
+        ],
+        "options": [
+          "ராகாப்",
+          "தெபொராள்",
+          "தாமார்",
+          "யாகேல்"
+        ],
+        "answer": "ராகாப்",
+        "ref": "யோசுவா 2:6-18; 6:25"
+      }
+    },
+    {
+      "id": "bw014",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I served as cupbearer to King Artaxerxes in Susa.",
+          "Hearing of broken walls and burned gates made me weep and pray.",
+          "Armed with swords in one hand and trowels in the other, my workers defied Sanballat."
+        ],
+        "options": [
+          "Ezra",
+          "Nehemiah",
+          "Zerubbabel",
+          "Haggai"
+        ],
+        "answer": "Nehemiah",
+        "ref": "Nehemiah 1:11; 6:15"
+      },
+      "ta": {
+        "clues": [
+          "சூசான் அரண்மனையில் அர்தசஷ்டா ராஜாவுக்குப் பானபாத்திரக்காரனாக இருந்தேன்.",
+          "எருசலேம் மதில் இடிந்து வாசல்கள் சுட்டெரிக்கப்பட்ட செய்தி கேட்டு அழுதேன்.",
+          "ஒரு கையில் ஆயுதமும் மறுகையில் கருவியுமாக சன்பல்லாத்தின் எதிர்ப்பை வென்றோம்."
+        ],
+        "options": [
+          "எஸ்றா",
+          "நெகேமியா",
+          "செருபாபேல்",
+          "ஆகாய்"
+        ],
+        "answer": "நெகேமியா",
+        "ref": "நெகேமியா 1:11; 6:15"
+      }
+    },
+    {
+      "id": "bw015",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I left Ur of the Chaldees at God's call without knowing my destination.",
+          "I gave a tenth of spoils to Melchizedek, king of Salem.",
+          "God showed me the stars and promised descendants beyond counting."
+        ],
+        "options": [
+          "Noah",
+          "Lot",
+          "Abraham",
+          "Jacob"
+        ],
+        "answer": "Abraham",
+        "ref": "Genesis 12:1; 22:2"
+      },
+      "ta": {
+        "clues": [
+          "கல்தேயரின் ஊர் தேசத்தை விட்டுச் செல்லுமிடம் அறியாமல் புறப்பட்டேன்.",
+          "சாலேமின் ராஜா மெல்கிசேதேக்குக்குத் தசமபாகம் செலுத்தினேன்.",
+          "வானத்து நட்சத்திரங்களைக் காட்டி எண்ணற்ற சந்ததியைத் தேவன் வாக்களித்தார்."
+        ],
+        "options": [
+          "நோவா",
+          "லோத்து",
+          "ஆபிரகாம்",
+          "யாக்கோபு"
+        ],
+        "answer": "ஆபிரகாம்",
+        "ref": "ஆதியாகமம் 12:1; 22:2"
+      }
+    },
+    {
+      "id": "bw016",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "An angel foretold my birth as a lifelong Nazirite before I was conceived.",
+          "I tore a young lion apart with my bare hands and later found honey inside it.",
+          "I slew a thousand Philistines using the jawbone of a donkey."
+        ],
+        "options": [
+          "Saul",
+          "Jephthah",
+          "Absalom",
+          "Samson"
+        ],
+        "answer": "Samson",
+        "ref": "Judges 13:5; 16:17"
+      },
+      "ta": {
+        "clues": [
+          "நான் கருத்தரிக்கப்படுமுன்பே வாழ்நாள் நசரேயனாய் இருப்பேனென்று தூதன் சொன்னார்.",
+          "வெறும் கையால் சிங்கத்தைக் கிழித்து, பின்பு அதன் உடலில் தேன் எடுத்தேன்.",
+          "கழுதையின் பச்சைத் தாடை எலும்பால் ஆயிரம் பெலிஸ்தியரை வெட்டினேன்."
+        ],
+        "options": [
+          "சவுல்",
+          "யெப்தா",
+          "அப்சலோம்",
+          "சிம்சோன்"
+        ],
+        "answer": "சிம்சோன்",
+        "ref": "நியாயாதிபதிகள் 13:5; 16:17"
+      }
+    },
+    {
+      "id": "bw017",
+      "kind": "place",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "In Hebrew my name means 'House of Bread.'",
+          "Boaz married Ruth in my fields, and Jesse's family lived here.",
+          "The prophet Micah foretold a ruler would come forth from my small clan."
+        ],
+        "options": [
+          "Bethlehem",
+          "Nazareth",
+          "Hebron",
+          "Jericho"
+        ],
+        "answer": "Bethlehem",
+        "ref": "Micah 5:2; Luke 2:4-7"
+      },
+      "ta": {
+        "clues": [
+          "எபிரெய மொழியில் என் பெயருக்கு 'அப்பத்தின் வீடு' என்று பொருள்.",
+          "போவாஸ் ரூத்தை மணந்தது என் வயல்களில்தான்; ஈசாயின் குடும்பமும் இங்கே வாழ்ந்தது.",
+          "என்னிடத்திலிருந்து ஆளுகிறவர் வருவாரென்று மீகா முன்னுரைத்தார்."
+        ],
+        "options": [
+          "பெத்லகேம்",
+          "நாசரேத்",
+          "எப்ரோன்",
+          "எரிகோ"
+        ],
+        "answer": "பெத்லகேம்",
+        "ref": "மீகா 5:2; லூக்கா 2:4-7"
+      }
+    },
+    {
+      "id": "bw018",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "Nathan the prophet also named me Jedidiah ('Beloved of the Lord').",
+          "At Gibeon I asked God for an understanding heart rather than wealth or long life.",
+          "I resolved two mothers' dispute over one living baby using a sword test."
+        ],
+        "options": [
+          "Hezekiah",
+          "Solomon",
+          "Josiah",
+          "Rehoboam"
+        ],
+        "answer": "Solomon",
+        "ref": "1 Kings 3:9-28; 4:32"
+      },
+      "ta": {
+        "clues": [
+          "நாத்தான் தீர்க்கதரிசி எனக்கு 'யெதிதியா' (கர்த்தருக்குப் பிரியமானவன்) என்று பெயரிட்டார்.",
+          "கிபியோனில் செல்வத்திற்குப் பதிலாக ஞானமுள்ள இருதயத்தை தேவனிடம் கேட்டேன்.",
+          "ஒரு குழந்தைக்கு உரிமை கொண்டாடிய இரு தாய்மார் வழக்கை வாள் கொண்டு தீர்த்தேன்."
+        ],
+        "options": [
+          "எசேக்கியா",
+          "சாலொமோன்",
+          "யோசியா",
+          "ரெகொபெயாம்"
+        ],
+        "answer": "சாலொமோன்",
+        "ref": "1 இராஜாக்கள் 3:9-28; 4:32"
+      }
+    },
+    {
+      "id": "bw019",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "My elderly priest father Zacharias lost his speech until naming me.",
+          "I wore camel's hair with a leather belt and ate locusts and wild honey.",
+          "I cried in the wilderness, 'Prepare the way of the Lord.'"
+        ],
+        "options": [
+          "Elijah",
+          "Barnabas",
+          "John the Baptist",
+          "Stephen"
+        ],
+        "answer": "John the Baptist",
+        "ref": "Matthew 3:4; John 1:29"
+      },
+      "ta": {
+        "clues": [
+          "என் பெயரை எழுதும்வரை ஆசாரியனான என் தகப்பன் சகரியா ஊமையாயிருந்தார்.",
+          "ஒட்டகமயிர் உடை உடுத்தி வெட்டுக்கிளியும் காட்டுத்தேனும் புசித்தேன்.",
+          "'கர்த்தருக்கு வழியை ஆயத்தப்படுத்துங்கள்' என்று வனாந்தரத்தில் பிரசங்கித்தேன்."
+        ],
+        "options": [
+          "எலியா",
+          "பர்னபா",
+          "யோவான் ஸ்நானன்",
+          "ஸ்தேவான்"
+        ],
+        "answer": "யோவான் ஸ்நானன்",
+        "ref": "மத்தேயு 3:4; யோவான் 1:29"
+      }
+    },
+    {
+      "id": "bw020",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I was one of seven men full of the Holy Spirit chosen to oversee daily distribution.",
+          "Even my accusers in the Sanhedrin saw my face shine like an angel's.",
+          "Looking into heaven, I saw Jesus standing at the right hand of God."
+        ],
+        "options": [
+          "Philip",
+          "James",
+          "Timon",
+          "Stephen"
+        ],
+        "answer": "Stephen",
+        "ref": "Acts 6:5,15; 7:55-60"
+      },
+      "ta": {
+        "clues": [
+          "பந்தி விசாரிப்புக்காகத் தெரிந்துகொள்ளப்பட்ட ஏழு பேரில் நானும் ஒருவன்.",
+          "ஆலோசனைச் சங்கத்தார் என் முகத்தைத் தேவதூதனின் முகம்போலப் பார்த்தார்கள்.",
+          "வானம் திறந்திருக்க தேவனுடைய வலதுபாரிசத்தில் இயேசு நிற்கிறதைக் கண்டேன்."
+        ],
+        "options": [
+          "பிலிப்பு",
+          "யாக்கோபு",
+          "தீமோன்",
+          "ஸ்தேவான்"
+        ],
+        "answer": "ஸ்தேவான்",
+        "ref": "அப்போஸ்தலர் 6:5; 7:55-60"
+      }
+    },
+    {
+      "id": "bw021",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "My father Lamech hoped I would bring comfort from the cursed ground.",
+          "I used gopher wood and pitch to construct a vessel 300 cubits long.",
+          "I sent out a raven and a dove, which returned with an olive leaf."
+        ],
+        "options": [
+          "Noah",
+          "Enoch",
+          "Job",
+          "Seth"
+        ],
+        "answer": "Noah",
+        "ref": "Genesis 6:14; 8:11"
+      },
+      "ta": {
+        "clues": [
+          "சபிக்கப்பட்ட பூமியிலிருந்து ஆறுதல் தருவேன் என்று என் தகப்பன் லாமேக்கு நம்பினார்.",
+          "கோப்பேர் மரத்தால் 300 முழ நீளமுள்ள கப்பலைக் கட்டி கீல் பூசினேன்.",
+          "காகத்தையும், பின் ஒலிவ இலையோடு திரும்பிய புறாவையும் அனுப்பினேன்."
+        ],
+        "options": [
+          "நோவா",
+          "ஏனோக்கு",
+          "யோபு",
+          "சேத்"
+        ],
+        "answer": "நோவா",
+        "ref": "ஆதியாகமம் 6:14; 8:11"
+      }
+    },
+    {
+      "id": "bw022",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "My rival Peninnah provoked me sorely year after year at Shiloh.",
+          "When I prayed silently with moving lips, Eli thought I was drunk.",
+          "I vowed to dedicate my child to the Lord's service all his days."
+        ],
+        "options": [
+          "Sarah",
+          "Hannah",
+          "Elizabeth",
+          "Rebecca"
+        ],
+        "answer": "Hannah",
+        "ref": "1 Samuel 1:10-20"
+      },
+      "ta": {
+        "clues": [
+          "சீலோவில் ஒவ்வொரு வருடமும் பெனின்னாள் என்னை மிகவும் விசனப்படுத்தினாள்.",
+          "என் உதடுகள் மட்டும் அசைய நான் ஜெபித்தபோது ஏலி என்னை வெறித்தவள் என்றார்.",
+          "என் மகனை வாழ்நாளெல்லாம் கர்த்தருக்கே ஒப்புக்கொடுப்பதாகப் பொருத்தனை செய்தேன்."
+        ],
+        "options": [
+          "சாராள்",
+          "அன்னாள்",
+          "எலிசபெத்",
+          "ரெபெக்காள்"
+        ],
+        "answer": "அன்னாள்",
+        "ref": "1 சாமுவேல் 1:10-20"
+      }
+    },
+    {
+      "id": "bw023",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I was a chief tax collector in a prosperous palm city.",
+          "Because I was short and the crowd was thick, I ran ahead and climbed a sycamore tree.",
+          "Jesus surprised everyone by inviting Himself to stay at my house."
+        ],
+        "options": [
+          "Bartimaeus",
+          "Levi",
+          "Zacchaeus",
+          "Cornelius"
+        ],
+        "answer": "Zacchaeus",
+        "ref": "Luke 19:2-8"
+      },
+      "ta": {
+        "clues": [
+          "பேரீச்ச மரங்கள் நிறைந்த பட்டணத்தில் பிரதான ஆயக்காரனாக இருந்தேன்.",
+          "நான் குள்ளமானவன் ஆகையால் கூட்டத்தில் இயேசுவைக் காண காட்டத்தி மரத்தில் ஏறினேன்.",
+          "இயேசு என் பெயரைச் சொல்லி இன்று உன் வீட்டில் தங்க வேண்டும் என்றார்."
+        ],
+        "options": [
+          "பர்திமேயு",
+          "லேவி",
+          "சகேயு",
+          "கொர்நேலியு"
+        ],
+        "answer": "சகேயு",
+        "ref": "லூக்கா 19:2-8"
+      }
+    },
+    {
+      "id": "bw024",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "My given name was Joseph, a Levite born in Cyprus.",
+          "I sold a field and laid the money at the apostles' feet.",
+          "I vouched for converted Saul before the hesitant Jerusalem church."
+        ],
+        "options": [
+          "Silas",
+          "Apollos",
+          "Luke",
+          "Barnabas"
+        ],
+        "answer": "Barnabas",
+        "ref": "Acts 4:36; 9:27"
+      },
+      "ta": {
+        "clues": [
+          "சீப்புரு தீவில் பிறந்த லேவியனாகிய என் இயற்பெயர் யோசேப்பு.",
+          "என் நிலத்தை விற்று அதன் விலையை அப்போஸ்தலர்களின் பாதத்தில் வைத்தேன்.",
+          "சவுல் மனந்திரும்பிய பின் எருசலேம் சபையில் அவருக்காகப் பரிந்து பேசினேன்."
+        ],
+        "options": [
+          "சீலா",
+          "அப்பொல்லோ",
+          "லூக்கா",
+          "பர்னபா"
+        ],
+        "answer": "பர்னபா",
+        "ref": "அப்போஸ்தலர் 4:36; 9:27"
+      }
+    },
+    {
+      "id": "bw025",
+      "kind": "place",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "Nahum pronounced doom over my blood-stained Assyrian walls.",
+          "It took three days' journey merely to walk across my immense city.",
+          "A reluctant Hebrew prophet finally preached a five-word warning through my streets."
+        ],
+        "options": [
+          "Nineveh",
+          "Babylon",
+          "Damascus",
+          "Tyre"
+        ],
+        "answer": "Nineveh",
+        "ref": "Jonah 3:3-10"
+      },
+      "ta": {
+        "clues": [
+          "இரத்தப்பழியுள்ள என் அசீரிய மதில்களைக் குறித்து நாகூம் நியாயத்தீர்ப்பு உரைத்தார்.",
+          "என் மகா நகரத்தைச் சுற்றி வர மூன்று நாள் பிரயாணம் தேவைப்பட்டது.",
+          "தயங்கிய எபிரெயத் தீர்க்கதரிசி ஒருவர் என் வீதிகளில் எச்சரித்துப் பிரசங்கித்தார்."
+        ],
+        "options": [
+          "நினிவே",
+          "பாபிலோன்",
+          "தமஸ்கு",
+          "தீரு"
+        ],
+        "answer": "நினிவே",
+        "ref": "யோனா 3:3-10"
+      }
+    },
+    {
+      "id": "bw026",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I was also called Didymus, meaning 'the Twin.'",
+          "When Jesus decided to go toward Bethany, I said, 'Let us also go, that we may die with Him.'",
+          "I was absent during Jesus' first resurrection appearance to the disciples."
+        ],
+        "options": [
+          "Philip",
+          "Thomas",
+          "Bartholomew",
+          "Matthew"
+        ],
+        "answer": "Thomas",
+        "ref": "John 11:16; 20:24-28"
+      },
+      "ta": {
+        "clues": [
+          "எனக்கு 'திதிமு' (இரட்டையர்) என்ற மறுபெயரும் உண்டு.",
+          "'அவரோடுகூட மரிக்கும்படி நாமும் போவோம் வாருங்கள்' என்று சீஷரிடம் சொன்னேன்.",
+          "உயிர்த்தெழுந்த இயேசு முதலில் சீஷர்களுக்குத் தோன்றியபோது நான் அங்கில்லை."
+        ],
+        "options": [
+          "பிலிப்பு",
+          "தோமா",
+          "பர்த்தொலொமேயு",
+          "மத்தேயு"
+        ],
+        "answer": "தோமா",
+        "ref": "யோவான் 11:16; 20:24-28"
+      }
+    },
+    {
+      "id": "bw027",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I was plowing with twelve yoke of oxen when a prophet threw his cloak over me.",
+          "I asked for a double portion of my master's spirit before his departure.",
+          "I told a Syrian commander named Naaman to wash seven times in the Jordan."
+        ],
+        "options": [
+          "Elijah",
+          "Samuel",
+          "Elisha",
+          "Nathan"
+        ],
+        "answer": "Elisha",
+        "ref": "1 Kings 19:19; 2 Kings 2:9; 5:10"
+      },
+      "ta": {
+        "clues": [
+          "பன்னிரண்டு ஏர் உழுதுகொண்டிருந்தபோது தீர்க்கதரிசியின் சால்வை என்மேல் போடப்பட்டது.",
+          "என் குரு எடுத்துக்கொள்ளப்படும் முன் அவருடைய ஆவியில் இரட்டிப்பான பங்கைக் கேட்டேன்.",
+          "சீரியப் படைத்தலைவன் நாகமானை யோர்தானில் ஏழு தரம் மூழ்கச் சொன்னேன்."
+        ],
+        "options": [
+          "எலியா",
+          "சாமுவேல்",
+          "எலிசா",
+          "நாத்தான்"
+        ],
+        "answer": "எலிசா",
+        "ref": "1 இராஜாக்கள் 19:19; 2 இராஜாக்கள் 5:10"
+      }
+    },
+    {
+      "id": "bw028",
+      "kind": "object",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "Bezalel crafted me out of acacia wood overlaid inside and out with pure gold.",
+          "Inside me rested the golden jar of manna, Aaron's budded rod, and the stone tablets.",
+          "When carried by priests into the Jordan, the river waters heaped up upstream."
+        ],
+        "options": [
+          "Bronze Laver",
+          "Golden Lampstand",
+          "Showbread Table",
+          "Ark of the Covenant"
+        ],
+        "answer": "Ark of the Covenant",
+        "ref": "Exodus 25:10; Hebrews 9:4"
+      },
+      "ta": {
+        "clues": [
+          "சீத்திம் மரத்தால் செய்யப்பட்டு உள்ளும் புறமும் பசும்பொன்னால் மூடப்பட்டேன்.",
+          "என்னுள்ளே மன்னா பாத்திரம், ஆரோனின் தளிர்த்த கோல், கற்பலகைகள் இருந்தன.",
+          "ஆசாரியர்கள் என்னை யோர்தானில் சுமந்து சென்றபோது ஆற்று நீர் குவியலாய் நின்றது."
+        ],
+        "options": [
+          "வெண்கலத் தொட்டி",
+          "பொன் குத்துவிளக்கு",
+          "சமுகத்தப்ப மேசை",
+          "உடன்படிக்கைப் பெட்டி"
+        ],
+        "answer": "உடன்படிக்கைப் பெட்டி",
+        "ref": "யாத்திராகமம் 25:10; எபிரெயர் 9:4"
+      }
+    },
+    {
+      "id": "bw029",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "Jesus healed me by casting out seven demons.",
+          "I supported Jesus' ministry out of my substance alongside Joanna.",
+          "I stood near the cross and arrived at the tomb while it was still dark."
+        ],
+        "options": [
+          "Mary Magdalene",
+          "Martha",
+          "Salome",
+          "Mary of Bethany"
+        ],
+        "answer": "Mary Magdalene",
+        "ref": "Luke 8:2; John 20:1-18"
+      },
+      "ta": {
+        "clues": [
+          "இயேசு என்னிடத்திலிருந்த ஏழு பிசாசுகளைத் துரத்தி என்னைச் சுகமாக்கினார்.",
+          "யோவன்னாள் முதலான பெண்களுடன் இயேசுவின் ஊழியத்திற்கு உதவி செய்தேன்.",
+          "சிலுவையருகே நின்று, அதிகாலையில் இருட்டோடே கல்லறைக்கு வந்தேன்."
+        ],
+        "options": [
+          "மகதலேனா மரியாள்",
+          "மார்த்தாள்",
+          "சலோமே",
+          "பெத்தானியா மரியாள்"
+        ],
+        "answer": "மகதலேனா மரியாள்",
+        "ref": "லூக்கா 8:2; யோவான் 20:1-18"
+      }
+    },
+    {
+      "id": "bw030",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I grasped my twin brother's heel at birth.",
+          "I bought my brother's birthright for a bowl of red lentil stew.",
+          "At Bethel I dreamed of angels ascending and descending a ladder to heaven."
+        ],
+        "options": [
+          "Esau",
+          "Jacob",
+          "Isaac",
+          "Ishmael"
+        ],
+        "answer": "Jacob",
+        "ref": "Genesis 25:26; 32:28"
+      },
+      "ta": {
+        "clues": [
+          "பிறக்கும்போதே என் இரட்டைச் சகோதரனின் குதிகாலைப் பிடித்தேன்.",
+          "சிவப்புப் பயற்றங்கூழுக்காக என் சகோதரனின் சேஷ்டபுத்திரபாகத்தை வாங்கினேன்.",
+          "பெத்தேலில் வானத்து ஏணியில் தூதர்கள் ஏறி இறங்கும் சொப்பனம் கண்டேன்."
+        ],
+        "options": [
+          "ஏசா",
+          "யாக்கோபு",
+          "ஈசாக்கு",
+          "இஸ்மவேல்"
+        ],
+        "answer": "யாக்கோபு",
+        "ref": "ஆதியாகமம் 25:26; 32:28"
+      }
+    },
+    {
+      "id": "bw031",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "My hometown was Thyatira, known for its fine dyes.",
+          "I traded purple cloth across the Roman city of Philippi.",
+          "Down by a riverbank prayer meeting, the Lord opened my heart to Paul's preaching."
+        ],
+        "options": [
+          "Priscilla",
+          "Phoebe",
+          "Lydia",
+          "Dorcas"
+        ],
+        "answer": "Lydia",
+        "ref": "Acts 16:14-15"
+      },
+      "ta": {
+        "clues": [
+          "சாயத் தொழிலுக்குப் பெயர்பெற்ற தியத்தீரா பட்டணம் என் சொந்த ஊர்.",
+          "பிலிப்பி பட்டணத்தில் இரத்தாம்பரப் பட்டு வியாபாரம் செய்து வந்தேன்.",
+          "நதிக்கரையோர ஜெபக் கூட்டத்தில் பவுல் பேசியதைக் கேட்டு என் இருதயம் திறக்கப்பட்டது."
+        ],
+        "options": [
+          "பிரிஸ்கில்லா",
+          "பெபேயாள்",
+          "லீதியாள்",
+          "தொற்காள்"
+        ],
+        "answer": "லீதியாள்",
+        "ref": "அப்போஸ்தலர் 16:14-15"
+      }
+    },
+    {
+      "id": "bw032",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "My original name was Hoshea, and Moses changed it to mean 'The Lord is Salvation.'",
+          "Waiters at the foot of Sinai saw me serve patiently as Moses' young assistant.",
+          "Caleb and I were the only two spies who urged Israel to trust God and take Canaan."
+        ],
+        "options": [
+          "Aaron",
+          "Caleb",
+          "Gideon",
+          "Joshua"
+        ],
+        "answer": "Joshua",
+        "ref": "Numbers 13:16; Joshua 6:20"
+      },
+      "ta": {
+        "clues": [
+          "என் முதற்பெயர் ஓசெயா; மோசே எனக்கு 'கர்த்தர் இரட்சகர்' எனப் பெயர் மாற்றினார்.",
+          "சீனாய் மலையின் அருகே மோசேயின் ஊழியக்காரனாக இருந்தேன்.",
+          "கானானைச் சுதந்தரிக்க முடியும் என்று காலேபும் நானும் மட்டுமே தைரியம் சொன்னோம்."
+        ],
+        "options": [
+          "ஆரோன்",
+          "காலேப்",
+          "கிதியோன்",
+          "யோசுவா"
+        ],
+        "answer": "யோசுவா",
+        "ref": "எண்ணாகமம் 13:16; யோசுவா 6:20"
+      }
+    },
+    {
+      "id": "bw033",
+      "kind": "place",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "Eliezer, Abraham's chief servant, hailed from my ancient Syrian city.",
+          "Naaman boasted that my rivers Abana and Pharpar were better than all waters of Israel.",
+          "On the road leading to my gates, Saul saw a blinding light at midday."
+        ],
+        "options": [
+          "Damascus",
+          "Antioch",
+          "Jerusalem",
+          "Samaria"
+        ],
+        "answer": "Damascus",
+        "ref": "2 Kings 5:12; Acts 9:3-25"
+      },
+      "ta": {
+        "clues": [
+          "ஆபிரகாமின் ஊழியக்காரன் எலியேசர் என் பழமையான சீரிய நகரத்தைச் சேர்ந்தவன்.",
+          "அபானா, பர்பார் நதிகள் இஸ்ரவேல் நதிகளைவிடச் சிறந்தவை என்று நாகமான் கூறினான்.",
+          "என் வாசலை நோக்கி வந்த வழியில் நடுப்பகலில் சவுல் பிரகாசமான ஒளியைக் கண்டார்."
+        ],
+        "options": [
+          "தமஸ்கு",
+          "அந்தியோகியா",
+          "எருசலேம்",
+          "சமாரியா"
+        ],
+        "answer": "தமஸ்கு",
+        "ref": "2 இராஜாக்கள் 5:12; அப்போஸ்தலர் 9:3-25"
+      }
+    },
+    {
+      "id": "bw034",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I was a Roman centurion stationed in Caesarea of the Italian Regiment.",
+          "I feared God, gave generously to the poor, and prayed continually.",
+          "At the ninth hour an angel instructed me to send men to Joppa."
+        ],
+        "options": [
+          "Julius",
+          "Cornelius",
+          "Sergius Paulus",
+          "Claudius Lysias"
+        ],
+        "answer": "Cornelius",
+        "ref": "Acts 10:1-48"
+      },
+      "ta": {
+        "clues": [
+          "செசரியாவில் இத்தாலியப் பட்டாளத்தில் நூற்றுக்கு அதிபதியாக இருந்தேன்.",
+          "தேவபக்தியுள்ளவனாய் ஏழைகளுக்குத் தர்மம் செய்து எப்பொழுதும் ஜெபித்து வந்தேன்.",
+          "ஒன்பதாம் மணி நேரத்தில் தூதன் யோப்பாவிற்கு ஆள் அனுப்பச் சொன்னார்."
+        ],
+        "options": [
+          "யூலியு",
+          "கொர்நேலியு",
+          "செர்கியு பவுல்",
+          "குலவுதியு லீசியா"
+        ],
+        "answer": "கொர்நேலியு",
+        "ref": "அப்போஸ்தலர் 10:1-48"
+      }
+    },
+    {
+      "id": "bw035",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I held court beneath a palm tree between Ramah and Bethel in Ephraim.",
+          "I was both a prophetess and the only female judge of Israel.",
+          "I summoned Barak to Mount Tabor against General Sisera's 900 iron chariots."
+        ],
+        "options": [
+          "Miriam",
+          "Huldah",
+          "Deborah",
+          "Jael"
+        ],
+        "answer": "Deborah",
+        "ref": "Judges 4:4-14; 5:1"
+      },
+      "ta": {
+        "clues": [
+          "எப்பிராயீமில் ராமாவுக்கும் பெத்தேலுக்கும் நடுவே பேரீச்ச மரத்தின்கீழ் நியாயம் விசாரித்தேன்.",
+          "இஸ்ரவேலின் தீர்க்கதரிசினியும் ஒரே பெண் நியாயாதிபதியும் நானே.",
+          "சிசெராவின் 900 இருப்பு இரதங்களுக்கு எதிராக பாராக்கைத் தாபோர் மலைக்கு அழைத்தேன்."
+        ],
+        "options": [
+          "மிரியாம்",
+          "உல்தாள்",
+          "தெபொராள்",
+          "யாகேல்"
+        ],
+        "answer": "தெபொராள்",
+        "ref": "நியாயாதிபதிகள் 4:4-14; 5:1"
+      }
+    },
+    {
+      "id": "bw036",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I lived in the land of Uz and was called blameless and upright before God.",
+          "Messengers arrived back-to-back reporting the loss of my oxen, sheep, camels, and ten children.",
+          "My three friends Eliphaz, Bildad, and Zophar debated with me from a dust heap."
+        ],
+        "options": [
+          "Lamech",
+          "Enoch",
+          "Lot",
+          "Job"
+        ],
+        "answer": "Job",
+        "ref": "Job 1:1-19; 42:10"
+      },
+      "ta": {
+        "clues": [
+          "ஊத்ஸ் தேசத்தில் தேவனுக்குப் பயந்து உத்தமனாக வாழ்ந்து வந்தேன்.",
+          "ஒரே நாளில் என் ஆடுமாடுகள், ஒட்டகங்கள் மற்றும் பத்து பிள்ளைகளையும் இழந்தேன்.",
+          "எலிப்பாஸ், பில்தாத், சோப்பார் ஆகிய மூன்று நண்பர்கள் என்னோடு தர்க்கம் செய்தனர்."
+        ],
+        "options": [
+          "லாமேக்கு",
+          "ஏனோக்கு",
+          "லோத்து",
+          "யோபு"
+        ],
+        "answer": "யோபு",
+        "ref": "யோபு 1:1-19; 42:10"
+      }
+    },
+    {
+      "id": "bw037",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "My mother Eunice and grandmother Lois taught me the Scriptures from infancy.",
+          "Paul first met me in Lystra on his second missionary journey.",
+          "Paul lovingly called me 'my true child in the faith' and stationed me in Ephesus."
+        ],
+        "options": [
+          "Timothy",
+          "Titus",
+          "Onesimus",
+          "Philemon"
+        ],
+        "answer": "Timothy",
+        "ref": "1 Timothy 4:12; 2 Timothy 1:5"
+      },
+      "ta": {
+        "clues": [
+          "என் தாய் ஐனிக்கேயும் பாட்டி லோவியும் சிறுவயது முதல் வேதத்தைக் கற்பித்தார்கள்.",
+          "பவுலின் இரண்டாம் மிஷனெரிப் பயணத்தில் லீஸ்திராவில் அவரைச் சந்தித்தேன்.",
+          "எபேசு சபையில் ஊழியம் செய்யப் பவுல் என்னை 'விசுவாசத்தில் உத்தம குமாரன்' என்றார்."
+        ],
+        "options": [
+          "தீமோத்தேயு",
+          "தீத்து",
+          "ஒநேசிமு",
+          "பிலேமோன்"
+        ],
+        "answer": "தீமோத்தேயு",
+        "ref": "1 தீமோத்தேயு 4:12; 2 தீமோத்தேயு 1:5"
+      }
+    },
+    {
+      "id": "bw038",
+      "kind": "place",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "Often called the 'City of Palms,' I stood near the Jordan crossing.",
+          "Rahab lived on my wall and sheltered Joshua's two spies.",
+          "Israel marched around me once a day for six days, and seven times on the seventh."
+        ],
+        "options": [
+          "Ai",
+          "Jericho",
+          "Bethel",
+          "Shechem"
+        ],
+        "answer": "Jericho",
+        "ref": "Joshua 6:20; Luke 19:1"
+      },
+      "ta": {
+        "clues": [
+          "பேரீச்ச மரங்களின் பட்டணம் என அழைக்கப்பட்டு யோர்தான் அருகே நின்றேன்.",
+          "என் மதில்மேல் வசித்த ராகாப் இரண்டு வேவுகாரரைக் காப்பாற்றினாள்.",
+          "ஆறு நாட்கள் ஒரு முறையும் ஏழாம் நாளில் ஏழு முறையும் இஸ்ரவேலர் என்னைச் சுற்றினார்கள்."
+        ],
+        "options": [
+          "ஆயி",
+          "எரிகோ",
+          "பெத்தேல்",
+          "சீகேம்"
+        ],
+        "answer": "எரிகோ",
+        "ref": "யோசுவா 6:20; லூக்கா 19:1"
+      }
+    },
+    {
+      "id": "bw039",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I was a Pharisee and a ruler of the Jews on the Sanhedrin.",
+          "I came to Jesus by night, addressing Him as a teacher come from God.",
+          "Jesus told me that unless one is born again, he cannot see the kingdom of God."
+        ],
+        "options": [
+          "Gamaliel",
+          "Caiaphas",
+          "Nicodemus",
+          "Simon Pharisee"
+        ],
+        "answer": "Nicodemus",
+        "ref": "John 3:1-3; 19:39"
+      },
+      "ta": {
+        "clues": [
+          "நான் ஆலோசனைச் சங்கத்தின் அங்கத்தினனான பரிசேயனாக இருந்தேன்.",
+          "இராத்திரியில் இயேசுவிடம் வந்து தேவனிடத்திலிருந்து வந்த போதகர் என்றேன்.",
+          "'ஒருவன் மறுபடியும் பிறவாவிட்டால் தேவனுடைய ராஜ்யத்தைக் காணமாட்டான்' என்று இயேசு எனக்குச் சொன்னார்."
+        ],
+        "options": [
+          "கமாலியேல்",
+          "காய்பா",
+          "நிக்கொதேமு",
+          "பரிசேயன் சீமோன்"
+        ],
+        "answer": "நிக்கொதேமு",
+        "ref": "யோவான் 3:1-3; 19:39"
+      }
+    },
+    {
+      "id": "bw040",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "My brother James and I were sons of Zebedee, nicknamed 'Sons of Thunder.'",
+          "I was part of Jesus' inner three at the Transfiguration and Gethsemane.",
+          "At the Last Supper I leaned near Jesus and at the cross He entrusted His mother to me."
+        ],
+        "options": [
+          "Andrew",
+          "Matthew",
+          "Philip",
+          "John (Apostle)"
+        ],
+        "answer": "John (Apostle)",
+        "ref": "Mark 3:17; John 19:26"
+      },
+      "ta": {
+        "clues": [
+          "செபெதேயுவின் குமாரனான என் சகோதரன் யாக்கோபுக்கும் எனக்கும் 'இடிமுழக்கத்தின் மக்கள்' என்ற பெயரிருந்தது.",
+          "மறுரூப மலையிலும் கெத்செமனேயிலும் இயேசுவின் நெருங்கிய மூவரில் ஒருவனாயிருந்தேன்.",
+          "சிலுவையருகே நின்றபோது இயேசு தம் தாயை என்னிடம் ஒப்படைத்தார்."
+        ],
+        "options": [
+          "அந்திரேயா",
+          "மத்தேயு",
+          "பிலிப்பு",
+          "அப்போஸ்தலன் யோவான்"
+        ],
+        "answer": "அப்போஸ்தலன் யோவான்",
+        "ref": "மாற்கு 3:17; யோவான் 19:26"
+      }
+    },
+    {
+      "id": "bw041",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "My mother dedicated me as a toddler to serve under Eli at Shiloh.",
+          "As a boy I ran three times to Eli when God called my name in the night.",
+          "I set up a stone named Ebenezer, saying, 'Thus far the Lord has helped us.'"
+        ],
+        "options": [
+          "Samuel",
+          "Nathan",
+          "Gad",
+          "Eli"
+        ],
+        "answer": "Samuel",
+        "ref": "1 Samuel 3:4-10; 7:12; 16:13"
+      },
+      "ta": {
+        "clues": [
+          "என் தாய் என்னைக் குழந்தைப் பருவத்திலேயே சீலோ ஆலயத்தில் ஏலியிடம் ஒப்படைத்தாள்.",
+          "இரவில் கர்த்தர் என்னை அழைத்தபோது மூன்று முறை ஏலியிடம் ஓடிப்போனேன்.",
+          "'இம்மட்டும் கர்த்தர் எங்களுக்கு உதவி செய்தார்' என்று எபெனேசர் கல்லை நாட்டினேன்."
+        ],
+        "options": [
+          "சாமுவேல்",
+          "நாத்தான்",
+          "காத்",
+          "ஏலி"
+        ],
+        "answer": "சாமுவேல்",
+        "ref": "1 சாமுவேல் 3:4-10; 7:12"
+      }
+    },
+    {
+      "id": "bw042",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I lived in Bethany with my two sisters, Martha and Mary.",
+          "Jesus wept outside my grave even though He waited two days before coming.",
+          "I had already been in the tomb four days when my sisters feared the odor."
+        ],
+        "options": [
+          "Jairus",
+          "Lazarus",
+          "Bartimaeus",
+          "Eutychus"
+        ],
+        "answer": "Lazarus",
+        "ref": "John 11:1-44"
+      },
+      "ta": {
+        "clues": [
+          "மார்த்தாள், மரியாள் என்ற சகோதரிகளோடு பெத்தானியாவில் வசித்தேன்.",
+          "இரண்டு நாட்கள் தாமதித்து வந்தபோதும் என் கல்லறை முன்பாக இயேசு கண்ணீர் விட்டார்.",
+          "நான் கல்லறையில் வைக்கப்பட்டு நான்கு நாட்கள் ஆகியிருந்தன."
+        ],
+        "options": [
+          "யவீரு",
+          "லாசரு",
+          "பர்திமேயு",
+          "ஐத்திகு"
+        ],
+        "answer": "லாசரு",
+        "ref": "யோவான் 11:1-44"
+      }
+    },
+    {
+      "id": "bw043",
+      "kind": "place",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I am also closely associated with Horeb in the Arabian/Sinai wilderness.",
+          "Thick cloud, thunder, lightning, and a trumpet blast trembled around my summit.",
+          "Israel camped at my base for nearly a year while building the tabernacle."
+        ],
+        "options": [
+          "Mount Carmel",
+          "Mount Nebo",
+          "Mount Sinai",
+          "Mount Hermon"
+        ],
+        "answer": "Mount Sinai",
+        "ref": "Exodus 19:16-20; 31:18"
+      },
+      "ta": {
+        "clues": [
+          "வனாந்தரத்தில் ஓரேப் மலையோடும் தொடர்புடைய பரிசுத்த பர்வதம் நான்.",
+          "கார்மேகம், இடிமுழக்கம், மின்னல், எக்காள சத்தத்தோடு என் சிகரம் அதிர்ந்தது.",
+          "ஆசரிப்புக்கூடாரம் கட்டும்வரை இஸ்ரவேலர் என் அடிவாரத்தில் தங்கினார்கள்."
+        ],
+        "options": [
+          "கர்மேல் மலை",
+          "நெபோ மலை",
+          "சீனாய் மலை",
+          "எர்மோன் மலை"
+        ],
+        "answer": "சீனாய் மலை",
+        "ref": "யாத்திராகமம் 19:16-20; 31:18"
+      }
+    },
+    {
+      "id": "bw044",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I purified the temple, broke the bronze serpent Nehushtan, and restored Passover.",
+          "When Sennacherib mocked God, Isaiah prayed with me and an angel struck 185,000 Assyrians.",
+          "When told I would die, I turned toward the wall and wept bitterly in prayer."
+        ],
+        "options": [
+          "Josiah",
+          "Jehoshaphat",
+          "Asa",
+          "Hezekiah"
+        ],
+        "answer": "Hezekiah",
+        "ref": "2 Kings 18:4; 19:35; 20:6-11"
+      },
+      "ta": {
+        "clues": [
+          "ஆலயத்தைச் சுத்திகரித்து நெகுஸ்தான் என்ற வெண்கலச் சர்ப்பத்தை உடைத்துப் போட்டேன்.",
+          "சனகெரிப் முற்றுகையிட்டபோது ஜெபித்ததால் தூதன் 1,85,000 அசீரியரைச் சங்கரித்தார்.",
+          "மரணச் செய்தி வந்தபோது சுவர் பக்கமாய்த் திரும்பி அழுது ஜெபித்தேன்."
+        ],
+        "options": [
+          "யோசியா",
+          "யோசபாத்",
+          "ஆசா",
+          "எசேக்கியா"
+        ],
+        "answer": "எசேக்கியா",
+        "ref": "2 இராஜாக்கள் 19:35; 20:6-11"
+      }
+    },
+    {
+      "id": "bw045",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "My Hebrew name was Levi, son of Alphaeus.",
+          "I sat at the tax booth in Capernaum before hosting a banquet for my fellow collectors.",
+          "At one short call—'Follow Me'—I left behind my ledger and Roman coins."
+        ],
+        "options": [
+          "Matthew",
+          "Mark",
+          "Luke",
+          "Philip"
+        ],
+        "answer": "Matthew",
+        "ref": "Matthew 9:9; Luke 5:27-29"
+      },
+      "ta": {
+        "clues": [
+          "அல்பேயுவின் குமாரனாகிய என் எபிரெயப் பெயர் லேவி.",
+          "கப்பர்நகூம் ஆயத்துறையில் அமர்ந்து பின் ஆயக்காரருக்குப் பெரிய விருந்து வைத்தேன்.",
+          "'எனக்குப் பின்சென்று வா' என்ற ஒரு சொல்லுக்குக் கீழ்ப்படிந்து எல்லாவற்றையும் விட்டேன்."
+        ],
+        "options": [
+          "மத்தேயு",
+          "மாற்கு",
+          "லூக்கா",
+          "பிலிப்பு"
+        ],
+        "answer": "மத்தேயு",
+        "ref": "மத்தேயு 9:9; லூக்கா 5:27-29"
+      }
+    },
+    {
+      "id": "bw046",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "Along with my husband Aquila, Claudius expelled us from Rome.",
+          "In Corinth, Apostle Paul stayed with us and shared our tentmaking trade.",
+          "Together we accurately explained the way of God more fully to eloquent Apollos."
+        ],
+        "options": [
+          "Phoebe",
+          "Priscilla",
+          "Lydia",
+          "Martha"
+        ],
+        "answer": "Priscilla",
+        "ref": "Acts 18:2-26; Romans 16:3-4"
+      },
+      "ta": {
+        "clues": [
+          "ரோமராயன் கிளெதியுவின் கட்டளையால் என் கணவர் ஆக்கில்லாவோடு ரோமை விட்டு வெளியேறினோம்.",
+          "கொரிந்துவில் பவுல் எங்களோடு தங்கி கூடாரம் பண்ணும் தொழிலைச் செய்தார்.",
+          "கல்விமானான அப்பொல்லோவுக்கு தேவனுடைய வழியைத் திட்டமாய் விவரித்துக் காண்பித்தோம்."
+        ],
+        "options": [
+          "பெபேயாள்",
+          "பிரிஸ்கில்லா",
+          "லீதியாள்",
+          "மார்த்தாள்"
+        ],
+        "answer": "பிரிஸ்கில்லா",
+        "ref": "அப்போஸ்தலர் 18:2-26; ரோமர் 16:3-4"
+      }
+    },
+    {
+      "id": "bw047",
+      "kind": "event",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I fell fifty days after the Passover festival while devout Jews stayed in Jerusalem.",
+          "A sound like a rushing mighty wind filled the house where 120 believers gathered.",
+          "Divided tongues as of fire rested upon each person present."
+        ],
+        "options": [
+          "Transfiguration",
+          "Ascension",
+          "Day of Pentecost",
+          "Passover"
+        ],
+        "answer": "Day of Pentecost",
+        "ref": "Acts 2:1-41"
+      },
+      "ta": {
+        "clues": [
+          "பஸ்கா பண்டிகைக்கு ஐம்பது நாட்களுக்குப் பின் எருசலேமில் இவ்விழா வந்தது.",
+          "120 சீஷர்கள் கூடியிருந்த வீட்டில் பலத்த காற்றுபோல முழக்கம் உண்டானது.",
+          "அக்கினிமயமான நாவுகள் அவர்கள் ஒவ்வொருவர்மேலும் வந்து அமர்ந்தன."
+        ],
+        "options": [
+          "மறுரூபமாதல்",
+          "பரமேறுதல்",
+          "பெந்தெகொஸ்தே நாள்",
+          "பஸ்கா"
+        ],
+        "answer": "பெந்தெகொஸ்தே நாள்",
+        "ref": "அப்போஸ்தலர் 2:1-41"
+      }
+    },
+    {
+      "id": "bw048",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I was the son of Jephunneh from the tribe of Judah.",
+          "While ten spies feared giants in Canaan, Joshua and I urged Israel to advance.",
+          "God preserved my vigor for forty-five years through the wilderness wandering."
+        ],
+        "options": [
+          "Othniel",
+          "Barak",
+          "Phinehas",
+          "Caleb"
+        ],
+        "answer": "Caleb",
+        "ref": "Numbers 13:30; Joshua 14:10-12"
+      },
+      "ta": {
+        "clues": [
+          "யூதா கோத்திரத்து எப்புன்னேயின் குமாரன் நான்.",
+          "பத்து வேவுகாரர் இராட்சதர்களைக் கண்டு அஞ்சியபோது யோசுவாவும் நானும் தைரியம் சொன்னோம்.",
+          "வனாந்தர அலைச்சலுக்குப் பின் 45 ஆண்டுகள் என் பெலன் குறையாமல் காக்கப்பட்டது."
+        ],
+        "options": [
+          "ஒத்னியேல்",
+          "பாராக்",
+          "பினெகாஸ்",
+          "காலேப்"
+        ],
+        "answer": "காலேப்",
+        "ref": "எண்ணாகமம் 13:30; யோசுவா 14:10-12"
+      }
+    },
+    {
+      "id": "bw049",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was a keeper of sheep while my older brother worked the soil.",
+          "I brought the firstborn of my flock and their fat portions as an offering.",
+          "God had regard for my gift by faith, as Hebrews 11 praises."
+        ],
+        "options": [
+          "Abel",
+          "Seth",
+          "Enoch",
+          "Enosh"
+        ],
+        "answer": "Abel",
+        "ref": "Genesis 4:2-8; Hebrews 11:4"
+      },
+      "ta": {
+        "clues": [
+          "என் மூத்த சகோதரன் நிலத்தைப் பயிரிட, நான் ஆடுகளை மேய்த்து வந்தேன்.",
+          "என் மந்தையின் தலையீற்றுகளிலும் கொழுமையானவைகளிலும் காணிக்கை செலுத்தினேன்.",
+          "விசுவாசத்தினாலே என் பலி மேன்மையானதென்று எபிரெயர் 11 போற்றுகிறது."
+        ],
+        "options": [
+          "ஆபேல்",
+          "சேத்",
+          "ஏனோக்கு",
+          "ஏனோஸ்"
+        ],
+        "answer": "ஆபேல்",
+        "ref": "ஆதியாகமம் 4:2-8; எபிரெயர் 11:4"
+      }
+    },
+    {
+      "id": "bw050",
+      "kind": "place",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "Located on the northwest shore of Galilee, I sat near the border of Zebulun and Naphtali.",
+          "Jesus moved here from Nazareth and made me His ministry headquarters.",
+          "Here a Roman centurion pleaded for his paralyzed servant and Peter's mother-in-law was healed."
+        ],
+        "options": [
+          "Cana",
+          "Capernaum",
+          "Bethsaida",
+          "Tiberias"
+        ],
+        "answer": "Capernaum",
+        "ref": "Matthew 4:13; Mark 2:1-4"
+      },
+      "ta": {
+        "clues": [
+          "கலிலேயா கடலின் வடமேற்குக் கரையில் செபுலோன் நப்தலி எல்லையில் அமைந்தேன்.",
+          "நாசரேத்தை விட்டு இயேசு என்னில் வந்து தமது ஊழிய மையமாக்கினார்.",
+          "ரோம நூற்றுக்கு அதிபதியின் வேலைக்காரனும் பேதுருவின் மாமியும் இங்கே சுகமானார்கள்."
+        ],
+        "options": [
+          "கானா",
+          "கப்பர்நகூம்",
+          "பெத்சாயிதா",
+          "திபேரியா"
+        ],
+        "answer": "கப்பர்நகூம்",
+        "ref": "மத்தேயு 4:13; மாற்கு 2:1-4"
+      }
+    },
+    {
+      "id": "bw051",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I lived in Sidonian territory during a severe three-and-a-half-year drought.",
+          "I was gathering two sticks outside the city gate to bake my last handful of flour.",
+          "An Israelite prophet promised my jar of flour and jug of oil would not run dry."
+        ],
+        "options": [
+          "Shunammite Woman",
+          "Widow of Nain",
+          "Elijah's Widow of Zarephath",
+          "Anna the Prophetess"
+        ],
+        "answer": "Elijah's Widow of Zarephath",
+        "ref": "1 Kings 17:9-24"
+      },
+      "ta": {
+        "clues": [
+          "மூன்றரை ஆண்டுப் பஞ்சத்தின்போது சீதோன் நாட்டில் வாழ்ந்து வந்தேன்.",
+          "கடைசிப் பிடி மாவைச் சுட நகரவாசலில் இரண்டு சுள்ளிகளைப் பொறுக்கிக்கொண்டிருந்தேன்.",
+          "என் பானை மாவும் கலசத்து எண்ணெயும் குறையாது என்று தீர்க்கதரிசி சொன்னார்."
+        ],
+        "options": [
+          "சூனேமியள்",
+          "நாயீன் விதவை",
+          "சாறிபாத் விதவை",
+          "அன்னாள் தீர்க்கதரிசினி"
+        ],
+        "answer": "சாறிபாத் விதவை",
+        "ref": "1 இராஜாக்கள் 17:9-24"
+      }
+    },
+    {
+      "id": "bw052",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I was the valiant commander of the army of Aram (Syria), though afflicted with leprosy.",
+          "A captive young Israelite servant girl told my wife about a prophet in Samaria.",
+          "At first I raged because Elisha sent only a messenger telling me to wash in the Jordan."
+        ],
+        "options": [
+          "Gehazi",
+          "Hazael",
+          "Ben-hadad",
+          "Naaman"
+        ],
+        "answer": "Naaman",
+        "ref": "2 Kings 5:1-14"
+      },
+      "ta": {
+        "clues": [
+          "சீரிய ராஜாவின் படைத்தலைவனாகவும் குஷ்டரோகியாகவும் இருந்தேன்.",
+          "சிறைபிடிக்கப்பட்ட இஸ்ரவேல் சிறுமி என் மனைவியிடம் சமாரிய தீர்க்கதரிசியைப் பற்றிச் சொன்னாள்.",
+          "எலிசா நேரில் வராமல் யோர்தானில் ஸ்நானம் பண்ணச் சொன்னதைக் கேட்டுக் கோபப்பட்டேன்."
+        ],
+        "options": [
+          "கேயாசி",
+          "ஆசகேல்",
+          "பெனாதாத்",
+          "நாகமான்"
+        ],
+        "answer": "நாகமான்",
+        "ref": "2 இராஜாக்கள் 5:1-14"
+      }
+    },
+    {
+      "id": "bw053",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I stood at a distance among the reeds watching my baby brother's basket in the Nile.",
+          "I offered Pharaoh's daughter to fetch a Hebrew nurse—our own mother.",
+          "After crossing the Red Sea, I led the women with timbrel and dancing in praise."
+        ],
+        "options": [
+          "Miriam",
+          "Zipporah",
+          "Deborah",
+          "Rahab"
+        ],
+        "answer": "Miriam",
+        "ref": "Exodus 2:4-8; 15:20"
+      },
+      "ta": {
+        "clues": [
+          "நாணல் பெட்டியில் விடப்பட்ட என் தம்பிக்கு என்ன நடக்குமோ எனத் தூரத்திலிருந்து பார்த்தேன்.",
+          "பார்வோன் குமாரத்தியிடம் எங்கள் தாயையே பால்கொடுக்கும் தாயாக அழைத்து வந்தேன்.",
+          "செங்கடலைக் கடந்தபின் பெண்களோடு தம்புரு வாசித்துத் துதிப்பாடல் பாடினேன்."
+        ],
+        "options": [
+          "மிரியாம்",
+          "சிப்போராள்",
+          "தெபொராள்",
+          "ராகாப்"
+        ],
+        "answer": "மிரியாம்",
+        "ref": "யாத்திராகமம் 2:4-8; 15:20"
+      }
+    },
+    {
+      "id": "bw054",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I sat daily at the king's gate in Susa after being carried away from Jerusalem.",
+          "I uncovered an assassination plot by Bigthan and Teresh against King Ahasuerus.",
+          "I refused to bow down or pay homage to proud Haman."
+        ],
+        "options": [
+          "Nehemiah",
+          "Mordecai",
+          "Ezra",
+          "Daniel"
+        ],
+        "answer": "Mordecai",
+        "ref": "Esther 2:21-23; 10:3"
+      },
+      "ta": {
+        "clues": [
+          "எருசலேமிலிருந்து சிறைபிடிக்கப்பட்டு சூசான் அரண்மனை வாசலில் உட்கார்ந்திருந்தேன்.",
+          "பிக்தான், தேரேஸ் ஆகியோரின் கொலைச் சதியை வெளிப்படுத்தி ராஜாவைக் காத்தேன்.",
+          "பெருமைக்கார ஆமானுக்கு முன்பாகக் குனிந்து வணங்க மறுத்தேன்."
+        ],
+        "options": [
+          "நெகேமியா",
+          "மொர்தெகாய்",
+          "எஸ்றா",
+          "தானியேல்"
+        ],
+        "answer": "மொர்தெகாய்",
+        "ref": "எஸ்தர் 2:21-23; 10:3"
+      }
+    },
+    {
+      "id": "bw055",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I belonged to the smallest tribe, Benjamin, and stood a head taller than everyone else.",
+          "While searching for my father Kish's lost donkeys, a prophet anointed me secretly.",
+          "At Gilgal I impatiently offered burnt offerings myself instead of waiting for Samuel."
+        ],
+        "options": [
+          "David",
+          "Ish-bosheth",
+          "Saul (King)",
+          "Abner"
+        ],
+        "answer": "Saul (King)",
+        "ref": "1 Samuel 9:2; 31:4"
+      },
+      "ta": {
+        "clues": [
+          "சிறிய கோத்திரமாகிய பென்யமீனைச் சேர்ந்தவனும் எல்லாரையும்விடத் தோள்முதல் உயரமானவனுமானேன்.",
+          "தகப்பனார் கீசின் கழுதைகளைத் தேடிச் சென்றபோது ரகசியமாய் அபிஷேகம் பெற்றேன்.",
+          "கில்காலில் சாமுவேலுக்குக் காத்திராமல் நானே தகனபலி செலுத்தினேன்."
+        ],
+        "options": [
+          "தாவீது",
+          "இஸ்போசேத்",
+          "சவுல் ராஜா",
+          "அப்நேர்"
+        ],
+        "answer": "சவுல் ராஜா",
+        "ref": "1 சாமுவேல் 9:2; 31:4"
+      }
+    },
+    {
+      "id": "bw056",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "With only my armor-bearer, I climbed rocky cliffs at Michmash and routed a garrison.",
+          "I tasted wild honey from the tip of my staff without knowing my father's rash oath.",
+          "I gave my royal robe, armor, sword, and bow to a shepherd friend."
+        ],
+        "options": [
+          "Joab",
+          "Abishai",
+          "Mephibosheth",
+          "Jonathan"
+        ],
+        "answer": "Jonathan",
+        "ref": "1 Samuel 14:13; 18:4; 20:20"
+      },
+      "ta": {
+        "clues": [
+          "என் ஆயுததாரியோடு மட்டும் மிக்மாஸ் செங்குத்தான பாறையில் ஏறிப் படையை முறியடித்தேன்.",
+          "தகப்பனின் ஆணையை அறியாமல் கோலின் நுனியால் காட்டுத் தேனை ருசித்தேன்.",
+          "என் இளவரச உடை, பட்டயம், வில் ஆகியவற்றை என் நண்பனுக்குக் கொடுத்தேன்."
+        ],
+        "options": [
+          "யோவாப்",
+          "அபிசாய்",
+          "மேவிபோசேத்",
+          "யோனத்தான்"
+        ],
+        "answer": "யோனத்தான்",
+        "ref": "1 சாமுவேல் 18:4; 20:20"
+      }
+    },
+    {
+      "id": "bw057",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I became king of Judah when I was just eight years old.",
+          "At sixteen I began seeking the God of my ancestor David.",
+          "While repairing the temple, High Priest Hilkiah found the forgotten Book of the Law."
+        ],
+        "options": [
+          "Josiah",
+          "Hezekiah",
+          "Joash",
+          "Manasseh"
+        ],
+        "answer": "Josiah",
+        "ref": "2 Kings 22:1-11; 23:22"
+      },
+      "ta": {
+        "clues": [
+          "எட்டு வயதிலேயே யூதாவின் ராஜாவாக முடிசூட்டப்பட்டேன்.",
+          "பதினாறு வயதில் தாவீதின் தேவனைத் தேட ஆரம்பித்தேன்.",
+          "ஆலயத்தைப் பழுதுபார்க்கும்போது ஆசாரியன் இல்க்கியா நியாயப்பிரமாணப் புஸ்தகத்தைக் கண்டெடுத்தார்."
+        ],
+        "options": [
+          "யோசியா",
+          "எசேக்கியா",
+          "யோவாஸ்",
+          "மனாசே"
+        ],
+        "answer": "யோசியா",
+        "ref": "2 இராஜாக்கள் 22:1-11; 23:22"
+      }
+    },
+    {
+      "id": "bw058",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "God told me He knew and consecrated me before I was formed in the womb.",
+          "I protested, 'Ah, Lord God, I cannot speak, for I am only a youth.'",
+          "Baruch wrote my scroll, which King Jehoiakim sliced and burned in a winter brazier."
+        ],
+        "options": [
+          "Isaiah",
+          "Jeremiah",
+          "Ezekiel",
+          "Amos"
+        ],
+        "answer": "Jeremiah",
+        "ref": "Jeremiah 1:5-6; 36:23; 38:6"
+      },
+      "ta": {
+        "clues": [
+          "தாயின் கர்ப்பத்தில் உருவாகுமுன்னே தேவன் என்னைத் தீர்க்கதரிசியாக நியமித்தார்.",
+          "'ஐயோ, நான் பேச அறியாத சிறுபிள்ளை' என்று தயங்கிப் பேசினேன்.",
+          "பாரூக்கு எழுதிய என் சுருளை யோயாக்கீம் ராஜா வெட்டி நெருப்பில் எரித்தான்."
+        ],
+        "options": [
+          "ஏசாயா",
+          "எரேமியா",
+          "எசேக்கியேல்",
+          "ஆமோஸ்"
+        ],
+        "answer": "எரேமியா",
+        "ref": "எரேமியா 1:5-6; 38:6"
+      }
+    },
+    {
+      "id": "bw059",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "In the year King Uzziah died, I saw the Lord high and lifted up in the temple.",
+          "A seraph touched my unclean lips with a live coal from the altar.",
+          "When God asked, 'Whom shall I send?' I answered, 'Here am I! Send me.'"
+        ],
+        "options": [
+          "Jeremiah",
+          "Daniel",
+          "Isaiah",
+          "Micah"
+        ],
+        "answer": "Isaiah",
+        "ref": "Isaiah 6:1-8; 7:14; 53"
+      },
+      "ta": {
+        "clues": [
+          "உசியா ராஜா மரித்த வருஷத்தில் உயரமும் உன்னதமுமான சிங்காசனத்தில் ஆண்டவரைக் கண்டேன்.",
+          "சேராபீன் பலிபீடத்தின் நெருப்புத்தழலால் என் உதடுகளைத் தொட்டுச் சுத்திகரித்தது.",
+          "'யாரை அனுப்புவேன்?' என்ற கேள்விக்கு 'இதோ, அடியேன் இருக்கிறேன்; என்னை அனுப்பும்' என்றேன்."
+        ],
+        "options": [
+          "எரேமியா",
+          "தானியேல்",
+          "ஏசாயா",
+          "மீகா"
+        ],
+        "answer": "ஏசாயா",
+        "ref": "ஏசாயா 6:1-8; 53"
+      }
+    },
+    {
+      "id": "bw060",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I was a priest living among Jewish exiles beside the Kebar Canal in Babylon.",
+          "My opening vision showed four living creatures and spinning wheels full of eyes.",
+          "God made me a watchman for Israel and told me to lie on my sides as a sign."
+        ],
+        "options": [
+          "Daniel",
+          "Jeremiah",
+          "Zechariah",
+          "Ezekiel"
+        ],
+        "answer": "Ezekiel",
+        "ref": "Ezekiel 1:1-18; 37:1-10"
+      },
+      "ta": {
+        "clues": [
+          "பாபிலோனில் கேபார் நதியண்டை சிறைப்பட்டிருந்த ஆசாரியத் தீர்க்கதரிசி நான்.",
+          "கண்கள் நிறைந்த சக்கரங்களும் நான்கு ஜீவன்களுமான தரிசனத்தைக் கண்டேன்.",
+          "இஸ்ரவேலுக்குக் காவற்காரனாகவும் அடையாளமாக ஒருபக்கம் படுத்திருப்பவனாகவும் இருந்தேன்."
+        ],
+        "options": [
+          "தானியேல்",
+          "எரேமியா",
+          "சகரியா",
+          "எசேக்கியேல்"
+        ],
+        "answer": "எசேக்கியேல்",
+        "ref": "எசேக்கியேல் 1:1; 37:1-10"
+      }
+    },
+    {
+      "id": "bw061",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was one of the seven Greek-speaking deacons chosen in Acts 6.",
+          "Persecution scattered me to Samaria, where many rejoiced at my preaching and miracles.",
+          "An angel sent me along the desert road from Jerusalem toward Gaza."
+        ],
+        "options": [
+          "Philip (Evangelist)",
+          "Stephen",
+          "Philip (Apostle)",
+          "Ananias"
+        ],
+        "answer": "Philip (Evangelist)",
+        "ref": "Acts 6:5; 8:5-38"
+      },
+      "ta": {
+        "clues": [
+          "அப்போஸ்தலர் 6-ல் தெரிந்துகொள்ளப்பட்ட ஏழு உதவிக்காரர்களில் நானும் ஒருவன்.",
+          "சமாரியாவில் பிரசங்கித்து அற்புதங்கள் செய்ததால் அந்நகரத்தில் மிகுந்த சந்தோஷம் உண்டானது.",
+          "எருசலேமிலிருந்து காசாவுக்குப் போகும் வனாந்தர வழிக்குப் போகத் தூதன் சொன்னார்."
+        ],
+        "options": [
+          "பிலிப்பு (சுவிசேஷகன்)",
+          "ஸ்தேவான்",
+          "அப்போஸ்தலன் பிலிப்பு",
+          "அனனியா"
+        ],
+        "answer": "பிலிப்பு (சுவிசேஷகன்)",
+        "ref": "அப்போஸ்தலர் 8:5-38"
+      }
+    },
+    {
+      "id": "bw062",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "King Balak of Moab summoned me from Pethor by the Euphrates to curse Israel.",
+          "The Angel of the Lord blocked my narrow vineyard path with a drawn sword.",
+          "Three times I struck my donkey before God opened its mouth to rebuke my madness."
+        ],
+        "options": [
+          "Balak",
+          "Balaam",
+          "Barak",
+          "Baasha"
+        ],
+        "answer": "Balaam",
+        "ref": "Numbers 22:5-35; 2 Peter 2:15"
+      },
+      "ta": {
+        "clues": [
+          "மோவாப் ராஜாவாகிய பாலாக் இஸ்ரவேலைச் சபிக்க என்னை அழைத்து வந்தான்.",
+          "கர்த்தருடைய தூதன் உருவிய பட்டயத்தோடு என் குறுகிய பாதையில் நின்றார்.",
+          "மூன்று முறை அடித்தபோது என் கழுதை மனுஷ வாக்கினால் பேசி என்னைக் கடிந்துகொண்டது."
+        ],
+        "options": [
+          "பாலாக்",
+          "பிலேயாம்",
+          "பாராக்",
+          "பாஷா"
+        ],
+        "answer": "பிலேயாம்",
+        "ref": "எண்ணாகமம் 22:5-35"
+      }
+    },
+    {
+      "id": "bw063",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I came out red and hairy at birth, a skillful hunter loved by my father Isaac.",
+          "Coming home famished from the field, I sold my birthright for red stew.",
+          "My twin disguised himself in goatskins to take my father's blessing."
+        ],
+        "options": [
+          "Ishmael",
+          "Jacob",
+          "Esau",
+          "Lot"
+        ],
+        "answer": "Esau",
+        "ref": "Genesis 25:25-34; 33:4"
+      },
+      "ta": {
+        "clues": [
+          "பிறப்பிலேயே சிவப்பு நிறமும் மயிருமுள்ளவனாய் வேட்டைக்காரனாய் வளர்ந்தேன்.",
+          "வயலிலிருந்து களைப்போடு வந்து சிவப்புப் பயற்றங்கூழுக்காகச் சேஷ்டபுத்திரபாகத்தை விற்றேன்.",
+          "வெள்ளாட்டுக்குட்டித் தோலால் வேஷமிட்ட என் தம்பி தகப்பனின் ஆசீர்வாதத்தைப் பெற்றான்."
+        ],
+        "options": [
+          "இஸ்மவேல்",
+          "யாக்கோபு",
+          "ஏசா",
+          "லோத்து"
+        ],
+        "answer": "ஏசா",
+        "ref": "ஆதியாகமம் 25:25-34; 33:4"
+      }
+    },
+    {
+      "id": "bw064",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I came from the Philistine city of Gath and stood six cubits and a span tall.",
+          "My bronze coat of mail weighed five thousand shekels, and my spearhead was pure iron.",
+          "For forty days morning and evening I mocked Israel's ranks in the Valley of Elah."
+        ],
+        "options": [
+          "Og of Bashan",
+          "Sisera",
+          "Abner",
+          "Goliath"
+        ],
+        "answer": "Goliath",
+        "ref": "1 Samuel 17:4-49"
+      },
+      "ta": {
+        "clues": [
+          "காத் ஊரைச் சேர்ந்த பெலிஸ்தியனான நான் ஆறு முழமும் ஒரு சாணும் உயரமாயிருந்தேன்.",
+          "என் வெண்கலக் கவசம் ஐயாயிரம் சேக்கல் நிறையும் ஈட்டி முனை இரும்புமாய் இருந்தது.",
+          "ஏலா பள்ளத்தாக்கில் நாற்பது நாள் காலையும் மாலையும் இஸ்ரவேலைப் பரியாசம் செய்தேன்."
+        ],
+        "options": [
+          "பாசான் ராஜா ஓக்",
+          "சிசெரா",
+          "அப்நேர்",
+          "கோலியாத்"
+        ],
+        "answer": "கோலியாத்",
+        "ref": "1 சாமுவேல் 17:4-49"
+      }
+    },
+    {
+      "id": "bw065",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was the seventh patriarch in the line from Adam and father of Methuselah.",
+          "Jude quotes my ancient prophecy about the Lord coming with ten thousands of saints.",
+          "Hebrews 11 testifies that before I was taken, I pleased God."
+        ],
+        "options": [
+          "Enoch",
+          "Noah",
+          "Abel",
+          "Seth"
+        ],
+        "answer": "Enoch",
+        "ref": "Genesis 5:21-24; Hebrews 11:5"
+      },
+      "ta": {
+        "clues": [
+          "ஆதாமிலிருந்து ஏழாம் தலைமுறையானவனும் மெத்தூசலாவின் தகப்பனுமாய் இருந்தேன்.",
+          "கோடாகோடி பரிசுத்தவான்களோடு கர்த்தர் வருகிறாரென்ற என் தீர்க்கதரிசனத்தை யூதா மேற்கோளிட்டார்.",
+          "தேவனுக்குப் பிரியமானவனென்று சாட்சி பெற்றதாக எபிரெயர் 11 கூறுகிறது."
+        ],
+        "options": [
+          "ஏனோக்கு",
+          "நோவா",
+          "ஆபேல்",
+          "சேத்"
+        ],
+        "answer": "ஏனோக்கு",
+        "ref": "ஆதியாகமம் 5:21-24; எபிரெயர் 11:5"
+      }
+    },
+    {
+      "id": "bw066",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "My mother Mary owned a large house in Jerusalem where Christians gathered to pray.",
+          "I accompanied Paul and Barnabas on their first trip, then turned back at Perga.",
+          "A sharp disagreement over me later separated Paul and Barnabas."
+        ],
+        "options": [
+          "Luke",
+          "John Mark",
+          "Silas",
+          "Titus"
+        ],
+        "answer": "John Mark",
+        "ref": "Acts 12:12; 15:39; 1 Peter 5:13"
+      },
+      "ta": {
+        "clues": [
+          "என் தாய் மரியாளின் எருசலேம் வீட்டில் ஆதிசபையார் கூடி ஜெபித்தார்கள்.",
+          "பவுலும் பர்னபாவும் சென்ற முதல் பயணத்தில் பெர்கேவிலிருந்து திரும்பிவிட்டேன்.",
+          "என்னை அழைத்துச் செல்வது குறித்துப் பவுலுக்கும் பர்னபாவுக்கும் கடுமையான வாக்குவாதம் வந்தது."
+        ],
+        "options": [
+          "லூக்கா",
+          "மாற்கு (யோவான் மாற்கு)",
+          "சீலா",
+          "தீத்து"
+        ],
+        "answer": "மாற்கு (யோவான் மாற்கு)",
+        "ref": "அப்போஸ்தலர் 12:12; 15:39"
+      }
+    },
+    {
+      "id": "bw067",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "Paul lovingly calls me 'the beloved physician' in Colossians 4.",
+          "My 'we' sections in Acts show where I joined Paul directly at Troas and sailed with him.",
+          "Alone with Paul in his final Roman imprisonment, he wrote, 'Only Luke is with me.'"
+        ],
+        "options": [
+          "Mark",
+          "Matthew",
+          "Luke",
+          "Barnabas"
+        ],
+        "answer": "Luke",
+        "ref": "Colossians 4:14; 2 Timothy 4:11; Luke 1:1-4"
+      },
+      "ta": {
+        "clues": [
+          "கொலோசெயர் 4-ல் பவுல் என்னைப் 'பிரியமான வைத்தியன்' என்று அழைத்தார்.",
+          "துரோவாவிலிருந்து பவுலோடு சேர்ந்து கப்பலில் பயணித்ததை அப்போஸ்தலரில் எழுதினேன்.",
+          "பவுலின் இறுதி ரோம சிறையில் 'லூக்கா மாத்திரம் என்னோடிருக்கிறான்' என எழுதினார்."
+        ],
+        "options": [
+          "மாற்கு",
+          "மத்தேயு",
+          "லூக்கா",
+          "பர்னபா"
+        ],
+        "answer": "லூக்கா",
+        "ref": "கொலோசெயர் 4:14; 2 தீமோத்தேயு 4:11"
+      }
+    },
+    {
+      "id": "bw068",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I was born in Alexandria, an eloquent Jew mighty in the Scriptures.",
+          "At Ephesus I knew only the baptism of John until Aquila and Priscilla taught me more accurately.",
+          "I powerfully refuted opponents in Achaia, watering what Paul had planted in Corinth."
+        ],
+        "options": [
+          "Silas",
+          "Barnabas",
+          "Timothy",
+          "Apollos"
+        ],
+        "answer": "Apollos",
+        "ref": "Acts 18:24-28; 1 Corinthians 3:6"
+      },
+      "ta": {
+        "clues": [
+          "அலெக்சாந்திரியா பட்டணத்தானும் வேதாகமங்களில் வல்லவனுமான யூதன் நான்.",
+          "யோவானுடைய ஞானஸ்நானத்தை மட்டும் அறிந்த எனக்கு ஆக்கில்லாவும் பிரிஸ்கில்லாளும் கற்பித்தார்கள்.",
+          "பவுல் நட்ட கொரிந்து சபையில் நான் நீர்ப்பாய்ச்சிப் பெலப்படுத்தினேன்."
+        ],
+        "options": [
+          "சீலா",
+          "பர்னபா",
+          "தீமோத்தேயு",
+          "அப்பொல்லோ"
+        ],
+        "answer": "அப்பொல்லோ",
+        "ref": "அப்போஸ்தலர் 18:24; 1 கொரிந்தியர் 3:6"
+      }
+    },
+    {
+      "id": "bw069",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was a runaway slave from the city of Colossae who somehow met imprisoned Paul.",
+          "Under Paul's teaching in prison, I became a follower of Christ—his 'child in bonds.'",
+          "My name means 'Useful,' which Paul played on saying once I was useless, now useful."
+        ],
+        "options": [
+          "Onesimus",
+          "Philemon",
+          "Tychicus",
+          "Epaphras"
+        ],
+        "answer": "Onesimus",
+        "ref": "Philemon 1:10-16"
+      },
+      "ta": {
+        "clues": [
+          "கொலோசே நகரிலிருந்து ஓடிவந்த அடிமையாகச் சிறையிலிருந்த பவுலைச் சந்தித்தேன்.",
+          "சிறைக்கட்டுகளில் பவுலின் போதனையால் கிறிஸ்துவில் விசுவாசியானேன்.",
+          "'பிரயோஜனமுள்ளவன்' என்ற என் பெயரைப் பவுல் நயமாகச் சுட்டிக்காட்டினார்."
+        ],
+        "options": [
+          "ஒநேசிமு",
+          "பிலேமோன்",
+          "தீகிக்கு",
+          "எப்பாப்பிரா"
+        ],
+        "answer": "ஒநேசிமு",
+        "ref": "பிலேமோன் 1:10-16"
+      }
+    },
+    {
+      "id": "bw070",
+      "kind": "place",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "Situated along the Orontes River, I became a vibrant multi-ethnic church.",
+          "Barnabas brought Saul from Tarsus to teach here for a whole year.",
+          "It was in my streets that the disciples were first called 'Christians.'"
+        ],
+        "options": [
+          "Ephesus",
+          "Antioch (Syria)",
+          "Damascus",
+          "Corinth"
+        ],
+        "answer": "Antioch (Syria)",
+        "ref": "Acts 11:25-26; 13:2"
+      },
+      "ta": {
+        "clues": [
+          "சீரியா தேசத்தில் யூதரும் புறஜாதியாரும் கூடிய வலுவான சபையாக உருவானேன்.",
+          "பர்னபா தர்சுவிலிருந்து சவுலை இங்கே அழைத்து வந்து ஒரு வருஷம் போதித்தார்.",
+          "சீஷர்கள் முதன்முதலாகக் 'கிறிஸ்தவர்கள்' என்று அழைக்கப்பட்டது என்னில்தான்."
+        ],
+        "options": [
+          "எபேசு",
+          "சீரிய அந்தியோகியா",
+          "தமஸ்கு",
+          "கொரிந்து"
+        ],
+        "answer": "சீரிய அந்தியோகியா",
+        "ref": "அப்போஸ்தலர் 11:25-26; 13:2"
+      }
+    },
+    {
+      "id": "bw071",
+      "kind": "place",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "Overlooking the Mediterranean coast, my ridge was famous for lush greenery.",
+          "Eight hundred fifty false prophets gathered on my heights before King Ahab.",
+          "Twelve stones rebuilt a ruined altar, drenched three times with twelve jars of water."
+        ],
+        "options": [
+          "Mount Tabor",
+          "Mount Sinai",
+          "Mount Carmel",
+          "Mount Hermon"
+        ],
+        "answer": "Mount Carmel",
+        "ref": "1 Kings 18:19-38"
+      },
+      "ta": {
+        "clues": [
+          "மத்தியதரைக் கடலை நோக்கிப் பசுமையாக நிற்கும் மலைத்தொடர் நான்.",
+          "ஆகாப் ராஜாவுக்கு முன்பாகப் பொய்த் தீர்க்கதரிசிகள் இங்கே கூடிவந்தனர்.",
+          "12 கற்களால் பலிபீடம் கட்டி மூன்று முறை தண்ணீர் ஊற்றி நனைக்கப்பட்டது."
+        ],
+        "options": [
+          "தாபோர் மலை",
+          "சீனாய் மலை",
+          "கர்மேல் மலை",
+          "எர்மோன் மலை"
+        ],
+        "answer": "கர்மேல் மலை",
+        "ref": "1 இராஜாக்கள் 18:19-38"
+      }
+    },
+    {
+      "id": "bw072",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I welcomed Jesus into my Bethany home while my sister sat at His feet listening.",
+          "Flustered by kitchen preparations, I asked Jesus to tell Mary to help me.",
+          "After Lazarus died, I ran out to meet Jesus first and confessed He is the Christ."
+        ],
+        "options": [
+          "Mary of Bethany",
+          "Mary Magdalene",
+          "Salome",
+          "Martha"
+        ],
+        "answer": "Martha",
+        "ref": "Luke 10:38-42; John 11:20-27"
+      },
+      "ta": {
+        "clues": [
+          "பெத்தானியாவிலுள்ள என் வீட்டில் இயேசுவை விருந்துக்கு வரவேற்றேன்.",
+          "வேலைப்பளுவால் கலங்கி என் சகோதரி மரியாளை உதவிக்கு அனுப்பும்படி இயேசுவிடம் கேட்டேன்.",
+          "லாசரு மரித்தபோது முதலில் ஓடிவந்து 'நானே உயிர்த்தெழுதலும் ஜீவனுமாயிருக்கிறேன்' என்ற சத்தியத்தைக் கேட்டேன்."
+        ],
+        "options": [
+          "பெத்தானியா மரியாள்",
+          "மகதலேனா மரியாள்",
+          "சலோமே",
+          "மார்த்தாள்"
+        ],
+        "answer": "மார்த்தாள்",
+        "ref": "லூக்கா 10:40; யோவான் 11:25"
+      }
+    },
+    {
+      "id": "bw073",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "Three years older than my famous brother, I served as his eloquent spokesman before Pharaoh.",
+          "My wooden rod budded, blossomed, and yielded ripe almonds overnight in the tabernacle.",
+          "While Moses delayed on Sinai, I sadly yielded to the crowd and shaped a golden calf."
+        ],
+        "options": [
+          "Aaron",
+          "Moses",
+          "Joshua",
+          "Eleazar"
+        ],
+        "answer": "Aaron",
+        "ref": "Exodus 7:7; 28:1; Numbers 17:8"
+      },
+      "ta": {
+        "clues": [
+          "என் தம்பியைவிட மூன்று வயது மூத்தவனாய் பார்வோனுக்கு முன்பாகப் பேசினேன்.",
+          "என் கோல் ஒரே இரவில் தளிர்த்துப் பூத்து வாதுமைப் பழங்களைத் தந்தது.",
+          "மோசே சீனாயில் தாமதித்தபோது ஜனங்களுக்காகப் பொற்கன்றுக்குட்டி வார்த்துப் பிழை செய்தேன்."
+        ],
+        "options": [
+          "ஆரோன்",
+          "மோசே",
+          "யோசுவா",
+          "எலெயாசார்"
+        ],
+        "answer": "ஆரோன்",
+        "ref": "யாத்திராகமம் 28:1; எண்ணாகமம் 17:8"
+      }
+    },
+    {
+      "id": "bw074",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "My name means 'King of Righteousness,' and I ruled over ancient Salem ('Peace').",
+          "Without recorded genealogy, father, mother, or end of days, I serve as a biblical type.",
+          "I met victorious Abram in the King's Valley bringing bread and wine."
+        ],
+        "options": [
+          "Jethro",
+          "Melchizedek",
+          "Abimelech",
+          "Eli"
+        ],
+        "answer": "Melchizedek",
+        "ref": "Genesis 14:18-20; Hebrews 7:1-17"
+      },
+      "ta": {
+        "clues": [
+          "என் பெயருக்கு 'நீதியின் ராஜா' என்று பொருள்; சாலேமின் (சமாதானம்) ராஜாவாய் இருந்தேன்.",
+          "தகப்பனும் தாயும் வம்சவரலாறும் இல்லாத நித்திய ஆசாரியத்துவ அடையாளமாகக் கூறப்படுகிறேன்.",
+          "வெற்றியோடு திரும்பிய ஆபிரகாமுக்கு அப்பமும் திராட்சரசமும் கொண்டுவந்து ஆசீர்வதித்தேன்."
+        ],
+        "options": [
+          "எத்திரோ",
+          "மெல்கிசேதேக்கு",
+          "அபிமெலேக்கு",
+          "ஏலி"
+        ],
+        "answer": "மெல்கிசேதேக்கு",
+        "ref": "ஆதியாகமம் 14:18; எபிரெயர் 7:1"
+      }
+    },
+    {
+      "id": "bw075",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I tended my father Laban's sheep and first met my cousin beside a covered well.",
+          "Because of love for me, Jacob willingly served seven years that seemed like a few days.",
+          "When we fled Paddan-aram, I secretly hid my father's household idols under a camel saddle."
+        ],
+        "options": [
+          "Leah",
+          "Rebekah",
+          "Rachel",
+          "Sarah"
+        ],
+        "answer": "Rachel",
+        "ref": "Genesis 29:9-20; 35:18"
+      },
+      "ta": {
+        "clues": [
+          "என் தகப்பன் லாபானின் ஆடுகளை மேய்த்துக் கிணற்றருகே என் உறவினனைச் சந்தித்தேன்.",
+          "என்மேலுள்ள அன்பினால் யாக்கோபு ஏழு ஆண்டுகளைச் சில நாட்கள்போலக் கடந்து ஊழியம் செய்தார்.",
+          "கானானுக்குத் திரும்புகையில் தகப்பனின் சுரூபங்களை ஒட்டகச் சேணத்திற்குள் ஒளித்துவைத்தேன்."
+        ],
+        "options": [
+          "லேயாள்",
+          "ரெபெக்காள்",
+          "ராகேல்",
+          "சாராள்"
+        ],
+        "answer": "ராகேல்",
+        "ref": "ஆதியாகமம் 29:9-20; 35:18"
+      }
+    },
+    {
+      "id": "bw076",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I lowered my water jar to give Abraham's servant a drink and offered to water all ten of his camels.",
+          "My brother Laban received gold nose rings and bracelets before I rode west.",
+          "Twins struggled within my womb, and God told me the older would serve the younger."
+        ],
+        "options": [
+          "Sarah",
+          "Rachel",
+          "Leah",
+          "Rebekah"
+        ],
+        "answer": "Rebekah",
+        "ref": "Genesis 24:18-20; 25:23; 27:15"
+      },
+      "ta": {
+        "clues": [
+          "ஆபிரகாமின் ஊழியக்காரனுக்குத் தண்ணீர் கொடுத்து அவருடைய பத்து ஒட்டகங்களுக்கும் ஊற்றினேன்.",
+          "தகப்பன் வீட்டை விட்டுப் புறப்பட்டு ஈசாக்குக்கு மனைவியானேன்.",
+          "என் கர்ப்பத்தில் இரு பிள்ளைகள் மோதினபோது மூத்தவன் இளையவனைச் சேவிப்பானென்றார் தேவன்."
+        ],
+        "options": [
+          "சாராள்",
+          "ராகேல்",
+          "லேயாள்",
+          "ரெபெக்காள்"
+        ],
+        "answer": "ரெபெக்காள்",
+        "ref": "ஆதியாகமம் 24:18; 25:23"
+      }
+    },
+    {
+      "id": "bw077",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was a respected Pharisaic teacher of the law honored by all Jerusalem.",
+          "Young Saul of Tarsus sat at my feet receiving strict training in our ancestral law.",
+          "When the Sanhedrin wanted to execute the apostles, I had the prisoners put outside briefly."
+        ],
+        "options": [
+          "Gamaliel",
+          "Nicodemus",
+          "Caiaphas",
+          "Annas"
+        ],
+        "answer": "Gamaliel",
+        "ref": "Acts 5:34-39; 22:3"
+      },
+      "ta": {
+        "clues": [
+          "எருசலேம் முழுவதாலும் கனம்பெற்ற நியாயப்பிரமாணப் போதகனான பரிசேயன் நான்.",
+          "தர்சு சவுல் என் பாதத்தருகே இருந்து முன்னோர்களின் பிரமாணத்தைத் திட்டமாய்க் கற்றார்.",
+          "அப்போஸ்தலர்களைக் கொல்லச் சங்கம் திட்டமிட்டபோது அவர்களைச் சற்று வெளியே நிறுத்தச் சொன்னேன்."
+        ],
+        "options": [
+          "கமாலியேல்",
+          "நிக்கொதேமு",
+          "காய்பா",
+          "அன்னா"
+        ],
+        "answer": "கமாலியேல்",
+        "ref": "அப்போஸ்தலர் 5:34-39; 22:3"
+      }
+    },
+    {
+      "id": "bw078",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I lived in the port town of Joppa and abounded in good works and charitable deeds.",
+          "Mourning widows stood weeping and holding up the tunics and garments I had made.",
+          "Disciples urgently sent two men to nearby Lydda begging Peter not to delay."
+        ],
+        "options": [
+          "Lydia",
+          "Tabitha (Dorcas)",
+          "Phoebe",
+          "Rhoda"
+        ],
+        "answer": "Tabitha (Dorcas)",
+        "ref": "Acts 9:36-41"
+      },
+      "ta": {
+        "clues": [
+          "யோப்பா துறைமுகப் பட்டணத்தில் நற்கிரியைகளும் தர்மங்களும் மிகுதியாய்ச் செய்து வந்தேன்.",
+          "நான் தைத்துக் கொடுத்த அங்கிகளையும் வஸ்திரங்களையும் காட்டி விதவைகள் அழுதார்கள்.",
+          "லித்தாவிலிருந்த பேதுருவைச் சீக்கிரமாய் வரச்சொல்லி இரண்டு பேரை அனுப்பினார்கள்."
+        ],
+        "options": [
+          "லீதியாள்",
+          "தபீத்தாள் (தொற்காள்)",
+          "பெபேயாள்",
+          "ரோதை"
+        ],
+        "answer": "தபீத்தாள் (தொற்காள்)",
+        "ref": "அப்போஸ்தலர் 9:36-41"
+      }
+    },
+    {
+      "id": "bw079",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I was a priest of Midian, also referred to as Reuel.",
+          "I welcomed a fugitive prince from Egypt after he defended my seven daughters at a well.",
+          "I gave my daughter Zipporah to him in marriage and let him shepherd my flock."
+        ],
+        "options": [
+          "Melchizedek",
+          "Laban",
+          "Jethro",
+          "Balaam"
+        ],
+        "answer": "Jethro",
+        "ref": "Exodus 2:18-21; 18:17-24"
+      },
+      "ta": {
+        "clues": [
+          "ரெகுவேல் என்றும் அழைக்கப்பட்ட மீதியானின் ஆசாரியன் நான்.",
+          "கிணற்றருகே என் ஏழு மகள்களுக்கு உதவிய எகிப்திய இளவரசனை வீட்டில் ஏற்றுக்கொண்டேன்.",
+          "என் மகள் சிப்போராளை மோசேக்குத் திருமணம் செய்து கொடுத்தேன்."
+        ],
+        "options": [
+          "மெல்கிசேதேக்கு",
+          "லாபான்",
+          "எத்திரோ",
+          "பிலேயாம்"
+        ],
+        "answer": "எத்திரோ",
+        "ref": "யாத்திராகமம் 2:18; 18:21"
+      }
+    },
+    {
+      "id": "bw080",
+      "kind": "place",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I was a grand Roman port city in Asia housing the celebrated Temple of Artemis.",
+          "Silversmith Demetrius sparked a theater riot shouting, 'Great is Artemis!'",
+          "Paul taught two years in the hall of Tyrannus so all Asia heard the Lord's word."
+        ],
+        "options": [
+          "Corinth",
+          "Thessalonica",
+          "Smyrna",
+          "Ephesus"
+        ],
+        "answer": "Ephesus",
+        "ref": "Acts 19:9-28; Revelation 2:1-4"
+      },
+      "ta": {
+        "clues": [
+          "ஆசியாவில் அர்த்தெமிஸ் தேவியின் பெரிய கோவிலைக் கொண்ட துறைமுக நகரம் நான்.",
+          "வெள்ளித்தட்டான் தேமேத்திரியு என் அரங்கில் பெரிய கலகத்தை உண்டுபண்ணினான்.",
+          "திரன்னு என்பவனின் பாடசாலையில் பவுல் இரண்டு வருஷம் தங்கி ஆசியாவெங்கும் போதித்தார்."
+        ],
+        "options": [
+          "கொரிந்து",
+          "தெசலோனிக்கே",
+          "சிமிர்னா",
+          "எபேசு"
+        ],
+        "answer": "எபேசு",
+        "ref": "அப்போஸ்தலர் 19:9-28; வெளிப்படுத்தல் 2:4"
+      }
+    },
+    {
+      "id": "bw081",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "Known as Silvanus in epistles, I was a leading prophet in the Jerusalem church.",
+          "After Barnabas left, Paul chose me to carry the Jerusalem decree across Syria and Cilicia.",
+          "Beaten with rods in Philippi, I sang hymns with Paul at midnight in the stocks."
+        ],
+        "options": [
+          "Silas",
+          "Barnabas",
+          "Timothy",
+          "Titus"
+        ],
+        "answer": "Silas",
+        "ref": "Acts 15:22,40; 16:25-31"
+      },
+      "ta": {
+        "clues": [
+          "நிருபங்களில் சில்வானு என்றும் அழைக்கப்பட்ட எருசலேம் சபையின் மூப்பன் நான்.",
+          "பர்னபாவுக்குப் பின் பவுலின் இரண்டாம் மிஷனெரிப் பயணத்தில் உடன் சென்றேன்.",
+          "பிலிப்பி சிறையில் கால்கள் தொழுமரத்தில் மாட்டப்பட்டும் நள்ளிரவில் பவுலோடு பாடினேன்."
+        ],
+        "options": [
+          "சீலா",
+          "பர்னபா",
+          "தீமோத்தேயு",
+          "தீத்து"
+        ],
+        "answer": "சீலா",
+        "ref": "அப்போஸ்தலர் 15:40; 16:25"
+      }
+    },
+    {
+      "id": "bw082",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I was Simon's son and carried the disciples' common moneybag.",
+          "I objected when Mary poured costly spikenard perfume on Jesus, masking greed as charity.",
+          "I agreed with the chief priests to betray Jesus for thirty pieces of silver."
+        ],
+        "options": [
+          "Judas Thaddaeus",
+          "Judas Iscariot",
+          "Barabbas",
+          "Ananias"
+        ],
+        "answer": "Judas Iscariot",
+        "ref": "Matthew 26:14-15,49; John 12:4-6"
+      },
+      "ta": {
+        "clues": [
+          "சீஷர்களின் பணப்பையை வைத்திருந்த சீமோனின் குமாரன் நான்.",
+          "மரியாள் விலையேறப்பெற்ற தைலம் ஊற்றியபோது ஏழைகளுக்குக் கொடுக்கலாமே என்று குறைசொன்னேன்.",
+          "முப்பது வெள்ளிக்காசுக்காகப் பிரதான ஆசாரியரிடம் இயேசுவைக் காட்டிக்கொடுக்க ஒப்பந்தம் செய்தேன்."
+        ],
+        "options": [
+          "ததேயு யூதா",
+          "யூதாஸ் இஸ்காரியோத்",
+          "பரபாஸ்",
+          "அனனியா"
+        ],
+        "answer": "யூதாஸ் இஸ்காரியோத்",
+        "ref": "மத்தேயு 26:14-15; யோவான் 12:6"
+      }
+    },
+    {
+      "id": "bw083",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I was a notorious prisoner chained in Jerusalem under Roman custody.",
+          "My crimes included participating in an armed insurrection and committing murder.",
+          "Custom allowed Pilate to release one chosen prisoner at the Passover feast."
+        ],
+        "options": [
+          "Simon of Cyrene",
+          "Judas Iscariot",
+          "Barabbas",
+          "Malchus"
+        ],
+        "answer": "Barabbas",
+        "ref": "Mark 15:7-15; John 18:40"
+      },
+      "ta": {
+        "clues": [
+          "எருசலேமில் ரோமக் காவலில் வைக்கப்பட்டிருந்த பிரசித்திபெற்ற கைதி நான்.",
+          "நகரத்துக் கலகத்திலும் கொலைக்குற்றத்திலும் ஈடுபட்டிருந்தேன்.",
+          "பஸ்கா பண்டிகையில் ஒரு கைதியை விடுதலை செய்யும் வழக்கம் இருந்தது."
+        ],
+        "options": [
+          "சிரேனே சீமோன்",
+          "யூதாஸ் இஸ்காரியோத்",
+          "பரபாஸ்",
+          "மல்கு"
+        ],
+        "answer": "பரபாஸ்",
+        "ref": "மாற்கு 15:7-15; யோவான் 18:40"
+      }
+    },
+    {
+      "id": "bw084",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I came from North Africa (modern Libya) and was the father of Alexander and Rufus.",
+          "I was walking in from the countryside on Passover morning when soldiers stopped me.",
+          "Roman guards forced me into service along the street heading toward Golgotha."
+        ],
+        "options": [
+          "Joseph of Arimathea",
+          "Barabbas",
+          "Nicodemus",
+          "Simon of Cyrene"
+        ],
+        "answer": "Simon of Cyrene",
+        "ref": "Mark 15:21; Luke 23:26"
+      },
+      "ta": {
+        "clues": [
+          "அலெக்சந்தருக்கும் ரூப்புக்கும் தகப்பனான வட ஆப்பிரிக்க தேசத்தான் நான்.",
+          "பஸ்கா நாளில் நாட்டுப்புறத்திலிருந்து பட்டணத்திற்குள் வந்துகொண்டிருந்தேன்.",
+          "கொல்கொதா செல்லும் வழியில் ரோமப் போர்வீரர்கள் என்னைப் பலவந்தம் செய்தார்கள்."
+        ],
+        "options": [
+          "அரிமத்தியா யோசேப்பு",
+          "பரபாஸ்",
+          "நிக்கொதேமு",
+          "சிரேனே ஊரானாகிய சீமோன்"
+        ],
+        "answer": "சிரேனே ஊரானாகிய சீமோன்",
+        "ref": "மாற்கு 15:21; லூக்கா 23:26"
+      }
+    },
+    {
+      "id": "bw085",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was a wealthy and prominent council member waiting for God's kingdom.",
+          "Though secretly a disciple out of fear, I did not consent to the council's verdict.",
+          "Summoning courage, I went directly to Pontius Pilate asking for Jesus' body."
+        ],
+        "options": [
+          "Joseph of Arimathea",
+          "Nicodemus",
+          "Simon of Cyrene",
+          "Gamaliel"
+        ],
+        "answer": "Joseph of Arimathea",
+        "ref": "Mark 15:43-46; Luke 23:50-53"
+      },
+      "ta": {
+        "clues": [
+          "தேவனுடைய ராஜ்யத்துக்காகக் காத்திருந்த ஐசுவரியமும் கனமுமுள்ள ஆலோசனைக்காரன்.",
+          "சங்கத்தாரின் தீர்ப்புக்குச் சம்மதிக்காமல் இயேசுவின் இரகசியச் சீஷனாயிருந்தேன்.",
+          "பிலாத்துவிடம் துணிந்து சென்று இயேசுவின் சரீரத்தைக் கேட்டு வாங்கினேன்."
+        ],
+        "options": [
+          "அரிமத்தியா யோசேப்பு",
+          "நிக்கொதேமு",
+          "சிரேனே சீமோன்",
+          "கமாலியேல்"
+        ],
+        "answer": "அரிமத்தியா யோசேப்பு",
+        "ref": "மாற்கு 15:43-46; லூக்கா 23:50"
+      }
+    },
+    {
+      "id": "bw086",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I belonged to the tribe of Judah during Joshua's conquest of Canaan.",
+          "I broke God's strict command that Jericho's plunder was devoted to destruction.",
+          "I hid a beautiful Shinar cloak, 200 silver shekels, and a gold wedge beneath my tent floor."
+        ],
+        "options": [
+          "Korah",
+          "Achan",
+          "Gehazi",
+          "Ananias"
+        ],
+        "answer": "Achan",
+        "ref": "Joshua 7:1,19-26"
+      },
+      "ta": {
+        "clues": [
+          "கானானைச் சுதந்தரிக்கும்போது யூதா கோத்திரத்தானாக இருந்தேன்.",
+          "எரிகோவின் பொருட்களைத் தொடக்கூடாதென்ற தேவ கட்டளையை மீறினேன்.",
+          "பாபிலோனிய சால்வை, 200 வெள்ளிச் சேக்கல், பொன் பாளத்தை என் கூடாரத்தில் புதைத்தேன்."
+        ],
+        "options": [
+          "கோராகு",
+          "ஆகான்",
+          "கேயாசி",
+          "அனனியா"
+        ],
+        "answer": "ஆகான்",
+        "ref": "யோசுவா 7:19-26"
+      }
+    },
+    {
+      "id": "bw087",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I served as attendant to the prophet Elisha, carrying his staff ahead to Shunem.",
+          "When Naaman offered treasure, my master refused, yet I secretly chased his chariot.",
+          "I lied twice—saying two visiting prophets needed a talent of silver and two garments."
+        ],
+        "options": [
+          "Baruch",
+          "Achan",
+          "Gehazi",
+          "Uzzah"
+        ],
+        "answer": "Gehazi",
+        "ref": "2 Kings 4:31; 5:20-27"
+      },
+      "ta": {
+        "clues": [
+          "சூனேம் வரையிலும் தீர்க்கதரிசி எலிசாவின் ஊழியக்காரனாகப் பணிவிடை செய்தேன்.",
+          "எலிசா நாகமானின் வெகுமதியை மறுத்தபோது நான் ரகசியமாய் இரதத்தின் பின்னால் ஓடினேன்.",
+          "இரு வாலிபருக்காக வெள்ளி தாலந்தும் வஸ்திரமும் வேண்டும் எனப் பொய் சொல்லிப் பெற்றேன்."
+        ],
+        "options": [
+          "பாரூக்கு",
+          "ஆகான்",
+          "கேயாசி",
+          "ஊசா"
+        ],
+        "answer": "கேயாசி",
+        "ref": "2 இராஜாக்கள் 5:20-27"
+      }
+    },
+    {
+      "id": "bw088",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I was a godly king of Judah who sent teachers with the Book of the Law through every town.",
+          "Though once rebuked for allying with Ahab, I later sought the Lord amid a vast invasion.",
+          "Faced by Moab, Ammon, and Mount Seir, I proclaimed a fast and prayed, 'Our eyes are on You.'"
+        ],
+        "options": [
+          "Hezekiah",
+          "Asa",
+          "Josiah",
+          "Jehoshaphat"
+        ],
+        "answer": "Jehoshaphat",
+        "ref": "2 Chronicles 17:9; 20:12-22"
+      },
+      "ta": {
+        "clues": [
+          "யூதாவின் பட்டணங்கள்தோறும் நியாயப்பிரமாணப் போதகரை அனுப்பிய நல்ல அரசன் நான்.",
+          "மோவாப், அம்மோன் பெரும் படை வந்தபோது யூதா முழுவதும் உபவாசம் அறிவித்தேன்.",
+          "'நாங்கள் செய்ய வேண்டியதறியோம், எங்கள் கண்கள் உம்மையே நோக்கியிருக்கிறது' என ஜெபித்தேன்."
+        ],
+        "options": [
+          "எசேக்கியா",
+          "ஆசா",
+          "யோசியா",
+          "யோசபாத்"
+        ],
+        "answer": "யோசபாத்",
+        "ref": "2 நாளாகமம் 20:12-22"
+      }
+    },
+    {
+      "id": "bw089",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was a prosperous kinsman from Bethlehem in Judah during the time of the Judges.",
+          "I greeted my reapers saying, 'The Lord be with you!'",
+          "I instructed my workers to leave extra handfuls of barley for a foreign widow gleaner."
+        ],
+        "options": [
+          "Boaz",
+          "Elimelech",
+          "Obed",
+          "Jesse"
+        ],
+        "answer": "Boaz",
+        "ref": "Ruth 2:4-16; 4:9-17"
+      },
+      "ta": {
+        "clues": [
+          "நியாயாதிபதிகள் காலத்தில் பெத்லகேமிலுள்ள பராக்கிரமசாலியும் சுதந்தரவாளியுமானேன்.",
+          "அறுக்கிறவர்களிடம் 'கர்த்தர் உங்களோடே இருப்பாராக' என்று வாழ்த்துவேன்.",
+          "கதிர் பொறுக்க வந்த அந்நிய விதவைக்காக அரிக்கட்டுகளிலிருந்து சிந்தவிடச் சொன்னேன்."
+        ],
+        "options": [
+          "போவாஸ்",
+          "எலிமெலேக்கு",
+          "ஓபேத்",
+          "ஈசாய்"
+        ],
+        "answer": "போவாஸ்",
+        "ref": "ரூத் 2:4-16; 4:10"
+      }
+    },
+    {
+      "id": "bw090",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I was an able official over Solomon's forced labor before Ahijah tore a new cloak into twelve pieces.",
+          "God promised me ten northern tribes if I obeyed, so I returned from Egypt after Solomon died.",
+          "Fearful of Jerusalem's pull, I set up golden calves at Bethel and Dan."
+        ],
+        "options": [
+          "Rehoboam",
+          "Jeroboam I",
+          "Ahab",
+          "Omri"
+        ],
+        "answer": "Jeroboam I",
+        "ref": "1 Kings 11:30; 12:28; 13:4"
+      },
+      "ta": {
+        "clues": [
+          "சாலொமோனின் வேலையாட்களுக்குத் தலைவனாயிருந்தபோது அகியா சால்வையைப் பன்னிரண்டாகக் கிழித்தார்.",
+          "சாலொமோனின் மரணத்திற்குப் பின் வட இஸ்ரவேலின் பத்து கோத்திரங்களுக்கு ராஜாவானேன்.",
+          "ஜனங்கள் எருசலேம் போகாதபடி பெத்தேலிலும் தாணிலும் பொற்கன்றுக்குட்டிகளை வைத்தேன்."
+        ],
+        "options": [
+          "ரெகொபெயாம்",
+          "முதலாம் யெரொபெயாம்",
+          "ஆகாப்",
+          "உம்ரி"
+        ],
+        "answer": "முதலாம் யெரொபெயாம்",
+        "ref": "1 இராஜாக்கள் 12:28; 13:4"
+      }
+    },
+    {
+      "id": "bw091",
+      "kind": "object",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "I was forged during Israel's wilderness detour around Edom when people grumbled.",
+          "Whoever was bitten by venomous snakes and looked upon me in faith lived.",
+          "Centuries later, King Hezekiah broke me to pieces because people burned incense to me."
+        ],
+        "options": [
+          "Golden Calf",
+          "Aaron's Rod",
+          "Bronze Serpent (Nehushtan)",
+          "Gideon's Ephod"
+        ],
+        "answer": "Bronze Serpent (Nehushtan)",
+        "ref": "Numbers 21:8-9; John 3:14"
+      },
+      "ta": {
+        "clues": [
+          "வனாந்தரத்தில் கொள்ளிவாய்ச் சர்ப்பங்கள் கடித்தபோது மோசேயால் உருவாக்கப்பட்டேன்.",
+          "பாம்பு கடிபட்டவர்களில் எவன் என்னை நோக்கிப் பார்த்தானோ அவன் பிழைத்தான்.",
+          "பல நூற்றாண்டுகளுக்குப் பின் ஜனங்கள் தூபம் காட்டியதால் எசேக்கியா என்னை உடைத்தார்."
+        ],
+        "options": [
+          "பொற்கன்றுக்குட்டி",
+          "ஆரோன் கோல்",
+          "வெண்கலச் சர்ப்பம்",
+          "கிதியோன் ஏபோத்"
+        ],
+        "answer": "வெண்கலச் சர்ப்பம்",
+        "ref": "எண்ணாகமம் 21:8-9; யோவான் 3:14"
+      }
+    },
+    {
+      "id": "bw092",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "Like Peter and Andrew, my hometown was Bethsaida in Galilee.",
+          "Immediately after Jesus called me, I found Nathanael and said, 'Come and see.'",
+          "Near five thousand hungry men, I calculated 200 denarii of bread would not suffice."
+        ],
+        "options": [
+          "Thomas",
+          "Andrew",
+          "Bartholomew",
+          "Philip (Apostle)"
+        ],
+        "answer": "Philip (Apostle)",
+        "ref": "John 1:43-46; 6:7; 14:8"
+      },
+      "ta": {
+        "clues": [
+          "பேதுருவையும் அந்திரேயாவையும் போலக் கலிலேயாவின் பெத்சாயிதா என் ஊர்.",
+          "இயேசுவைச் சந்தித்தவுடன் நத்தானியேலிடம் 'வந்து பார்' என்று அழைத்து வந்தேன்.",
+          "ஐயாயிரம் பேருக்கு இருநூறு பணத்து அப்பம் போதாதென்று கணக்கிட்டேன்."
+        ],
+        "options": [
+          "தோமா",
+          "அந்திரேயா",
+          "பர்த்தொலொமேயு",
+          "அப்போஸ்தலன் பிலிப்பு"
+        ],
+        "answer": "அப்போஸ்தலன் பிலிப்பு",
+        "ref": "யோவான் 1:44; 6:7; 14:8"
+      }
+    },
+    {
+      "id": "bw093",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "I was originally a disciple of John the Baptist before following Jesus at the Jordan.",
+          "First thing I did after spending an afternoon with Jesus was find my brother Simon Peter.",
+          "Before the feeding of 5,000, I pointed out a boy with five barley loaves and two small fish."
+        ],
+        "options": [
+          "Andrew",
+          "Philip",
+          "Peter",
+          "James"
+        ],
+        "answer": "Andrew",
+        "ref": "John 1:40-42; 6:8-9; 12:22"
+      },
+      "ta": {
+        "clues": [
+          "முதலில் யோவான் ஸ்நானகனின் சீஷனாக இருந்து பின் இயேசுவைப் பின்பற்றினேன்.",
+          "இயேசுவைக் கண்டவுடன் முதலில் என் சகோதரன் சீமோன் பேதுருவை அவரிடம் அழைத்து வந்தேன்.",
+          "ஐந்து வாற்கோதுமை அப்பமும் இரண்டு மீனும் வைத்திருந்த சிறுவனை இயேசுவிடம் காட்டினேன்."
+        ],
+        "options": [
+          "அந்திரேயா",
+          "பிலிப்பு",
+          "பேதுரு",
+          "யாக்கோபு"
+        ],
+        "answer": "அந்திரேயா",
+        "ref": "யோவான் 1:40-42; 6:8-9"
+      }
+    },
+    {
+      "id": "bw094",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I lived in Troas, where believers gathered in a lamp-lit third-story room.",
+          "Paul was speaking late into midnight before departing the next day.",
+          "Sitting in a window sill, deep sleep overcame me and I fell three stories to my death."
+        ],
+        "options": [
+          "Lazarus",
+          "Eutychus",
+          "Publius",
+          "Trophimus"
+        ],
+        "answer": "Eutychus",
+        "ref": "Acts 20:7-12"
+      },
+      "ta": {
+        "clues": [
+          "துரோவா பட்டணத்தில் பல விளக்குகள் எரிந்த மூன்றாம் மெத்தையில் கூடியிருந்தேன்.",
+          "பவுல் நள்ளிரவு வரை நீண்ட நேரம் பிரசங்கித்துக்கொண்டிருந்தார்.",
+          "பலதரப்பட்ட தூக்கத்தால் ஜன்னலிலிருந்து மூன்றாம் மாடியிலிருந்து கீழே விழுந்து மரித்தேன்."
+        ],
+        "options": [
+          "லாசரு",
+          "ஐத்திகு",
+          "புபிலியு",
+          "துரோப்பீமு"
+        ],
+        "answer": "ஐத்திகு",
+        "ref": "அப்போஸ்தலர் 20:7-12"
+      }
+    },
+    {
+      "id": "bw095",
+      "kind": "place",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "Set among the hills of lower Galilee, skeptics asked if anything good could come from me.",
+          "Gabriel visited Mary inside one of my humble homes.",
+          "Joseph brought young Jesus back to me from Egypt out of fear of Archelaus."
+        ],
+        "options": [
+          "Bethlehem",
+          "Capernaum",
+          "Nazareth",
+          "Cana"
+        ],
+        "answer": "Nazareth",
+        "ref": "Matthew 2:23; Luke 4:16-29"
+      },
+      "ta": {
+        "clues": [
+          "கீழ் கலிலேயா மலைகளில் அமைந்த சிறிய ஊர்; 'இங்கிருந்து நன்மை வருமோ' எனக் கேட்கப்பட்டது.",
+          "காபிரியேல் தூதன் மரியாளுக்கு இங்கேதான் சுபசெய்தி அறிவித்தார்.",
+          "எகிப்திலிருந்து திரும்பிய யோசேப்பு இயேசுவோடு என்னிடத்தில் குடியேறினார்."
+        ],
+        "options": [
+          "பெத்லகேம்",
+          "கப்பர்நகூம்",
+          "நாசரேத்",
+          "கானா"
+        ],
+        "answer": "நாசரேத்",
+        "ref": "மத்தேயு 2:23; லூக்கா 4:16-29"
+      }
+    },
+    {
+      "id": "bw096",
+      "kind": "person",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "I traveled all the way from Philippi to Rome carrying financial help for Paul.",
+          "While serving Christ's work alongside Paul, I fell critically ill nearly to death.",
+          "I grieved not for my own sickness, but because my home church heard I was ill."
+        ],
+        "options": [
+          "Epaphras",
+          "Tychicus",
+          "Aristarchus",
+          "Epaphroditus"
+        ],
+        "answer": "Epaphroditus",
+        "ref": "Philippians 2:25-30"
+      },
+      "ta": {
+        "clues": [
+          "பிலிப்பி சபையின் உதவிப் பொருட்களைச் சுமந்து ரோமாபுரியிலிருந்த பவுலிடம் வந்தேன்.",
+          "கிறிஸ்துவின் ஊழியத்தினிமித்தம் மரணத்திற்குச் சமீபமாய் வியாதிப்பட்டேன்.",
+          "நான் வியாதிப்பட்டதைச் சபையார் கேள்விப்பட்டார்களே என்று மிகவும் வியாகுலப்பட்டேன்."
+        ],
+        "options": [
+          "எப்பாப்பிரா",
+          "தீகிக்கு",
+          "அரிஸ்தர்க்கு",
+          "எப்பாப்பிரோதீத்து"
+        ],
+        "answer": "எப்பாப்பிரோதீத்து",
+        "ref": "பிலிப்பியர் 2:25-30"
+      }
+    },
+    {
+      "id": "bw097",
+      "kind": "person",
+      "ansIdx": 0,
+      "en": {
+        "clues": [
+          "My father was named Timaeus, and I sat begging beside the highway outside Jericho.",
+          "Hearing Jesus of Nazareth was passing, I cried out, 'Son of David, have mercy on me!'",
+          "Though many told me to be silent, I shouted all the louder until Jesus stopped."
+        ],
+        "options": [
+          "Bartimaeus",
+          "Zacchaeus",
+          "Malchus",
+          "Jairus"
+        ],
+        "answer": "Bartimaeus",
+        "ref": "Mark 10:46-52"
+      },
+      "ta": {
+        "clues": [
+          "திமேயுவின் குமாரனாகிய நான் எரிகோ வழியருகே பிச்சைக்காரனாக உட்கார்ந்திருந்தேன்.",
+          "நசரேயனாகிய இயேசு போகிறார் என்று கேள்விப்பட்டு 'தாவீதின் குமாரனே இரங்கும்' எனக் கூப்பிட்டேன்.",
+          "பலர் அதட்டியபோதும் நான் இன்னும் அதிகமாய்க் கூப்பிட்டேன்."
+        ],
+        "options": [
+          "பர்திமேயு",
+          "சகேயு",
+          "மல்கு",
+          "யவீரு"
+        ],
+        "answer": "பர்திமேயு",
+        "ref": "மாற்கு 10:46-52"
+      }
+    },
+    {
+      "id": "bw098",
+      "kind": "person",
+      "ansIdx": 1,
+      "en": {
+        "clues": [
+          "I was intelligent and beautiful, though married to harsh, foolish Nabal in Carmel.",
+          "When my husband insulted David's men, I quickly packed 200 loaves, wine, and raisins on donkeys.",
+          "I bowed before David and wisely kept him from shedding innocent blood before becoming king."
+        ],
+        "options": [
+          "Bathsheba",
+          "Abigail",
+          "Michal",
+          "Abishag"
+        ],
+        "answer": "Abigail",
+        "ref": "1 Samuel 25:3-42"
+      },
+      "ta": {
+        "clues": [
+          "மதிகேடனான நாபாலுக்குப் புத்தியும் அழகுமுள்ள மனைவியாயிருந்தேன்.",
+          "கணவன் தாவீதின் ஆட்களை அவமதித்தபோது 200 அப்பங்களும் உணவுகளும் கழுதைகளில் கொண்டுவந்தேன்.",
+          "தாவீது இரத்தப்பழி வாங்காதபடி ஞானமாய்ப் பேசித் தடுத்தேன்."
+        ],
+        "options": [
+          "பத்சேபாள்",
+          "அபிகாயில்",
+          "மீகாள்",
+          "அபிஷாக்"
+        ],
+        "answer": "அபிகாயில்",
+        "ref": "1 சாமுவேல் 25:3-42"
+      }
+    },
+    {
+      "id": "bw099",
+      "kind": "person",
+      "ansIdx": 2,
+      "en": {
+        "clues": [
+          "At age five my nurse dropped me while fleeing bad news from Jezreel, laming both feet.",
+          "I lived quietly in Lo-debar, expecting judgment as a grandson of King Saul.",
+          "David showed me kindness for my father Jonathan's sake, restoring Saul's lands."
+        ],
+        "options": [
+          "Ish-bosheth",
+          "Absalom",
+          "Mephibosheth",
+          "Amnon"
+        ],
+        "answer": "Mephibosheth",
+        "ref": "2 Samuel 4:4; 9:1-13"
+      },
+      "ta": {
+        "clues": [
+          "ஐந்து வயதில் தாதியின் கையிலிருந்து விழுந்ததால் இரண்டு கால்களும் முடமானேன்.",
+          "சவுல் ராஜாவின் பேரன் என்பதால் லோதேபார் ஊரில் ஒதுங்கி வாழ்ந்தேன்.",
+          "என் தகப்பன் யோனத்தானுக்காகத் தாவீது என்மேல் தயை வைத்துச் சவுலின் நிலங்களைத் திருப்பித் தந்தார்."
+        ],
+        "options": [
+          "இஸ்போசேத்",
+          "அப்சலோம்",
+          "மேவிபோசேத்",
+          "அம்னோன்"
+        ],
+        "answer": "மேவிபோசேத்",
+        "ref": "2 சாமுவேல் 4:4; 9:7"
+      }
+    },
+    {
+      "id": "bw100",
+      "kind": "place",
+      "ansIdx": 3,
+      "en": {
+        "clues": [
+          "Located on a wealthy Greek isthmus with two busy ports, I was known for trade and immorality.",
+          "Here Paul met Aquila and Priscilla, made tents, and stayed eighteen months.",
+          "Gallio dismissed charges against Paul before the judgment seat in my forum."
+        ],
+        "options": [
+          "Athens",
+          "Thessalonica",
+          "Philippi",
+          "Corinth"
+        ],
+        "answer": "Corinth",
+        "ref": "Acts 18:1-17; 1 Corinthians 13"
+      },
+      "ta": {
+        "clues": [
+          "இரண்டு துறைமுகங்களுக்கிடையே கிரேக்கத்தில் செழிப்பாக இருந்த வியாபார நகரம் நான்.",
+          "பவுல் ஆக்கில்லாவோடும் பிரிஸ்கில்லாளோடும் தங்கி 18 மாதம் இங்கே ஊழியம் செய்தார்.",
+          "அதிபதி கல்லியோ பவுலுக்கு விரோதமான வழக்கை இங்கே தள்ளுபடி செய்தார்."
+        ],
+        "options": [
+          "அத்தேனே",
+          "தெசலோனிக்கே",
+          "பிலிப்பி",
+          "கொரிந்து"
+        ],
+        "answer": "கொரிந்து",
+        "ref": "அப்போஸ்தலர் 18:1-12"
+      }
+    }
+  ]
+}

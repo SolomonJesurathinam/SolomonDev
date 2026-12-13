@@ -1,9 +1,16 @@
+import { SUPPORT_EMAIL } from '../config/site.js';
+
 export const apps = [
   {
     id: "ipynb-viewer",
     name: "Ipynb Viewer",
     packageId: "com.solomonj.ipynbviewer",
     category: "Productivity",
+    version: "3.0",
+    versionCode: 22,
+    lastUpdated: "2026-12-11",
+    installsLabel: "225K+ installs",
+    activeLabel: "40.8K+ active",
     shortDesc: "Offline-first Jupyter Notebook (.ipynb) & data science studio with Native rendering, 2D/3D Plotly charts, folder sync, and Dark/Light PDF exports.",
     longDesc: `Ipynb Viewer 3.0 is a fast, offline-first Jupyter Notebook (.ipynb) and data science viewer for developers, researchers, and students on Android.
 
@@ -93,7 +100,7 @@ We may update this Privacy Policy periodically to reflect new app capabilities, 
 ## 8. Contact Us
 If you have any questions, privacy inquiries, or data deletion requests regarding Ipynb Viewer, please contact us at:
 
-**Email:** [solomon.jesurathinam@gmail.com](mailto:solomon.jesurathinam@gmail.com)  
+**Email:** [${SUPPORT_EMAIL}](mailto:${SUPPORT_EMAIL})  
 **Developer:** Solomon Dev
     `
   },
@@ -102,6 +109,11 @@ If you have any questions, privacy inquiries, or data deletion requests regardin
     name: "Ipynb Viewer Pro",
     packageId: "com.solomonj.ipynbviewerpro",
     category: "Productivity",
+    version: "3.0 (Pro v1.5)",
+    versionCode: 9,
+    lastUpdated: "2026-12-12",
+    installsLabel: "2.1K+ installs",
+    activeLabel: "600+ active",
     shortDesc: "100% ad-free, tracker-free Jupyter Notebook (.ipynb) & data science studio with Native rendering, 2D/3D Plotly, Drive folders, and all exports unlocked.",
     longDesc: `Ipynb Viewer Pro 3.0 is the dedicated, 100% ad-free and tracker-free Notebook Studio for developers, data scientists, researchers, and students on Android.
 
@@ -185,7 +197,7 @@ We may update this Privacy Policy periodically to reflect new app capabilities o
 ## 8. Contact Us
 For support, privacy inquiries, or data deletion requests regarding Ipynb Viewer Pro, please contact us at:
 
-**Email:** [solomon.jesurathinam@gmail.com](mailto:solomon.jesurathinam@gmail.com)  
+**Email:** [${SUPPORT_EMAIL}](mailto:${SUPPORT_EMAIL})  
 **Developer:** Solomon Dev
     `
   },
@@ -194,6 +206,11 @@ For support, privacy inquiries, or data deletion requests regarding Ipynb Viewer
     name: "PDFolio (PDF Reader Lite)",
     packageId: "com.solomonj.androidreaderlite",
     category: "Productivity",
+    version: "1.4",
+    versionCode: 5,
+    lastUpdated: "2026-07-10",
+    installsLabel: "197+ installs",
+    activeLabel: "Offline AI",
     shortDesc: "Offline PDF companion with powerful tools (merge, split, protect, compress) and smart organization.",
     longDesc: `PDFolio is your ultimate offline PDF companion, combining powerful tools and smart organization in one sleek app. Designed to be fast, lightweight, and private, PDFolio gives you everything you need to view, create, edit, and manage your PDF documents with ease.
 
@@ -222,7 +239,7 @@ PDFolio is a local document reader. We do NOT upload your PDF documents, text se
 - **Read External Storage:** Required to scan your device for PDF files and display them in your library.
 
 ### 3. Contact Us
-For questions regarding the PDF reader, contact: **solomon.jesurathinam@gmail.com**
+For questions regarding the PDF reader, contact: **${SUPPORT_EMAIL}**
     `
   },
   {
@@ -230,17 +247,22 @@ For questions regarding the PDF reader, contact: **solomon.jesurathinam@gmail.co
     name: "EMI Buddy (EMI Tracker)",
     packageId: "com.solomonj.emitracker",
     category: "Finance",
-    shortDesc: "Calculate EMIs, compare loans, and track your amortization schedules with PDF/Excel exports.",
-    longDesc: `EMI Buddy is your financial assistant on the go. It allows you to calculate Equated Monthly Installments (EMIs) for home loans, car loans, and personal loans in seconds, comparing options side-by-side.
+    version: "1.4.1",
+    versionCode: 9,
+    lastUpdated: "2026-12-08",
+    installsLabel: "1K+ installs",
+    activeLabel: "Loan + Peer Ledger",
+    shortDesc: "Track bank EMIs & money lent to friends. Smart loan calculator, payoff plans, Debt-to-Income checks & 9 AM alerts.",
+    longDesc: `EMI Buddy v1.4.1 is your private offline financial assistant for loans and personal peer lending. Calculate Equated Monthly Installments (EMIs) across home, auto, and personal loans in seconds, compare payoff accelerators side-by-side, and keep your borrowing healthy with Debt-to-Income (DTI) checks.
 
-Featuring a dedicated home dashboard, EMI Buddy tracks outstanding balances, pending and upcoming payments, and lets you mark EMIs as paid. You can view detailed amortization tables, visualize loan interest and principal breakdowns using graphical pie charts, and export schedules to PDF or Excel files.`,
+Featuring a dedicated Loan + Peer Ledger dashboard, EMI Buddy tracks upcoming installments, money lent to or borrowed from friends with 1-tap WhatsApp reminders, local timezone 9:00 AM notifications, full amortization tables, and private CSV/PDF schedule exports.`,
     features: [
-      "Personal Dashboard: Track active loans, pending EMIs, and upcoming payments",
-      "Instant EMI Calculator: Calculate EMIs and compare loan profiles side-by-side",
-      "Detailed Amortization Tables: View complete breakdowns of interest and principal",
-      "One-Tap Payment Tracker: Mark EMIs as paid and update outstanding balances instantly",
-      "Export & Share: Generate and export professional PDF or Excel amortization sheets",
-      "Visual Insights: Graphical charts displaying principal and interest breakdowns"
+      "Personal Loan & Peer Ledger Dashboard: Track bank EMIs plus money lent/borrowed with friends & family",
+      "WhatsApp Reminders & 9 AM Local Alerts: Timezone-accurate payment reminders without clutter",
+      "What-If Loan Payoff Calculator: Compare Extra Monthly, Step-Up EMI % & Annual Bonus savings",
+      "Debt-to-Income (DTI) Gauge & Detailed Amortization: Year/Month breakdowns of principal vs interest",
+      "Offline CSV, PDF & JSON Backups: Export schedules cleanly using Android Scoped Storage",
+      "Visual Insights: Charts showing principal vs interest savings across every loan"
     ],
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.solomonj.emitracker",
     badgeType: "badge-finance",
@@ -262,7 +284,7 @@ All financial entries, interest rates, and loan structures entered into EMI Budd
 The app may contain standard ads served via Google AdMob, which may collect device identifiers for advertising purposes.
 
 ### 4. Contact Us
-For support or inquiries: **solomon.jesurathinam@gmail.com**
+For support or inquiries: **${SUPPORT_EMAIL}**
     `
   },
   {
@@ -270,6 +292,11 @@ For support or inquiries: **solomon.jesurathinam@gmail.com**
     name: "Universal Reader",
     packageId: "com.solomonj.universalreader",
     category: "Productivity",
+    version: "1.4",
+    versionCode: 9,
+    lastUpdated: "2026-11-25",
+    installsLabel: "2.3K+ installs",
+    activeLabel: "1.5K+ active · 5.0★",
     shortDesc: "Document viewing and companion for MS Office, PDF, IPYNB, code syntax, e-books, zip archives, emails, and CSVs.",
     longDesc: `Universal Reader is the ultimate document viewing and file companion designed for students, developers, and professionals. It allows you to organize, open, and read almost any file format inside a beautiful, unified workspace.
 
@@ -301,7 +328,7 @@ Universal Reader does not copy, upload, or share your opened files. Everything r
 - **Read External Storage:** Required to locate and open text, markup, or PDF files.
 
 ### 3. Contact Email
-For inquiries: **solomon.jesurathinam@gmail.com**
+For inquiries: **${SUPPORT_EMAIL}**
     `
   },
   {
@@ -309,16 +336,21 @@ For inquiries: **solomon.jesurathinam@gmail.com**
     name: "Tamil Quiz (GK)",
     packageId: "com.solomonj.tamilquiz",
     category: "Education",
-    shortDesc: "Test and improve your general knowledge with an engaging, multiple-choice quiz in the Tamil language.",
-    longDesc: `Tamil Quiz is an educational game designed to test and improve your general knowledge (GK) in the Tamil language. 
+    version: "3.0.0",
+    versionCode: 4,
+    lastUpdated: "2026-12-04",
+    installsLabel: "1.3K+ installs",
+    activeLabel: "5.0★ · 3,650 Qs",
+    shortDesc: "3,650+ verified Tamil GK questions across 12 TNPSC topics, all 1,330 Thirukkurals, and 6 offline 3D arcade games.",
+    longDesc: `Tamil Quiz v3.0.0 is a completely rebuilt Flutter 3D offline general knowledge and TNPSC exam companion in Tamil.
 
-Featuring a variety of multiple-choice questions across categories like science, history, Tamil literature, and sports, the app guides players through 44 levels of increasing difficulty. It provides a user-friendly interface, immediate answer verification, and scoreboard tracking to monitor your learning journey.`,
+Explore 3,650 verified multiple-choice questions organized across 12 subjects and 73 progressive levels—covering Polity, History, Science, Geography, Tamil Literature, and Sports—alongside a complete offline collection of all 1,330 Thirukkurals and 6 tactile Arcade mini-games (Rapid Fire, Survival, Connections, Who/What Am I?, Word Scramble, and Hangman).`,
     features: [
-      "44 progressive difficulty levels of multiple-choice questions in Tamil",
-      "Broad categories including Science, History, Literature, and Sports",
-      "Immediate answer verification and scorecard tracking",
-      "Clean, user-friendly interface optimized for Tamil fonts",
-      "100% offline play support—no constant internet connection required"
+      "3,650+ Verified Tamil GK Questions across 12 TNPSC & GK subjects and 73 playable levels",
+      "Complete 1,330 Thirukkurals built in as a daily wisdom & streak companion",
+      "6 Offline 3D Arcade Modes: Rapid Fire, Survival, 100 Connections, 150 Mysteries, 200 Scrambles & Hangman",
+      "Zero-Loss Progress & Tactile 3D UI: Light/Dark/System themes tuned cleanly for Tamil script",
+      "100% offline play support — zero sign-in or constant internet required"
     ],
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.solomonj.tamilquiz",
     badgeType: "badge-education",
@@ -337,24 +369,29 @@ The game does not collect any personal identifier data. Player levels and high s
 This application may show advertisements using Google AdMob or Google Play Services. These networks may collect basic device ID details for serving non-personalized ads.
 
 ### 3. Contact Email
-Reach out at: **solomon.jesurathinam@gmail.com**
+Reach out at: **${SUPPORT_EMAIL}**
     `
   },
   {
     id: "bible-ot-quiz",
-    name: "Bible OT Quiz",
+    name: "Bible Quiz (OT & NT)",
     packageId: "com.solomonj.biblequiz",
     category: "Education",
-    shortDesc: "Test and grow your knowledge of the Old Testament through an engaging quiz and mini-games.",
-    longDesc: `Bible OT Quiz is an educational and religious quiz app dedicated to the Old Testament of the Holy Bible. 
+    version: "2.0.0",
+    versionCode: 5,
+    lastUpdated: "2026-12-04",
+    installsLabel: "5.0★ Rated",
+    activeLabel: "66 Books · EN + தமிழ்",
+    shortDesc: "3,920 bilingual English & Tamil scripture trivia questions across all 66 Old & New Testament books plus 6 arcade games.",
+    longDesc: `Bible Quiz v2.0.0 expands from Old Testament trivia into a complete 66-book Old & New Testament scripture challenge in both English and Tamil.
 
-Designed to challenge and expand your knowledge, this app offers a variety of quizzes on different levels, ensuring a comprehensive learning experience. It also features fun extra mini-games, progress tracking, adjustable settings for accessibility, and an in-app feedback system, making it perfect for Bible study groups, classes, or individual learning.`,
+With 3,920 verified questions (1,960 per language), 100 paired English/Tamil daily verses, live inline EN ↔ தமிழ் switching, and 6 relaxing 3D Arcade mini-games (Connections, Who Am I?, Word Scramble, Hangman, Rapid Fire, and Survival), Bible Quiz makes solo study and family Bible challenges effortless offline.`,
     features: [
-      "Challenging Quizzes: Multiple levels covering Old Testament history and characters",
-      "Extra Games: Interactive mini-games to relax and learn at the same time",
-      "Progress Tracking: Monitor your scores and biblical knowledge growth",
-      "Adjustable Settings: Customization options including large text sizes for accessibility",
-      "Community feedback: Send suggestions directly to the developer inside the app"
+      "Complete 66 Books Covered: 3,920 verified English & Tamil questions across Old & New Testaments",
+      "Live Inline EN ↔ தமிழ் Switching: Flip any round between English and Tamil on the spot",
+      "6 Bilingual Arcade Games: 100 Connections, 150 Mysteries, 200 Word Scrambles, Hangman, Rapid Fire & Survival",
+      "100 Paired Daily Verses: Clean bilingual scripture cards for daily reading",
+      "Zero Accounts & 100% Offline: Progress, unlocked levels, and coins remain privately on your phone"
     ],
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.solomonj.biblequiz",
     badgeType: "badge-education",
@@ -373,7 +410,7 @@ The app collects no registration information, profile data, or physical coordina
 The application integrates with standard Google Play services.
 
 ### 3. Contact Support
-Email: **solomon.jesurathinam@gmail.com**
+Email: **${SUPPORT_EMAIL}**
     `
   },
   {
@@ -381,6 +418,11 @@ Email: **solomon.jesurathinam@gmail.com**
     name: "OneGrid",
     packageId: "com.solomonj.personal",
     category: "Productivity",
+    version: "1.4.3",
+    versionCode: 8,
+    lastUpdated: "2026-05-05",
+    installsLabel: "100+ installs",
+    activeLabel: "Local + Sheets",
     shortDesc: "A minimalist dashboard combining tasks, projects, notes, and direct Google Sheets sync in a magazine UI.",
     longDesc: `OneGrid is a premium, design-first productivity dashboard. Combining a stunning, magazine-inspired interface with powerful organization tools, OneGrid helps you manage tasks, projects, notes, and habits in a unified, distraction-free grid.
 
@@ -411,7 +453,7 @@ Your notes, habits, calendars, and tasks are private to you. OneGrid stores all 
 - No special system permissions (like Camera, Contacts, or Location) are required to use this application.
 
 ### 3. Support Contact
-If you have questions, please reach out to: **solomon.jesurathinam@gmail.com**
+If you have questions, please reach out to: **${SUPPORT_EMAIL}**
     `
   },
   {
@@ -419,17 +461,22 @@ If you have questions, please reach out to: **solomon.jesurathinam@gmail.com**
     name: "Tanglish Bible",
     packageId: "com.solomonj.tanglishbible.tanglish_bible",
     category: "Education",
-    shortDesc: "A modern, minimalist Tanglish Bible mobile application with eye-friendly Material 3 design.",
-    longDesc: `Tanglish Bible is a fast, lightweight, and offline-first mobile application designed for readers who prefer the Tamil scriptures written in Roman script (Tanglish). 
+    version: "1.0.3",
+    versionCode: 4,
+    lastUpdated: "2026-09-06",
+    installsLabel: "450+ installs",
+    activeLabel: "360+ active · 5.0★",
+    shortDesc: "Read the Bible in Roman Tamil (Tanglish), Tamil & English offline with Audio TTS, Home Widget & WhatsApp Verse Cards.",
+    longDesc: `Tanglish Bible v1.0.3 is a fast, offline-first Roman Tamil (Tanglish), Tamil, and English Bible built for readers who understand Tamil naturally but prefer Latin/Romanized script.
 
-It features custom font controls, multiple theme backdrops, and an easy-to-use search index. With full support for Text-to-Speech (TTS), the app can read scripture out loud, helping you focus and listen on the go.`,
+Includes a customizable Home Screen Verse-of-the-Day Widget Studio, WhatsApp Status Verse Card Maker, Reading Journey streaks, Audio Text-to-Speech (TTS), full-text chapter search across all 66 books, and local DB Backup & Restore.`,
     features: [
-      "Complete offline Tanglish Bible scriptures with instant load times",
-      "Advanced local search engine to find verses by keywords or references",
-      "Text-to-Speech (TTS) engine to read Bible chapters out loud",
-      "Custom preferences including adjustable font size and theme styles",
-      "Verse sharing sheet support to copy and send verses easily",
-      "Eye-friendly Material 3 layout with dark/light mode configurations"
+      "Complete 66 Books Offline in Roman Tamil (Tanglish), தமிழ் & English",
+      "Home Screen Verse Widget Studio with custom wallpapers, darkness slider & quick language toggle",
+      "Verse Card Maker for effortless WhatsApp Status & Story sharing",
+      "Reading Journey & Streaks with dynamic chapter tracking and local DB Backup/Restore",
+      "Text-to-Speech (TTS) Audio Player & full-text keyword search",
+      "Eye-friendly Material 3 edge-to-edge layout across light & dark themes"
     ],
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.solomonj.tanglishbible.tanglish_bible",
     badgeType: "badge-education",
@@ -464,23 +511,28 @@ Since no data is stored on our servers, there is no remote data to delete.
 - **Advertising Identifiers:** You can reset or delete your advertising tracking ID in your device settings (Settings > Privacy > Ads > Reset/Delete Advertising ID).
 
 ### 5. Contact Us
-If you have questions, please reach out to: **solomon.jesurathinam@gmail.com**
+If you have questions, please reach out to: **${SUPPORT_EMAIL}**
     `
   },
   {
     id: "zip",
     name: "Zip",
     packageId: "com.solomonj.zipgame",
-    category: "Education",
-    shortDesc: "A minimalist drawing puzzle game where you draw paths, pass numbered checkpoints, and complete challenging hurdle levels.",
-    longDesc: `Zip is a premium puzzle and brain game designed for casual players and puzzle enthusiasts alike. Your goal is to draw paths that guide objects through numbered checkpoints while avoiding hurdles and utilizing powerups.
+    category: "Games",
+    version: "1.0.1",
+    versionCode: 2,
+    lastUpdated: "2026-08-30",
+    installsLabel: "430+ installs",
+    activeLabel: "200+ active",
+    shortDesc: "Connect numbers in a single continuous stroke! 150+ Hamiltonian puzzles, Impossible 12×12 mode, 10 3D skins & Boosters.",
+    longDesc: `Zip v1.0.1 is a tactile one-line Hamiltonian path puzzle game where you connect numbered checkpoints in exact sequence while filling every open tile on the board.
 
-Featuring clean aesthetics, haptic vibration feedback, and custom level progressions, Zip stores all of your progress, streaks, and unlocked board/path skins strictly locally on your device, ensuring a completely private, offline-first experience.`,
+Progress through 150+ crafted levels up to Impossible 12×12 challenges, customize grid sizes in the Playground Lab, equip strategic Boosters (Magnet, Freeze, X-Ray), unlock 10 3D board skins, and share solved grids to WhatsApp—all stored locally offline.`,
     features: [
-      "Challenging Puzzles: Draw custom paths, pass checkpoints, and complete progressively difficult levels",
-      "Haptic Tactile Feedback: Feel the game with subtle tactile vibration effects when passing checkpoints",
-      "Skin Unlockables: Earn stars and XP to unlock custom board and path skins",
-      "Privacy-First Offline Play: Store progress, streaks, and settings 100% locally on your device"
+      "150+ Solvable Hamiltonian Path Levels scaling from 5×5 to Impossible 12×12 mode",
+      "Playground Lab: Generate custom solvable boards up to 12×12 anytime",
+      "Tactical Boosters & 10 3D Board Skins: Magnet, Freeze, X-Ray + haptic stroke feedback",
+      "WhatsApp Share Card & Offline Progress: Zero accounts, streaks stored privately on device"
     ],
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.solomonj.zipgame",
     badgeType: "badge-education",
@@ -520,14 +572,19 @@ Since no user data is stored on external servers, there is no remote cloud data 
 
 ### 5. Contact Us
 If you have any questions or concerns regarding this Privacy Policy or data practices, please reach out to us at:
-**solomon.jesurathinam@gmail.com**
+**${SUPPORT_EMAIL}**
     `
   },
   {
     id: "wend",
     name: "Wend",
     packageId: "com.solomonj.wend",
-    category: "Education",
+    category: "Games",
+    version: "1.0.1",
+    versionCode: 2,
+    lastUpdated: "2026-11-16",
+    installsLabel: "Zen Word Puzzle",
+    activeLabel: "100 Campaign Levels",
     shortDesc: "A minimalist word path puzzle game. Connect letters along tactile winding paths, navigate maze obstacles, and solve brain-teasing levels.",
     longDesc: `Wend is an engaging word path puzzle and brain game designed for casual players and word puzzle enthusiasts alike. Your goal is to trace letter paths across grid boards, navigate around central obstacle walls, and discover hidden words to solve each handcrafted challenge.
 
@@ -603,7 +660,7 @@ We may periodically update this Privacy Policy to reflect app updates, regulator
 ## 7. Contact Us
 If you have any questions, feedback, or concerns regarding this Privacy Policy or our data practices, please reach out to us at:
 
-**Email:** [solomon.jesurathinam@gmail.com](mailto:solomon.jesurathinam@gmail.com)  
+**Email:** [${SUPPORT_EMAIL}](mailto:${SUPPORT_EMAIL})  
 **Developer:** Solomon Dev
     `
   }

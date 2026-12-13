@@ -6,12 +6,19 @@
   "scripts": {
     "dev": "vite",
     "build": "node prerender.js",
+    "audit": "node scripts/audit-dist.mjs",
+    "audit:chrome": "node scripts/audit-dist.mjs --chrome",
+    "verify": "npm run build && npm run audit",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.2",
+    "dompurify": "^3.5.1",
+    "katex": "^0.19.1",
     "lucide-react": "^1.17.0",
+    "marked": "^18.4.1",
+    "pdf-lib": "^1.17.1",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.17.0"
@@ -21,6 +28,7 @@
     "@emnapi/runtime": "^1.11.0",
     "@emnapi/wasi-threads": "^1.2.2",
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
@@ -28,6 +36,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.0.12"
   }
 }

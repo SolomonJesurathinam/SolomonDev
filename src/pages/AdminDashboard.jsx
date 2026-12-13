@@ -1,29 +1,96 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { 
-  LogOut, LayoutDashboard, FileText, CheckSquare, Bug, Plus, Trash2, Edit2, 
-  Mail, RefreshCw, ShieldCheck, CheckCircle, Eye, Calendar, User, ArrowRight,
-  Clock, BookOpen
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import {
+  LogOut,
+  BarChart3,
+  FileText,
+  CheckSquare,
+  Bug,
+  Plus,
+  Trash2,
+  Edit2,
+  Mail,
+  RefreshCw,
+  ShieldCheck,
+  Eye,
+  Calendar,
+  Clock,
+  BookOpen,
+  Search,
+  ArrowUpRight,
+  X,
+  CheckCircle2,
+  AlertCircle,
+  ExternalLink,
+  Rocket,
 } from 'lucide-react';
 import { supabase } from '../supabaseClient';
-import { 
-  getBlogs, addBlog, updateBlog, deleteBlog, 
-  getFeatureRequests, updateFeatureStatus, deleteFeatureRequest,
-  getBugReports, updateBugStatus, deleteBugReport,
-  getApps, addChangelog, updateChangelog, deleteChangelog, getChangelogs,
-  getContactMessages, markMessageRead, deleteContactMessage,
-  getResources, addResource, updateResource, deleteResource
+import {
+  getBlogs,
+  addBlog,
+  updateBlog,
+  deleteBlog,
+  getFeatureRequests,
+  updateFeatureStatus,
+  deleteFeatureRequest,
+  getBugReports,
+  updateBugStatus,
+  deleteBugReport,
+  getApps,
+  addChangelog,
+  updateChangelog,
+  deleteChangelog,
+  getChangelogs,
+  getContactMessages,
+  markMessageRead,
+  deleteContactMessage,
+  getResources,
+  addResource,
+  updateResource,
+  deleteResource,
 } from '../data/db';
+import { APP_GUIDES } from '../data/appGuides';
+import { STUDIO_CHANGELOGS } from '../data/studioChangelogs';
+import { STUDIO_RESOURCES } from '../data/studioResources';
+import { TOOLS_CATALOG } from '../data/toolsCatalog';
+import { getAppMedia } from '../data/appMedia';
+import { formatShortDate, getBlogSlug, slugifyBlogTitle } from '../config/site';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { renderArticleMarkdown } from '../utils/blogMarkdown';
 import CustomDropdown from '../components/CustomDropdown';
+import AdminAnalyticsOverview from '../components/admin/AdminAnalyticsOverview';
+
+const FEATURE_STATUSES = ['All', 'Under Review', 'Planned', 'In Progress', 'Released', 'Rejected'];
+const BUG_STATUSES = ['All', 'Open', 'Investigating', 'Fixed', 'Closed'];
+
+const FEATURE_BADGE = {
+  Released: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  'In Progress': 'border-blue-200 bg-blue-50 text-blue-700',
+  Planned: 'border-violet-200 bg-violet-50 text-violet-700',
+  Rejected: 'border-red-200 bg-red-50 text-red-700',
+  'Under Review': 'border-amber-200 bg-amber-50 text-amber-800',
+};
+
+const BUG_BADGE = {
+  Closed: 'border-zinc-200 bg-zinc-100 text-zinc-600',
+  Fixed: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  Investigating: 'border-amber-200 bg-amber-50 text-amber-800',
+  Open: 'border-red-200 bg-red-50 text-red-700',
+};
+
+const inputCls =
+  'w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-3.5 py-2.5 text-sm text-zinc-950 transition-colors outline-none placeholder:text-zinc-400 focus:border-zinc-950 focus:bg-white focus:ring-2 focus:ring-zinc-950/10';
 
 export default function AdminDashboard() {
   const [session, setSession] = useState(null);
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState('overview');
   const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState(null);
+  const [notice, setNotice] = useState(null);
   const navigate = useNavigate();
 
-  // Data States
+  // Supabase Entities
   const [blogs, setBlogs] = useState([]);
   const [features, setFeatures] = useState([]);
   const [bugs, setBugs] = useState([]);
@@ -32,14 +99,17 @@ export default function AdminDashboard() {
   const [messages, setMessages] = useState([]);
   const [resources, setResources] = useState([]);
 
-  // Ticket Filters
+  // Filters & Search
   const [featureFilter, setFeatureFilter] = useState('All');
   const [bugFilter, setBugFilter] = useState('All');
+  const [bugSearch, setBugSearch] = useState('');
+  const [changelogAppFilter, setChangelogAppFilter] = useState('all');
+  const [messageFilter, setMessageFilter] = useState('All');
 
-  // Preview Blog State
+  // Preview Modal
   const [previewBlog, setPreviewBlog] = useState(null);
 
-  // Form states
+  // Blog Editor State
   const [blogFormOpen, setBlogFormOpen] = useState(false);
   const [editBlogId, setEditBlogId] = useState(null);
   const [blogTitle, setBlogTitle] = useState('');
@@ -48,6 +118,7 @@ export default function AdminDashboard() {
   const [blogReadTime, setBlogReadTime] = useState(5);
   const [blogPublished, setBlogPublished] = useState(false);
 
+  // Changelog Editor State
   const [changelogFormOpen, setChangelogFormOpen] = useState(false);
   const [editChangelogId, setEditChangelogId] = useState(null);
   const [changeApp, setChangeApp] = useState('');
@@ -56,6 +127,7 @@ export default function AdminDashboard() {
   const [changeImproved, setChangeImproved] = useState('');
   const [changeFixed, setChangeFixed] = useState('');
 
+  // Resource Editor State
   const [resourceFormOpen, setResourceFormOpen] = useState(false);
   const [editResourceId, setEditResourceId] = useState(null);
   const [resourceTitle, setResourceTitle] = useState('');
@@ -63,6 +135,61 @@ export default function AdminDashboard() {
   const [resourceType, setResourceType] = useState('Cheat Sheet');
   const [resourceCategory, setResourceCategory] = useState('Android');
   const [resourceUrl, setResourceUrl] = useState('');
+
+  usePageMeta({
+    title: 'Studio Live Ops & Analytics | Solomon J',
+    description: 'Private management console for releases, bug triage, feature requests, blogs & analytics.',
+    path: '/admin/dashboard',
+    noindex: true,
+  });
+
+  const showNotice = useCallback((type, text) => {
+    setNotice({ type, text });
+    setTimeout(() => {
+      setNotice((prev) => (prev?.text === text ? null : prev));
+    }, 3500);
+  }, []);
+
+  const loadDashboardData = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [
+        blogData,
+        featureData,
+        bugData,
+        appData,
+        logsData,
+        msgResult,
+        resData,
+      ] = await Promise.all([
+        getBlogs(true),
+        getFeatureRequests(),
+        getBugReports(),
+        getApps(),
+        getChangelogs('', false),
+        getContactMessages(),
+        getResources(),
+      ]);
+
+      setBlogs(blogData || []);
+      setFeatures(featureData || []);
+      setBugs(bugData || []);
+      setApps(appData || []);
+      setChangelogs(logsData || []);
+      setMessages(msgResult?.data || []);
+      setResources(resData || []);
+
+      if (appData?.length > 0) {
+        setChangeApp((prev) => prev || appData[0].id);
+      }
+      setLastSyncedAt(new Date());
+      setHasLoaded(true);
+    } catch (err) {
+      console.error('Error loading admin data:', err);
+      showNotice('error', 'Failed to refresh some Supabase tables.');
+    }
+    setLoading(false);
+  }, [showNotice]);
 
   useEffect(() => {
     async function checkSession() {
@@ -75,36 +202,16 @@ export default function AdminDashboard() {
       }
     }
     checkSession();
-  }, [navigate]);
+  }, [navigate, loadDashboardData]);
 
-  const loadDashboardData = async () => {
-    setLoading(true);
-    try {
-      const blogData = await getBlogs(true);
-      const featureData = await getFeatureRequests();
-      const bugData = await getBugReports();
-      const appData = await getApps();
-      const logsData = await getChangelogs();
-      const { data: msgData } = await getContactMessages();
-      const resData = await getResources();
-
-      setBlogs(blogData);
-      setFeatures(featureData);
-      setBugs(bugData);
-      setApps(appData);
-      setChangelogs(logsData);
-      setMessages(msgData || []);
-      setResources(resData || []);
-      
-      if (appData.length > 0) {
-        setChangeApp(appData[0].id);
-      }
-      setHasLoaded(true);
-    } catch (err) {
-      console.error('Error loading admin data:', err);
-    }
-    setLoading(false);
-  };
+  useEffect(() => {
+    if (!previewBlog) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setPreviewBlog(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewBlog]);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -116,17 +223,17 @@ export default function AdminDashboard() {
     if (blog) {
       setEditBlogId(blog.id);
       setBlogTitle(blog.title);
-      setBlogCategory(blog.category);
-      setBlogContent(blog.content);
-      setBlogReadTime(blog.reading_time);
-      setBlogPublished(blog.published);
+      setBlogCategory(blog.category || 'Android');
+      setBlogContent(blog.content || '');
+      setBlogReadTime(blog.reading_time || 5);
+      setBlogPublished(Boolean(blog.published));
     } else {
       setEditBlogId(null);
       setBlogTitle('');
       setBlogCategory('Android');
       setBlogContent('');
       setBlogReadTime(5);
-      setBlogPublished(false);
+      setBlogPublished(true);
     }
     setBlogFormOpen(true);
   };
@@ -140,30 +247,30 @@ export default function AdminDashboard() {
       category: blogCategory,
       content: blogContent.trim(),
       reading_time: parseInt(blogReadTime, 10) || 5,
-      published: blogPublished
+      published: blogPublished,
     };
 
-    let result;
-    if (editBlogId) {
-      result = await updateBlog(editBlogId, payload);
-    } else {
-      result = await addBlog(payload);
-    }
+    const result = editBlogId
+      ? await updateBlog(editBlogId, payload)
+      : await addBlog(payload);
 
     if (!result.error) {
       setBlogFormOpen(false);
+      showNotice('success', editBlogId ? 'Article updated cleanly.' : 'New article saved cleanly.');
       loadDashboardData();
     } else {
-      alert('Failed to save blog post: ' + result.error.message);
+      showNotice('error', `Failed to save blog post: ${result.error.message}`);
     }
   };
 
   const handleDeleteBlog = async (id) => {
-    if (!window.confirm('Delete this blog post?')) return;
-    setBlogs(prev => prev.filter(b => b.id !== id));
+    if (!window.confirm('Delete this blog post permanently?')) return;
+    setBlogs((prev) => prev.filter((b) => b.id !== id));
     const { error } = await deleteBlog(id);
     if (error) {
-      alert('Failed to delete blog post: ' + error.message);
+      showNotice('error', `Failed to delete blog post: ${error.message}`);
+    } else {
+      showNotice('success', 'Blog post deleted.');
     }
     loadDashboardData();
   };
@@ -171,15 +278,22 @@ export default function AdminDashboard() {
   // --- FEATURE ACTIONS ---
   const handleFeatureStatus = async (id, status) => {
     const { error } = await updateFeatureStatus(id, status);
-    if (!error) loadDashboardData();
+    if (!error) {
+      showNotice('success', `Feature status updated to "${status}".`);
+      loadDashboardData();
+    } else {
+      showNotice('error', 'Failed to update feature status.');
+    }
   };
 
   const handleDeleteFeature = async (id) => {
     if (!window.confirm('Delete this feature request?')) return;
-    setFeatures(prev => prev.filter(f => f.id !== id));
+    setFeatures((prev) => prev.filter((f) => f.id !== id));
     const { error } = await deleteFeatureRequest(id);
     if (error) {
-      alert('Failed to delete feature request: ' + error.message);
+      showNotice('error', `Failed to delete feature: ${error.message}`);
+    } else {
+      showNotice('success', 'Feature ticket removed.');
     }
     loadDashboardData();
   };
@@ -187,15 +301,22 @@ export default function AdminDashboard() {
   // --- BUG ACTIONS ---
   const handleBugStatus = async (id, status) => {
     const { error } = await updateBugStatus(id, status);
-    if (!error) loadDashboardData();
+    if (!error) {
+      showNotice('success', `Bug marked as "${status}".`);
+      loadDashboardData();
+    } else {
+      showNotice('error', 'Failed to update bug status.');
+    }
   };
 
   const handleDeleteBug = async (id) => {
     if (!window.confirm('Delete this bug report?')) return;
-    setBugs(prev => prev.filter(b => b.id !== id));
+    setBugs((prev) => prev.filter((b) => b.id !== id));
     const { error } = await deleteBugReport(id);
     if (error) {
-      alert('Failed to delete bug report: ' + error.message);
+      showNotice('error', `Failed to delete bug: ${error.message}`);
+    } else {
+      showNotice('success', 'Bug report deleted.');
     }
     loadDashboardData();
   };
@@ -209,41 +330,40 @@ export default function AdminDashboard() {
       setChangeAdded(log.added ? log.added.join(', ') : '');
       setChangeImproved(log.improved ? log.improved.join(', ') : '');
       setChangeFixed(log.fixed ? log.fixed.join(', ') : '');
-      setChangelogFormOpen(true);
     } else {
       setEditChangelogId(null);
-      if (apps.length > 0) {
-        setChangeApp(apps[0].id);
-      } else {
-        setChangeApp('');
-      }
+      setChangeApp(apps.length > 0 ? apps[0].id : '');
       setChangeVersion('');
       setChangeAdded('');
       setChangeImproved('');
       setChangeFixed('');
-      setChangelogFormOpen(true);
     }
+    setActiveTab('changelogs');
+    setChangelogFormOpen(true);
   };
+
+  const splitChangeList = (val) =>
+    val
+      .split(/\n|,(?=\s*[^,])/)
+      .map((s) => s.trim())
+      .filter(Boolean);
 
   const handleChangelogSubmit = async (e) => {
     e.preventDefault();
-    if (!changeVersion.trim()) return;
+    if (!changeVersion.trim() || !changeApp) return;
 
     const payload = {
       app_id: changeApp,
       version: changeVersion.trim(),
-      added: changeAdded.split(',').map(s => s.trim()).filter(Boolean),
-      improved: changeImproved.split(',').map(s => s.trim()).filter(Boolean),
-      fixed: changeFixed.split(',').map(s => s.trim()).filter(Boolean),
-      release_date: new Date().toISOString().split('T')[0]
+      added: splitChangeList(changeAdded),
+      improved: splitChangeList(changeImproved),
+      fixed: splitChangeList(changeFixed),
+      release_date: new Date().toISOString().split('T')[0],
     };
 
-    let result;
-    if (editChangelogId) {
-      result = await updateChangelog(editChangelogId, payload);
-    } else {
-      result = await addChangelog(payload);
-    }
+    const result = editChangelogId
+      ? await updateChangelog(editChangelogId, payload)
+      : await addChangelog(payload);
 
     if (!result.error) {
       setChangelogFormOpen(false);
@@ -252,18 +372,21 @@ export default function AdminDashboard() {
       setChangeAdded('');
       setChangeImproved('');
       setChangeFixed('');
+      showNotice('success', editChangelogId ? 'Release log updated.' : 'Release log published live!');
       loadDashboardData();
     } else {
-      alert(editChangelogId ? 'Failed to update changelog.' : 'Failed to add changelog.');
+      showNotice('error', result.error.message || 'Failed to save release log.');
     }
   };
 
   const handleDeleteChangelog = async (id) => {
     if (!window.confirm('Delete this changelog version entry?')) return;
-    setChangelogs(prev => prev.filter(log => log.id !== id));
+    setChangelogs((prev) => prev.filter((log) => log.id !== id));
     const { error } = await deleteChangelog(id);
     if (error) {
-      alert('Failed to delete changelog: ' + error.message);
+      showNotice('error', `Failed to delete changelog: ${error.message}`);
+    } else {
+      showNotice('success', 'Release log deleted.');
     }
     loadDashboardData();
   };
@@ -271,15 +394,21 @@ export default function AdminDashboard() {
   // --- MESSAGE ACTIONS ---
   const handleMarkMessageRead = async (id, isRead) => {
     const { error } = await markMessageRead(id, isRead);
-    if (!error) loadDashboardData();
+    if (!error) {
+      loadDashboardData();
+    } else {
+      showNotice('error', 'Failed to update message status.');
+    }
   };
 
   const handleDeleteMessage = async (id) => {
     if (!window.confirm('Delete this message permanently?')) return;
-    setMessages(prev => prev.filter(msg => msg.id !== id));
+    setMessages((prev) => prev.filter((msg) => msg.id !== id));
     const { error } = await deleteContactMessage(id);
     if (error) {
-      alert('Failed to delete message: ' + error.message);
+      showNotice('error', `Failed to delete message: ${error.message}`);
+    } else {
+      showNotice('success', 'Message removed from inbox.');
     }
     loadDashboardData();
   };
@@ -289,11 +418,10 @@ export default function AdminDashboard() {
     if (resource) {
       setEditResourceId(resource.id);
       setResourceTitle(resource.title);
-      setResourceDescription(resource.description);
+      setResourceDescription(resource.description || '');
       setResourceType(resource.type || 'Cheat Sheet');
       setResourceCategory(resource.category || 'Android');
       setResourceUrl(resource.url || '');
-      setResourceFormOpen(true);
     } else {
       setEditResourceId(null);
       setResourceTitle('');
@@ -301,8 +429,8 @@ export default function AdminDashboard() {
       setResourceType('Cheat Sheet');
       setResourceCategory('Android');
       setResourceUrl('');
-      setResourceFormOpen(true);
     }
+    setResourceFormOpen(true);
   };
 
   const handleResourceSubmit = async (e) => {
@@ -314,1196 +442,1375 @@ export default function AdminDashboard() {
       description: resourceDescription.trim(),
       type: resourceType,
       category: resourceCategory,
-      url: resourceUrl.trim()
+      url: resourceUrl.trim(),
     };
 
-    let result;
-    if (editResourceId) {
-      result = await updateResource(editResourceId, payload);
-    } else {
-      result = await addResource(payload);
-    }
+    const result = editResourceId
+      ? await updateResource(editResourceId, payload)
+      : await addResource(payload);
 
     if (!result.error) {
       setResourceFormOpen(false);
       setEditResourceId(null);
       setResourceTitle('');
       setResourceDescription('');
-      setResourceType('Cheat Sheet');
-      setResourceCategory('Android');
       setResourceUrl('');
+      showNotice('success', editResourceId ? 'Resource updated.' : 'Resource added live!');
       loadDashboardData();
     } else {
-      alert(editResourceId ? 'Failed to update resource.' : 'Failed to add resource.');
+      showNotice('error', result.error.message || 'Failed to save resource.');
     }
   };
 
   const handleDeleteResource = async (id) => {
     if (!window.confirm('Delete this resource permanently?')) return;
-    setResources(prev => prev.filter(r => r.id !== id));
+    setResources((prev) => prev.filter((r) => r.id !== id));
     const { error } = await deleteResource(id);
     if (error) {
-      alert('Failed to delete resource: ' + error.message);
+      showNotice('error', `Failed to delete resource: ${error.message}`);
+    } else {
+      showNotice('success', 'Resource deleted.');
     }
     loadDashboardData();
   };
 
-  // Badge stylers
-  const getFeatureBadgeStyle = (status) => {
-    switch (status) {
-      case 'Released': return { bg: 'rgba(16, 185, 129, 0.05)', color: '#10b981', border: 'rgba(16, 185, 129, 0.15)' };
-      case 'In Progress': return { bg: 'rgba(59, 130, 246, 0.05)', color: '#3b82f6', border: 'rgba(59, 130, 246, 0.15)' };
-      case 'Planned': return { bg: 'rgba(139, 92, 246, 0.05)', color: 'var(--primary)', border: 'rgba(139, 92, 246, 0.15)' };
-      case 'Rejected': return { bg: 'rgba(239, 68, 68, 0.05)', color: '#ef4444', border: 'rgba(239, 68, 68, 0.15)' };
-      default: return { bg: 'rgba(245, 158, 11, 0.05)', color: '#f59e0b', border: 'rgba(245, 158, 11, 0.15)' }; // Under Review
-    }
-  };
+  // Derived Collections
+  const openBugCount = useMemo(
+    () => bugs.filter((b) => b.status === 'Open' || b.status === 'Investigating').length,
+    [bugs]
+  );
+  const unreadCount = useMemo(() => messages.filter((m) => !m.is_read).length, [messages]);
 
-  const getBugBadgeStyle = (status) => {
-    switch (status) {
-      case 'Closed': return { bg: 'rgba(107, 114, 128, 0.05)', color: '#6b7280', border: 'rgba(107, 114, 128, 0.15)' };
-      case 'Fixed': return { bg: 'rgba(16, 185, 129, 0.05)', color: '#10b981', border: 'rgba(16, 185, 129, 0.15)' };
-      case 'Investigating': return { bg: 'rgba(245, 158, 11, 0.05)', color: '#f59e0b', border: 'rgba(245, 158, 11, 0.15)' };
-      default: return { bg: 'rgba(239, 68, 68, 0.05)', color: '#ef4444', border: 'rgba(239, 68, 68, 0.15)' }; // Open
-    }
-  };
+  const filteredFeatures = useMemo(
+    () => (featureFilter === 'All' ? features : features.filter((f) => f.status === featureFilter)),
+    [features, featureFilter]
+  );
 
-  // --- BLOG PREVIEW MARKDOWN PARSING ENGINE ---
-  const getKeywordsForLang = (lang) => {
-    const common = ['if', 'else', 'for', 'while', 'break', 'continue', 'try', 'catch', 'finally', 'return', 'throw', 'import', 'class'];
-    switch (lang?.toLowerCase()) {
-      case 'kotlin':
-      case 'java':
-        return [...common, 'val', 'var', 'fun', 'new', 'null', 'public', 'private', 'protected', 'static', 'void', 'int', 'float', 'double', 'boolean', 'as', 'by', 'when', 'package', 'interface', 'object', 'constructor', 'init', 'this', 'super', 'enum', 'annotation', 'companion', 'internal', 'expect', 'actual', 'suspend', 'inline', 'reified', 'infix', 'operator', 'tailrec', 'external', 'override', 'open', 'abstract', 'final', 'sealed'];
-      case 'python':
-        return [...common, 'def', 'print', 'from', 'as', 'in', 'is', 'and', 'or', 'not', 'lambda', 'with', 'assert', 'pass', 'global', 'nonlocal', 'yield', 'None', 'True', 'False'];
-      case 'js':
-      case 'javascript':
-      case 'ts':
-      case 'typescript':
-        return [...common, 'const', 'let', 'var', 'function', 'new', 'null', 'undefined', 'export', 'default', 'from', 'async', 'await', 'yield', 'typeof', 'instanceof', 'void', 'delete', 'in', 'of', 'this', 'super', 'extends', 'implements', 'interface', 'package', 'private', 'protected', 'public', 'static'];
-      default:
-        return [...common, 'val', 'var', 'fun', 'def', 'const', 'let', 'function', 'new', 'null'];
-    }
-  };
-
-  const getTypesForLang = (lang) => {
-    switch (lang?.toLowerCase()) {
-      case 'kotlin':
-      case 'java':
-        return ['String', 'Int', 'Float', 'Double', 'Boolean', 'Char', 'Byte', 'Short', 'Long', 'Unit', 'Any', 'Nothing', 'List', 'Map', 'Set', 'Array', 'OrtEnvironment', 'OrtSession', 'FileUtil', 'Interpreter', 'Matrix', 'PdfRenderer', 'Bitmap', 'PrintManager', 'PrintDocumentAdapter', 'PrintAttributes', 'Context', 'Flow', 'FileEntity'];
-      case 'python':
-        return ['str', 'int', 'float', 'bool', 'list', 'dict', 'set', 'tuple', 'object', 'None', 'self', 'AppiumBy', 'WebDriverWait', 'EC'];
-      default:
-        return ['String', 'Int', 'Float', 'Double', 'Boolean', 'List', 'Map', 'Set', 'Array'];
-    }
-  };
-
-  const parseInlineElements = (text) => {
-    if (!text) return '';
-    let escaped = text
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-      
-    escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    escaped = escaped.replace(/\*(.*?)\*/g, '<em>$1</em>');
-    escaped = escaped.replace(/`(.*?)`/g, '<code style="font-family: monospace; background: var(--bg-card-hover); padding: 0.15rem 0.35rem; border-radius: 4px; border: 1px solid var(--border-color); font-size: 0.85em; color: var(--accent-purple);">$1</code>');
-    escaped = escaped.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline; font-weight: 600;">$1</a>');
-    
-    return escaped;
-  };
-
-  const highlightCode = (code, lang) => {
-    if (!code) return '';
-    let escaped = code
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-      
-    const tokens = [];
-    let tokenCounter = 0;
-    
-    const addToken = (text, style) => {
-      const tokenId = `___TOKEN_${tokenCounter++}___`;
-      tokens.push({ id: tokenId, text, style });
-      return tokenId;
-    };
-    
-    escaped = escaped.replace(/("(?:\\"|[^"])*"|'(?:\\'|[^'])*')/g, (match) => {
-      return addToken(match, 'color: #34d399;');
+  const filteredBugs = useMemo(() => {
+    const q = bugSearch.trim().toLowerCase();
+    return bugs.filter((b) => {
+      const matchesStatus = bugFilter === 'All' || b.status === bugFilter;
+      const matchesQuery =
+        !q ||
+        (b.description || '').toLowerCase().includes(q) ||
+        (b.apps?.name || '').toLowerCase().includes(q) ||
+        (b.device || '').toLowerCase().includes(q);
+      return matchesStatus && matchesQuery;
     });
-    
-    escaped = escaped.replace(/(\/\/.*|#.*)/g, (match) => {
-      return addToken(match, 'color: #64748b; font-style: italic;');
-    });
-   
-    escaped = escaped.replace(/\b(\d+(?:\.\d+)?f?)\b/g, (match) => {
-      return addToken(match, 'color: #fb923c;');
-    });
-    
-    const langKeywords = getKeywordsForLang(lang);
-    if (langKeywords.length > 0) {
-      const keywordsRegex = new RegExp(`\\b(${langKeywords.join('|')})\\b`, 'g');
-      escaped = escaped.replace(keywordsRegex, '<span style="color: #c084fc; font-weight: 600;">$1</span>');
+  }, [bugs, bugFilter, bugSearch]);
+
+  const filteredChangelogs = useMemo(
+    () =>
+      changelogAppFilter === 'all'
+        ? changelogs
+        : changelogs.filter((c) => c.app_id === changelogAppFilter),
+    [changelogs, changelogAppFilter]
+  );
+
+  const baselineChangelogs = useMemo(
+    () =>
+      changelogAppFilter === 'all'
+        ? STUDIO_CHANGELOGS
+        : STUDIO_CHANGELOGS.filter((c) => c.app_id === changelogAppFilter),
+    [changelogAppFilter]
+  );
+
+  const analyticsChangelogs = useMemo(() => {
+    const merged = new Map();
+    for (const item of [...changelogs, ...STUDIO_CHANGELOGS]) {
+      const key = `${item.app_id}::${String(item.version || '').trim().toLowerCase()}`;
+      if (!merged.has(key)) merged.set(key, item);
     }
-    
-    const langTypes = getTypesForLang(lang);
-    if (langTypes.length > 0) {
-      const typesRegex = new RegExp(`\\b(${langTypes.join('|')})\\b`, 'g');
-      escaped = escaped.replace(typesRegex, '<span style="color: #60a5fa; font-weight: 500;">$1</span>');
-    }
+    return Array.from(merged.values());
+  }, [changelogs]);
 
-    escaped = escaped.replace(/(@\w+)/g, '<span style="color: #f43f5e;">$1</span>');
-    escaped = escaped.replace(/\b(\w+)(?=\()/g, '<span style="color: #38bdf8;">$1</span>');
-    
-    for (let i = tokens.length - 1; i >= 0; i--) {
-      const token = tokens[i];
-      escaped = escaped.replace(token.id, `<span style="${token.style}">${token.text}</span>`);
-    }
-    
-    return escaped;
-  };
+  const filteredMessages = useMemo(
+    () => (messageFilter === 'Unread' ? messages.filter((m) => !m.is_read) : messages),
+    [messages, messageFilter]
+  );
 
-  const renderBlogPreviewContent = (content) => {
-    if (!content) return null;
-    const lines = content.split('\n');
-    let insideCodeBlock = false;
-    let codeContent = [];
-    let codeLang = 'code';
-
-    return lines.map((line, index) => {
-      if (line.trim().startsWith('```')) {
-        if (insideCodeBlock) {
-          insideCodeBlock = false;
-          const key = `code-${index}`;
-          const codeString = codeContent.join('\n');
-          const currentLang = codeLang;
-          codeContent = [];
-          codeLang = 'code';
-          return (
-            <div key={key} style={{
-              margin: '1.5rem 0',
-              borderRadius: '8px',
-              overflow: 'hidden',
-              border: '1px solid var(--border-color)',
-              boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)'
-            }}>
-              <div style={{
-                backgroundColor: 'var(--bg-card-hover)',
-                padding: '0.6rem 1rem',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                borderBottom: '1px solid var(--border-color)'
-              }}>
-                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ef4444' }}></span>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#eab308' }}></span>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e' }}></span>
-                </div>
-                <span style={{ 
-                  fontSize: '0.7rem', 
-                  color: 'var(--text-muted)', 
-                  fontFamily: 'monospace', 
-                  fontWeight: '700',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
-                }}>{currentLang}</span>
-              </div>
-              
-              <pre style={{
-                margin: 0,
-                background: 'var(--bg-card)',
-                color: 'var(--text-primary)',
-                padding: '1.25rem',
-                overflowX: 'auto',
-                fontFamily: "Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace",
-                fontSize: '0.85rem',
-                lineHeight: '1.6',
-                textAlign: 'left'
-              }}>
-                <code dangerouslySetInnerHTML={{ __html: highlightCode(codeString, currentLang) }} />
-              </pre>
-            </div>
-          );
-        } else {
-          insideCodeBlock = true;
-          const match = line.trim().match(/^```(\w+)/);
-          codeLang = match ? match[1] : 'code';
-          return null;
-        }
-      }
-
-      if (insideCodeBlock) {
-        codeContent.push(line);
-        return null;
-      }
-
-      if (line.trim().startsWith('@[youtube]')) {
-        const match = line.trim().match(/^@\[youtube\]\((.*?)\)/);
-        if (match) {
-          const videoId = match[1];
-          return (
-            <div key={index} style={{ 
-              position: 'relative', 
-              paddingBottom: '56.25%', 
-              height: 0, 
-              overflow: 'hidden', 
-              borderRadius: '16px',
-              border: '1px solid var(--border-color)',
-              boxShadow: 'var(--card-shadow)',
-              margin: '2rem 0'
-            }}>
-              <iframe 
-                src={`https://www.youtube.com/embed/${videoId}`} 
-                title="YouTube video player" 
-                frameBorder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                allowFullScreen
-                style={{ 
-                  position: 'absolute', 
-                  top: 0, 
-                  left: 0, 
-                  width: '100%', 
-                  height: '100%' 
-                }}
-              />
-            </div>
-          );
-        }
-      }
-
-      if (line.trim().startsWith('![')) {
-        const match = line.trim().match(/^!\[(.*?)\]\((.*?)\)/);
-        if (match) {
-          const alt = match[1];
-          const url = match[2];
-          return (
-            <div key={index} style={{ margin: '2rem 0', textAlign: 'center' }}>
-              <img 
-                src={url} 
-                alt={alt} 
-                style={{ 
-                  maxWidth: '100%', 
-                  borderRadius: '16px', 
-                  border: '1px solid var(--border-color)',
-                  boxShadow: 'var(--card-shadow)',
-                  maxHeight: '400px',
-                  objectFit: 'cover'
-                }} 
-              />
-              {alt && <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.5rem', fontStyle: 'italic' }}>{alt}</p>}
-            </div>
-          );
-        }
-      }
-
-      if (line.trim().startsWith('> ')) {
-        const quoteText = line.replace(/^>\s*/, '');
-        return (
-          <blockquote key={index} style={{
-            borderLeft: '4px solid var(--primary)',
-            background: 'var(--bg-card-hover)',
-            padding: '1rem 1.5rem',
-            margin: '1.5rem 0',
-            borderRadius: '0 8px 8px 0',
-            color: 'var(--text-primary)',
-            fontSize: '1.05rem',
-            fontStyle: 'italic',
-            lineHeight: '1.6',
-            textAlign: 'left'
-          }} dangerouslySetInnerHTML={{ __html: parseInlineElements(quoteText) }} />
-        );
-      }
-
-      if (line.startsWith('### ')) {
-        const text = line.replace('### ', '');
-        return <h3 key={index} style={{ fontSize: '1.35rem', fontWeight: '700', marginTop: '1.75rem', marginBottom: '0.75rem', color: 'var(--text-primary)', textAlign: 'left' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-      if (line.startsWith('## ')) {
-        const text = line.replace('## ', '');
-        return <h2 key={index} style={{ fontSize: '1.65rem', fontWeight: '700', marginTop: '2rem', marginBottom: '1rem', color: 'var(--text-primary)', textAlign: 'left' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-      if (line.startsWith('# ')) {
-        const text = line.replace('# ', '');
-        return <h1 key={index} style={{ fontSize: '2.00rem', fontWeight: '800', marginTop: '2.5rem', marginBottom: '1.25rem', color: 'var(--text-primary)', textAlign: 'left' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-
-      if (line.trim().startsWith('- ')) {
-        const text = line.trim().replace('- ', '');
-        return <li key={index} style={{ color: 'var(--text-secondary)', marginLeft: '1.5rem', marginBottom: '0.5rem', lineHeight: '1.7', textAlign: 'left' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-      if (/^\d+\.\s/.test(line.trim())) {
-        const text = line.trim().replace(/^\d+\.\s/, '');
-        return <li key={index} style={{ color: 'var(--text-secondary)', marginLeft: '1.5rem', marginBottom: '0.5rem', lineHeight: '1.7', textAlign: 'left' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-
-      if (line.trim() === '') {
-        return <div key={index} style={{ height: '1rem' }} />;
-      }
-
-      return (
-        <p key={index} style={{
-          fontSize: '1.05rem',
-          lineHeight: '1.8',
-          color: 'var(--text-secondary)',
-          marginBottom: '1.25rem',
-          textAlign: 'left'
-        }} dangerouslySetInnerHTML={{ __html: parseInlineElements(line) }} />
-      );
-    });
-  };
+  const navItems = [
+    { id: 'overview', label: 'Analytics & Ops', icon: BarChart3, count: null },
+    {
+      id: 'bugs',
+      label: 'Bug Triage',
+      icon: Bug,
+      count: bugs.length,
+      alert: openBugCount > 0 ? openBugCount : null,
+    },
+    { id: 'features', label: 'Feature Board', icon: CheckSquare, count: features.length },
+    { id: 'changelogs', label: 'Release Logs', icon: Rocket, count: analyticsChangelogs.length },
+    { id: 'blogs', label: 'Blog & Notes', icon: FileText, count: blogs.length },
+    { id: 'resources', label: 'Resources', icon: BookOpen, count: resources.length },
+    {
+      id: 'messages',
+      label: 'Contact Inbox',
+      icon: Mail,
+      count: messages.length,
+      alert: unreadCount > 0 ? unreadCount : null,
+    },
+  ];
 
   if (loading && !session) {
     return (
-      <div style={{ padding: '120px 0', textAlign: 'center' }}>
-        <div className="loading-spinner"></div>
+      <div className="bg-white py-32 text-center">
+        <div className="loading-spinner" />
       </div>
     );
   }
 
-  // Filter listings
-  const filteredFeatures = featureFilter === 'All' 
-    ? features 
-    : features.filter(f => f.status === featureFilter);
-
-  const filteredBugs = bugFilter === 'All'
-    ? bugs
-    : bugs.filter(b => b.status === bugFilter);
-
   return (
-    <div className="admin-container fade-in" style={{ paddingTop: '120px', paddingBottom: '100px' }}>
-      
-      {/* Title Header Card */}
-      <header className="admin-header-card">
-        <div style={{ textAlign: 'left' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--primary)', fontSize: '0.825rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            <ShieldCheck size={16} /> Solomon Admin Panel
-          </span>
-          <h2 style={{ fontSize: '1.6rem', fontWeight: '800', color: 'var(--text-primary)', marginTop: '0.35rem', letterSpacing: '-0.02em' }}>
-            Management Console
-          </h2>
-        </div>
-        
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-          <button onClick={loadDashboardData} className="btn btn-secondary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '10px 16px', fontSize: '0.85rem' }}>
-            <RefreshCw size={14} className={loading ? 'spin-animation' : ''} /> Reload
-          </button>
-          
-          <button 
-            onClick={handleLogout} 
-            className="btn btn-primary" 
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '0.4rem', 
-              padding: '10px 16px', 
-              fontSize: '0.85rem', 
-              backgroundColor: '#ef4444', 
-              borderColor: '#ef4444',
-              boxShadow: '0 4px 12px rgba(239, 68, 68, 0.15)'
-            }}
+    <div className="min-h-[calc(100vh-80px)] bg-zinc-50/70 py-8 sm:py-10">
+      <div className="mx-auto w-full max-w-[1520px] px-5 sm:px-8 lg:px-12">
+        {/* Toast Notice */}
+        {notice && (
+          <div
+            className={`fixed right-5 bottom-5 z-50 flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl ${
+              notice.type === 'error'
+                ? 'border-red-200 bg-red-50 text-red-700'
+                : 'border-emerald-200 bg-zinc-950 text-white'
+            }`}
           >
-            <LogOut size={14} /> Sign Out
-          </button>
-        </div>
-      </header>
-
-      {/* Main Console Layout */}
-      <div className="admin-layout-grid">
-        
-        {/* Navigation Sidebar */}
-        <aside className="admin-sidebar">
-          <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--border-color)', marginBottom: '0.5rem', textAlign: 'left' }}>
-            <span style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em' }}>Navigation</span>
-          </div>
-
-          <button 
-            onClick={() => setActiveTab('dashboard')}
-            className={`admin-sidebar-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
-          >
-            <LayoutDashboard size={16} />
-            <span>Dashboard</span>
-          </button>
-
-          <button 
-            onClick={() => setActiveTab('blogs')}
-            className={`admin-sidebar-btn ${activeTab === 'blogs' ? 'active' : ''}`}
-          >
-            <FileText size={16} />
-            <span style={{ flex: 1 }}>Manage Blogs</span>
-            <span style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '10px', backgroundColor: 'var(--bg-card-hover)', fontWeight: '700' }}>{blogs.length}</span>
-          </button>
-
-          <button 
-            onClick={() => setActiveTab('features')}
-            className={`admin-sidebar-btn ${activeTab === 'features' ? 'active' : ''}`}
-          >
-            <CheckSquare size={16} />
-            <span style={{ flex: 1 }}>Feature Tickets</span>
-            <span style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '10px', backgroundColor: 'var(--bg-card-hover)', fontWeight: '700' }}>{features.length}</span>
-          </button>
-
-          <button 
-            onClick={() => setActiveTab('bugs')}
-            className={`admin-sidebar-btn ${activeTab === 'bugs' ? 'active' : ''}`}
-          >
-            <Bug size={16} />
-            <span style={{ flex: 1 }}>Bug Reports</span>
-            <span style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '10px', backgroundColor: 'var(--bg-card-hover)', fontWeight: '700' }}>{bugs.length}</span>
-          </button>
-
-          <button 
-            onClick={() => setActiveTab('changelogs')}
-            className={`admin-sidebar-btn ${activeTab === 'changelogs' ? 'active' : ''}`}
-          >
-            <RefreshCw size={16} />
-            <span style={{ flex: 1 }}>Release Logs</span>
-            <span style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '10px', backgroundColor: 'var(--bg-card-hover)', fontWeight: '700' }}>{changelogs.length}</span>
-          </button>
-
-          <button 
-            onClick={() => setActiveTab('resources')}
-            className={`admin-sidebar-btn ${activeTab === 'resources' ? 'active' : ''}`}
-          >
-            <BookOpen size={16} />
-            <span style={{ flex: 1 }}>Manage Resources</span>
-            <span style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '10px', backgroundColor: 'var(--bg-card-hover)', fontWeight: '700' }}>{resources.length}</span>
-          </button>
-
-          <button 
-            onClick={() => setActiveTab('messages')}
-            className={`admin-sidebar-btn ${activeTab === 'messages' ? 'active' : ''}`}
-          >
-            <Mail size={16} />
-            <span style={{ flex: 1 }}>Contact Inbox</span>
-            {messages.filter(m => !m.is_read).length > 0 && (
-              <span style={{ fontSize: '10px', padding: '2px 6px', borderRadius: '10px', backgroundColor: 'var(--accent-purple)', color: '#fff', fontWeight: '800' }}>
-                {messages.filter(m => !m.is_read).length} NEW
-              </span>
+            {notice.type === 'error' ? (
+              <AlertCircle className="h-4 w-4 text-red-600" />
+            ) : (
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
             )}
-          </button>
-        </aside>
+            <span>{notice.text}</span>
+          </div>
+        )}
 
-        {/* Content Pane */}
-        <main style={{ minHeight: '60vh', textAlign: 'left' }}>
-          {loading && !hasLoaded ? (
-            <div style={{ 
-              textAlign: 'center', 
-              padding: '6rem 0',
-              minHeight: '450px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <div className="loading-spinner" style={{ marginBottom: '1rem' }}></div>
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: '600' }}>Fetching console data...</span>
+        {/* Obsidian Studio Command Header */}
+        <header className="mb-7 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 p-6 text-white shadow-lg sm:p-8">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 font-mono text-[10.5px] font-semibold tracking-wider text-emerald-300 uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  LIVE OPS CONSOLE
+                </span>
+                {session?.user?.email && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1 font-mono text-[10.5px] text-zinc-300">
+                    <ShieldCheck className="h-3 w-3 text-zinc-400" />
+                    {session.user.email}
+                  </span>
+                )}
+                {lastSyncedAt && (
+                  <span className="font-mono text-[11px] text-zinc-500">
+                    Synced {lastSyncedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                )}
+              </div>
+
+              <h1 className="mt-3 font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Solomon J &mdash; Studio Control &amp; Telemetry
+              </h1>
             </div>
-          ) : (
-            <>
-              {/* 1. OVERVIEW DASHBOARD */}
-              {activeTab === 'dashboard' && (
-                <div>
-                  {/* Summary Metric Counters */}
-                  <div className="admin-metrics-grid">
-                    <div className="admin-metric-card indigo">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <p>Total Articles</p>
-                        <FileText size={18} style={{ color: 'var(--primary)' }} />
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
+              >
+                <span>Live Site</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={loadDashboardData}
+                disabled={loading}
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-zinc-500"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <span>Reload</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-red-500"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Responsive Rail + Main Content */}
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-start">
+          {/* Navigation Rail */}
+          <aside className="w-full shrink-0 lg:sticky lg:top-24 lg:w-64">
+            <nav className="flex gap-2 overflow-x-auto rounded-3xl border border-zinc-200 bg-white p-2 shadow-xs lg:flex-col lg:p-3">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveTab(item.id)}
+                    className={`flex shrink-0 items-center justify-between gap-2.5 rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all ${
+                      isActive
+                        ? 'bg-zinc-950 text-white shadow-xs'
+                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon
+                        className={`h-4 w-4 ${isActive ? 'text-emerald-400' : 'text-zinc-400'}`}
+                      />
+                      <span>{item.label}</span>
+                    </span>
+
+                    <span className="flex items-center gap-1.5">
+                      {item.alert && (
+                        <span className="rounded-full bg-red-500 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                          {item.alert}
+                        </span>
+                      )}
+                      {item.count !== null && (
+                        <span
+                          className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] font-semibold ${
+                            isActive ? 'bg-zinc-800 text-zinc-200' : 'bg-zinc-100 text-zinc-600'
+                          }`}
+                        >
+                          {item.count}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
+
+          {/* Main Tab Content */}
+          <main className="min-w-0 flex-1">
+            {loading && !hasLoaded ? (
+              <div className="flex min-h-[420px] flex-col items-center justify-center rounded-3xl border border-zinc-200 bg-white">
+                <div className="loading-spinner mb-3" />
+                <span className="font-mono text-xs text-zinc-500">
+                  Syncing Supabase studio telemetry...
+                </span>
+              </div>
+            ) : (
+              <>
+                {/* 1. ANALYTICS & OVERVIEW */}
+                {activeTab === 'overview' && (
+                  <AdminAnalyticsOverview
+                    blogs={blogs}
+                    staticGuides={APP_GUIDES}
+                    apps={apps}
+                    features={features}
+                    bugs={bugs}
+                    changelogs={analyticsChangelogs}
+                    messages={messages}
+                    resources={resources}
+                    toolsCount={TOOLS_CATALOG.length}
+                    onNavigateTab={setActiveTab}
+                    onOpenNewChangelog={() => openChangelogForm()}
+                  />
+                )}
+
+                {/* 2. BUG TRIAGE */}
+                {activeTab === 'bugs' && (
+                  <div className="space-y-5">
+                    <div className="flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+                      <div>
+                        <h2 className="font-heading text-xl font-bold text-zinc-950">Bug Triage</h2>
+                        <p className="mt-0.5 text-xs text-zinc-500">
+                          Review user-reported crashes, inspect logs, and update live ticket status.
+                        </p>
                       </div>
-                      <h4>{blogs.length}</h4>
-                    </div>
 
-                    <div className="admin-metric-card purple">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <p>Active Features</p>
-                        <CheckSquare size={18} style={{ color: 'var(--accent-purple)' }} />
-                      </div>
-                      <h4>{features.filter(f => f.status !== 'Released' && f.status !== 'Rejected').length}</h4>
-                    </div>
-
-                    <div className="admin-metric-card red">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <p>Open Bug Tickets</p>
-                        <Bug size={18} style={{ color: '#ef4444' }} />
-                      </div>
-                      <h4>{bugs.filter(b => b.status === 'Open' || b.status === 'Investigating').length}</h4>
-                    </div>
-
-                    <div className="admin-metric-card emerald">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <p>Unread Messages</p>
-                        <Mail size={18} style={{ color: '#10b981' }} />
-                      </div>
-                      <h4>{messages.filter(m => !m.is_read).length}</h4>
-                    </div>
-                  </div>
-
-                  {/* Info Panel */}
-                  <div style={{
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: '20px',
-                    padding: '2.5rem',
-                    color: 'var(--text-secondary)',
-                    lineHeight: '1.7',
-                    boxShadow: 'var(--card-shadow)'
-                  }}>
-                    <h3 style={{ color: 'var(--text-primary)', fontSize: '1.35rem', fontWeight: '800', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                      <ShieldCheck size={22} style={{ color: 'var(--primary)' }} /> Welcome back, Solomon!
-                    </h3>
-                    <p style={{ marginBottom: '1.25rem' }}>
-                      This is the control center for your developer portfolio and Google Play Store compliance hub. From this gateway, you can compose technical articles, moderate ticket pipelines, track active application bug logs, publish release change logs, and answer user support inquiries.
-                    </p>
-                    <p style={{ margin: 0 }}>
-                      Select a department from the left navigation panel to moderate database entries.
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {/* 2. BLOG MANAGER */}
-              {activeTab === 'blogs' && (
-                <div>
-                  {blogFormOpen ? (
-                    <form onSubmit={handleBlogSubmit} className="admin-list-card fade-in" style={{ padding: '2.5rem' }}>
-                      <h3 style={{ fontSize: '1.35rem', fontWeight: '800', marginBottom: '1.75rem', color: 'var(--text-primary)' }}>
-                        {editBlogId ? 'Edit Article' : 'Compose New Article'}
-                      </h3>
-                      
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '1.25rem' }}>
-                        <div className="admin-input-group">
-                          <label>Title</label>
-                          <input 
-                            type="text" required value={blogTitle} onChange={(e) => setBlogTitle(e.target.value)}
-                            placeholder="Article Title"
-                            className="admin-input"
-                          />
-                        </div>
-
-                        <div className="admin-input-group">
-                          <label>Category</label>
-                          <CustomDropdown
-                            options={['Android', 'AI', 'Automation', 'General']}
-                            value={blogCategory}
-                            onChange={setBlogCategory}
-                          />
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '1.25rem' }}>
-                        <div className="admin-input-group">
-                          <label>Read Time (Minutes)</label>
-                          <input 
-                            type="number" required value={blogReadTime} onChange={(e) => setBlogReadTime(e.target.value)}
-                            className="admin-input"
-                          />
-                        </div>
-
-                        <div style={{ display: 'flex', alignItems: 'center', marginTop: '1.5rem' }}>
-                          <label style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', cursor: 'pointer', fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: '700' }}>
-                            <input 
-                              type="checkbox" checked={blogPublished} onChange={(e) => setBlogPublished(e.target.checked)}
-                              style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: 'var(--primary)' }}
-                            />
-                            Publish Article (Make Visible Publicly)
-                          </label>
-                        </div>
-                      </div>
-
-                      <div className="admin-input-group" style={{ marginBottom: '1.75rem' }}>
-                        <label>Content (Markdown Parser Supported)</label>
-                        <textarea 
-                          rows={14} required value={blogContent} onChange={(e) => setBlogContent(e.target.value)}
-                          placeholder="Paste markdown content here..."
-                          className="admin-textarea"
+                      <div className="relative w-full sm:w-64">
+                        <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+                        <input
+                          type="text"
+                          value={bugSearch}
+                          onChange={(e) => setBugSearch(e.target.value)}
+                          placeholder="Search bug, app, device..."
+                          className="w-full rounded-xl border border-zinc-200 bg-zinc-50 py-2 pr-3 pl-9 text-xs text-zinc-950 outline-none focus:border-zinc-950 focus:bg-white"
                         />
                       </div>
-
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
-                        <button type="button" onClick={() => setBlogFormOpen(false)} className="btn btn-secondary">Cancel</button>
-                        <button type="submit" className="btn btn-primary" style={{ boxShadow: '0 4px 12px rgba(79, 70, 229, 0.2)' }}>Save Changes</button>
-                      </div>
-                    </form>
-                  ) : (
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>Blog Articles</h3>
-                        <button onClick={() => openBlogForm()} className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                          <Plus size={16} /> Compose Article
-                        </button>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                        {blogs.map(b => (
-                          <div key={b.id} className="admin-list-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-                            <div>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                                <h4 style={{ fontWeight: '800', color: 'var(--text-primary)', fontSize: '1.05rem', margin: 0 }}>{b.title}</h4>
-                                <span style={{
-                                  fontSize: '10px',
-                                  textTransform: 'uppercase',
-                                  letterSpacing: '0.05em',
-                                  fontWeight: '800',
-                                  padding: '2px 8px',
-                                  borderRadius: '12px',
-                                  backgroundColor: b.published ? 'rgba(16,185,129,0.06)' : 'var(--bg-card-hover)',
-                                  color: b.published ? '#10b981' : 'var(--text-secondary)',
-                                  border: '1px solid',
-                                  borderColor: b.published ? 'rgba(16,185,129,0.18)' : 'var(--border-color)'
-                                }}>
-                                  {b.published ? 'Published' : 'Draft'}
-                                </span>
-                              </div>
-                              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.4rem', marginBottom: 0 }}>
-                                Category: <strong>{b.category}</strong> | Views: {b.views || 0} | Likes: {b.likes || 0}
-                              </p>
-                            </div>
-
-                            <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                              <button 
-                                onClick={() => setPreviewBlog(b)} 
-                                className="btn btn-secondary" 
-                                style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
-                              >
-                                <Eye size={12} /> Preview
-                              </button>
-                              <button onClick={() => openBlogForm(b)} className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                <Edit2 size={12} /> Edit
-                              </button>
-                              <button onClick={() => handleDeleteBlog(b.id)} className="btn btn-primary" style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.3rem', backgroundColor: '#ef4444', borderColor: '#ef4444' }}>
-                                <Trash2 size={12} /> Delete
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
                     </div>
-                  )}
-                </div>
-              )}
 
-              {/* 3. FEATURE TICKETS */}
-              {activeTab === 'features' && (
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '12px' }}>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>User Feature Suggestions</h3>
-                    
-                    {/* Horizontal Kanban Filter Bar */}
-                    <div className="admin-filter-bar">
-                      {['All', 'Under Review', 'Planned', 'In Progress', 'Released', 'Rejected'].map(status => (
-                        <button
-                          key={status}
-                          onClick={() => setFeatureFilter(status)}
-                          className={`admin-filter-pill ${featureFilter === status ? 'active' : ''}`}
-                        >
-                          {status}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                    {filteredFeatures.length === 0 ? (
-                      <p style={{ color: 'var(--text-secondary)', textAlign: 'center', fontStyle: 'italic', padding: '3rem 0' }}>No tickets match this filter status.</p>
-                    ) : (
-                      filteredFeatures.map(f => {
-                        const badgeStyle = getFeatureBadgeStyle(f.status);
+                    <div className="flex flex-wrap gap-2">
+                      {BUG_STATUSES.map((status) => {
+                        const count =
+                          status === 'All'
+                            ? bugs.length
+                            : bugs.filter((b) => b.status === status).length;
                         return (
-                          <div key={f.id} className="admin-list-card">
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                                <span className="badge badge-accent" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', fontSize: '10px' }}>
-                                  {f.apps?.name || 'General'}
-                                </span>
-                                
-                                <span style={{
-                                  fontSize: '10px',
-                                  fontWeight: '800',
-                                  textTransform: 'uppercase',
-                                  letterSpacing: '0.05em',
-                                  padding: '3px 10px',
-                                  borderRadius: '20px',
-                                  backgroundColor: badgeStyle.bg,
-                                  color: badgeStyle.color,
-                                  border: '1px solid',
-                                  borderColor: badgeStyle.border
-                                }}>
-                                  {f.status}
-                                </span>
-                              </div>
-                              
-                              {/* Manage Status */}
-                              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: '700' }}>Update Status:</span>
-                                <CustomDropdown
-                                  options={['Under Review', 'Planned', 'In Progress', 'Released', 'Rejected']}
-                                  value={f.status}
-                                  onChange={(val) => handleFeatureStatus(f.id, val)}
-                                  style={{ width: '150px' }}
-                                />
-                                
-                                <button onClick={() => handleDeleteFeature(f.id)} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '0.4rem', marginLeft: '4px' }}>
-                                  <Trash2 size={16} />
-                                </button>
-                              </div>
-                            </div>
-
-                            <h4 style={{ fontWeight: '800', color: 'var(--text-primary)', fontSize: '1.1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                              {f.title} 
-                              <span style={{ fontSize: '0.8rem', fontWeight: '700', padding: '2px 8px', borderRadius: '10px', backgroundColor: 'var(--bg-card-hover)', color: 'var(--primary)' }}>
-                                {f.votes || 0} Votes
-                              </span>
-                            </h4>
-                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', lineHeight: '1.6', margin: 0 }}>{f.description}</p>
-                          </div>
+                          <button
+                            key={status}
+                            type="button"
+                            onClick={() => setBugFilter(status)}
+                            className={`rounded-full border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                              bugFilter === status
+                                ? 'border-zinc-950 bg-zinc-950 text-white'
+                                : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-950'
+                            }`}
+                          >
+                            {status} ({count})
+                          </button>
                         );
-                      })
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* 4. BUG REPORTS */}
-              {activeTab === 'bugs' && (
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '12px' }}>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>Bug Tickets</h3>
-                    
-                    {/* Bug status filter */}
-                    <div className="admin-filter-bar">
-                      {['All', 'Open', 'Investigating', 'Fixed', 'Closed'].map(status => (
-                        <button
-                          key={status}
-                          onClick={() => setBugFilter(status)}
-                          className={`admin-filter-pill ${bugFilter === status ? 'active' : ''}`}
-                        >
-                          {status}
-                        </button>
-                      ))}
+                      })}
                     </div>
-                  </div>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+
                     {filteredBugs.length === 0 ? (
-                      <p style={{ color: 'var(--text-secondary)', textAlign: 'center', fontStyle: 'italic', padding: '3rem 0' }}>No bugs match this status.</p>
+                      <div className="rounded-3xl border border-zinc-200 bg-white py-14 text-center text-sm text-zinc-500">
+                        No bug reports match the selected filter.
+                      </div>
                     ) : (
-                      filteredBugs.map(b => {
-                        const badgeStyle = getBugBadgeStyle(b.status);
-                        return (
-                          <div key={b.id} className="admin-list-card">
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                              <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-                                <span className="badge badge-accent" style={{ backgroundColor: 'rgba(239, 68, 68, 0.05)', borderColor: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', textTransform: 'uppercase', letterSpacing: '0.04em', fontSize: '10px' }}>
-                                  {b.apps?.name || 'General'}
+                      <div className="space-y-4">
+                        {filteredBugs.map((b) => (
+                          <div
+                            key={b.id}
+                            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs"
+                          >
+                            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 font-mono text-[11px] font-semibold text-zinc-800">
+                                  {b.apps?.name || b.app_id || 'General'}
                                 </span>
-                                
-                                <span style={{
-                                  fontSize: '10px',
-                                  fontWeight: '800',
-                                  textTransform: 'uppercase',
-                                  letterSpacing: '0.05em',
-                                  padding: '3px 10px',
-                                  borderRadius: '20px',
-                                  backgroundColor: badgeStyle.bg,
-                                  color: badgeStyle.color,
-                                  border: '1px solid',
-                                  borderColor: badgeStyle.border
-                                }}>
+                                <span
+                                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase ${
+                                    BUG_BADGE[b.status] || BUG_BADGE.Open
+                                  }`}
+                                >
                                   {b.status}
                                 </span>
-
-                                <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                                  Ver: <strong>{b.app_version}</strong> | Dev: <strong>{b.device}</strong> | OS: <strong>{b.android_version}</strong>
+                                <span className="font-mono text-[11px] text-zinc-500">
+                                  v{b.app_version || '—'} &middot; {b.device || 'Unknown Device'}{' '}
+                                  &middot; Android {b.android_version || '—'}
                                 </span>
                               </div>
 
-                              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: '700' }}>Update Status:</span>
-                                <CustomDropdown
-                                  options={['Open', 'Investigating', 'Fixed', 'Closed']}
-                                  value={b.status}
-                                  onChange={(val) => handleBugStatus(b.id, val)}
-                                  style={{ width: '140px' }}
-                                />
-
-                                <button onClick={() => handleDeleteBug(b.id)} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '0.4rem', marginLeft: '4px' }}>
-                                  <Trash2 size={16} />
+                              <div className="flex items-center gap-2">
+                                <div className="w-40">
+                                  <CustomDropdown
+                                    options={BUG_STATUSES.slice(1)}
+                                    value={b.status}
+                                    onChange={(val) => handleBugStatus(b.id, val)}
+                                  />
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteBug(b.id)}
+                                  aria-label="Delete bug report"
+                                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 text-red-600 transition-colors hover:border-red-200 hover:bg-red-50"
+                                >
+                                  <Trash2 className="h-4 w-4" />
                                 </button>
                               </div>
                             </div>
 
-                            <p style={{ color: 'var(--text-primary)', fontSize: '0.95rem', lineHeight: '1.6', whiteSpace: 'pre-wrap', marginBottom: '1rem' }}>
+                            <p className="text-sm leading-relaxed whitespace-pre-wrap text-zinc-800">
                               {b.description}
                             </p>
 
                             {b.logs && (
-                              <div style={{ marginTop: '0.5rem' }}>
-                                <div style={{ fontSize: '11px', fontWeight: '800', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>System Stack Trace / Logs</div>
-                                <pre style={{
-                                  background: 'rgba(0,0,0,0.03)',
-                                  border: '1px solid var(--border-color)',
-                                  borderRadius: '10px',
-                                  padding: '1.25rem',
-                                  fontFamily: 'monospace',
-                                  fontSize: '0.775rem',
-                                  color: 'var(--text-primary)',
-                                  overflowX: 'auto',
-                                  margin: 0
-                                }}>
+                              <div className="mt-4 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
+                                <div className="border-b border-zinc-800 px-4 py-2 font-mono text-[10.5px] font-semibold text-zinc-400 uppercase">
+                                  Stack Trace / System Logs
+                                </div>
+                                <pre className="max-h-56 overflow-auto p-4 font-mono text-xs leading-relaxed text-emerald-300">
                                   {b.logs}
                                 </pre>
                               </div>
                             )}
                           </div>
-                        );
-                      })
+                        ))}
+                      </div>
                     )}
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* 5. RELEASE CHANGELOGS */}
-              {activeTab === 'changelogs' && (
-                <div>
-                  {changelogFormOpen ? (
-                    <form onSubmit={handleChangelogSubmit} className="admin-list-card fade-in" style={{ padding: '2.5rem' }}>
-                      <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1.5rem', color: 'var(--text-primary)' }}>
-                        {editChangelogId ? 'Edit Version Release Note' : 'Publish Version Release Note'}
-                      </h3>
-                      
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '1.25rem' }}>
-                        <div className="admin-input-group">
-                          <label>Target App</label>
-                          <CustomDropdown
-                            options={apps.map(app => ({ value: app.id, label: app.name }))}
-                            value={changeApp}
-                            onChange={setChangeApp}
-                          />
-                        </div>
+                {/* 3. FEATURE BOARD */}
+                {activeTab === 'features' && (
+                  <div className="space-y-5">
+                    <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs">
+                      <h2 className="font-heading text-xl font-bold text-zinc-950">
+                        Feature Suggestions &amp; Roadmap
+                      </h2>
+                      <p className="mt-0.5 text-xs text-zinc-500">
+                        Promote community ideas onto your public Roadmap or mark shipped updates as Released.
+                      </p>
+                    </div>
 
-                        <div className="admin-input-group">
-                          <label>Version String</label>
-                          <input 
-                            type="text" required placeholder="e.g. 2.1.2" value={changeVersion} onChange={(e) => setChangeVersion(e.target.value)}
-                            className="admin-input"
-                          />
-                        </div>
+                    <div className="flex flex-wrap gap-2">
+                      {FEATURE_STATUSES.map((status) => {
+                        const count =
+                          status === 'All'
+                            ? features.length
+                            : features.filter((f) => f.status === status).length;
+                        return (
+                          <button
+                            key={status}
+                            type="button"
+                            onClick={() => setFeatureFilter(status)}
+                            className={`rounded-full border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                              featureFilter === status
+                                ? 'border-zinc-950 bg-zinc-950 text-white'
+                                : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-950'
+                            }`}
+                          >
+                            {status} ({count})
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {filteredFeatures.length === 0 ? (
+                      <div className="rounded-3xl border border-zinc-200 bg-white py-14 text-center text-sm text-zinc-500">
+                        No feature requests match this status.
                       </div>
+                    ) : (
+                      <div className="space-y-4">
+                        {filteredFeatures.map((f) => (
+                          <div
+                            key={f.id}
+                            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs"
+                          >
+                            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 font-mono text-[11px] font-semibold text-zinc-800">
+                                  {f.apps?.name || 'General'}
+                                </span>
+                                <span
+                                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase ${
+                                    FEATURE_BADGE[f.status] || FEATURE_BADGE['Under Review']
+                                  }`}
+                                >
+                                  {f.status}
+                                </span>
+                                <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-zinc-950">
+                                  {f.votes || 0} votes
+                                </span>
+                              </div>
 
-                      <div className="admin-input-group">
-                        <label>Features Added (Comma separated list)</label>
-                        <textarea 
-                          rows={2} value={changeAdded} onChange={(e) => setChangeAdded(e.target.value)}
-                          placeholder="e.g. Added Cloud Sync Integration, Added Zoom controls"
-                          className="admin-input"
-                          style={{ resize: 'vertical', fontFamily: 'inherit' }}
-                        />
-                      </div>
-
-                      <div className="admin-input-group">
-                        <label>Improvements (Comma separated list)</label>
-                        <textarea 
-                          rows={2} value={changeImproved} onChange={(e) => setChangeImproved(e.target.value)}
-                          placeholder="e.g. Faster parsing engines, Reduced app memory layout"
-                          className="admin-input"
-                          style={{ resize: 'vertical', fontFamily: 'inherit' }}
-                        />
-                      </div>
-
-                      <div className="admin-input-group" style={{ marginBottom: '2rem' }}>
-                        <label>Bug Fixes (Comma separated list)</label>
-                        <textarea 
-                          rows={2} value={changeFixed} onChange={(e) => setChangeFixed(e.target.value)}
-                          placeholder="e.g. Fixed crash when loading HTML cells, Fixed OCR leak"
-                          className="admin-input"
-                          style={{ resize: 'vertical', fontFamily: 'inherit' }}
-                        />
-                      </div>
-
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
-                        <button type="button" onClick={() => { setChangelogFormOpen(false); setEditChangelogId(null); }} className="btn btn-secondary">Cancel</button>
-                        <button type="submit" className="btn btn-primary" style={{ boxShadow: '0 4px 12px rgba(79, 70, 229, 0.2)' }}>
-                          {editChangelogId ? 'Save Changes' : 'Publish Release Log'}
-                        </button>
-                      </div>
-                    </form>
-                  ) : (
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>Version Releases</h3>
-                        <button onClick={() => openChangelogForm()} className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                          <Plus size={16} /> Publish Release Log
-                        </button>
-                      </div>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                        {changelogs.map(log => (
-                          <div key={log.id} className="admin-list-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-                            <div>
-                              <h4 style={{ fontWeight: '800', color: 'var(--text-primary)', fontSize: '1.05rem', margin: 0 }}>
-                                {log.apps?.name} <span style={{ color: 'var(--primary)' }}>v{log.version}</span>
-                              </h4>
-                              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.4rem', marginBottom: 0 }}>
-                                Released on: {new Date(log.release_date).toLocaleDateString()}
-                              </p>
+                              <div className="flex items-center gap-2">
+                                <div className="w-44">
+                                  <CustomDropdown
+                                    options={FEATURE_STATUSES.slice(1)}
+                                    value={f.status}
+                                    onChange={(val) => handleFeatureStatus(f.id, val)}
+                                  />
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteFeature(f.id)}
+                                  aria-label="Delete feature request"
+                                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 text-red-600 transition-colors hover:border-red-200 hover:bg-red-50"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </button>
+                              </div>
                             </div>
 
-                            <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                              <button onClick={() => openChangelogForm(log)} className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                <Edit2 size={12} /> Edit
-                              </button>
-                              <button onClick={() => handleDeleteChangelog(log.id)} className="btn btn-primary" style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.3rem', backgroundColor: '#ef4444', borderColor: '#ef4444' }}>
-                                <Trash2 size={12} /> Delete
-                              </button>
-                            </div>
+                            <h3 className="font-heading text-lg font-bold text-zinc-950">
+                              {f.title}
+                            </h3>
+                            <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
+                              {f.description}
+                            </p>
                           </div>
                         ))}
                       </div>
-                    </div>
-                  )}
-                </div>
-              )}
+                    )}
+                  </div>
+                )}
 
-              {/* 5.5. MANAGE RESOURCES */}
-              {activeTab === 'resources' && (
-                <div>
-                  {resourceFormOpen ? (
-                    <form onSubmit={handleResourceSubmit} className="admin-list-card fade-in" style={{ padding: '2.5rem' }}>
-                      <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1.5rem', color: 'var(--text-primary)' }}>
-                        {editResourceId ? 'Edit Resource' : 'Add New Resource'}
-                      </h3>
-                      
-                      <div className="admin-input-group" style={{ marginBottom: '1.25rem' }}>
-                        <label>Resource Title</label>
-                        <input 
-                          type="text" required placeholder="e.g. Kotlin Coroutines Cheat Sheet" value={resourceTitle} onChange={(e) => setResourceTitle(e.target.value)}
-                          className="admin-input"
-                        />
-                      </div>
+                {/* 4. RELEASE CHANGELOGS */}
+                {activeTab === 'changelogs' && (
+                  <div className="space-y-5">
+                    {changelogFormOpen ? (
+                      <form
+                        onSubmit={handleChangelogSubmit}
+                        className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-8"
+                      >
+                        <div className="mb-6 flex items-center justify-between">
+                          <h2 className="font-heading text-xl font-bold text-zinc-950">
+                            {editChangelogId ? 'Edit Release Note' : 'Publish Release Note'}
+                          </h2>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setChangelogFormOpen(false);
+                              setEditChangelogId(null);
+                            }}
+                            className="rounded-full p-2 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-800"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
 
-                      <div className="admin-input-group" style={{ marginBottom: '1.25rem' }}>
-                        <label>Resource Description</label>
-                        <textarea 
-                          rows={3} required placeholder="Provide a detailed description of what the resource contains..." value={resourceDescription} onChange={(e) => setResourceDescription(e.target.value)}
-                          className="admin-input"
-                          style={{ resize: 'vertical', fontFamily: 'inherit' }}
-                        />
-                      </div>
+                        <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Target App
+                            </label>
+                            <CustomDropdown
+                              options={apps.map((app) => ({ value: app.id, label: app.name }))}
+                              value={changeApp}
+                              onChange={setChangeApp}
+                            />
+                          </div>
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Version String
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              placeholder="e.g. 3.0.1"
+                              value={changeVersion}
+                              onChange={(e) => setChangeVersion(e.target.value)}
+                              className={inputCls}
+                            />
+                          </div>
+                        </div>
 
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '1.25rem' }}>
-                        <div className="admin-input-group">
-                          <label>Resource Type</label>
-                          <CustomDropdown
-                            options={[
-                              { value: 'Cheat Sheet', label: 'Cheat Sheet' },
-                              { value: 'Repository', label: 'Repository' },
-                              { value: 'Template', label: 'Template' },
-                              { value: 'PDF', label: 'PDF' }
-                            ]}
-                            value={resourceType}
-                            onChange={setResourceType}
+                        <div className="space-y-4">
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Features Added (comma or newline separated)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={changeAdded}
+                              onChange={(e) => setChangeAdded(e.target.value)}
+                              placeholder="Offline Chart Export, Google Drive Picker"
+                              className={inputCls}
+                            />
+                          </div>
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Improvements (comma or newline separated)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={changeImproved}
+                              onChange={(e) => setChangeImproved(e.target.value)}
+                              placeholder="Faster notebook parser, Smaller APK footprint"
+                              className={inputCls}
+                            />
+                          </div>
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Bug Fixes (comma or newline separated)
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={changeFixed}
+                              onChange={(e) => setChangeFixed(e.target.value)}
+                              placeholder="Fixed dark mode contrast in tables"
+                              className={inputCls}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="mt-6 flex justify-end gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setChangelogFormOpen(false);
+                              setEditChangelogId(null);
+                            }}
+                            className="rounded-full border border-zinc-200 px-5 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            className="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+                          >
+                            {editChangelogId ? 'Save Changes' : 'Publish Release Log'}
+                          </button>
+                        </div>
+                      </form>
+                    ) : (
+                      <>
+                        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+                          <div>
+                            <h2 className="font-heading text-xl font-bold text-zinc-950">
+                              Release Changelogs ({filteredChangelogs.length})
+                            </h2>
+                            <p className="mt-0.5 text-xs text-zinc-500">
+                              Appears immediately on /changelogs and individual /apps/:id pages.
+                            </p>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-3">
+                            <div className="w-52">
+                              <CustomDropdown
+                                options={[
+                                  { value: 'all', label: 'All Apps' },
+                                  ...apps.map((a) => ({ value: a.id, label: a.name })),
+                                ]}
+                                value={changelogAppFilter}
+                                onChange={setChangelogAppFilter}
+                              />
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => openChangelogForm()}
+                              className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+                            >
+                              <Plus className="h-3.5 w-3.5" />
+                              <span>Publish Release</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3.5">
+                          {filteredChangelogs.length === 0 ? (
+                            <div className="rounded-3xl border border-dashed border-zinc-200 bg-zinc-50/70 p-6 text-center text-xs text-zinc-500">
+                              No post-baseline Supabase release entries yet — click{' '}
+                              <strong className="font-semibold text-zinc-800">Publish Release</strong> above to add one live, or review the bundled baseline releases below.
+                            </div>
+                          ) : (
+                            filteredChangelogs.map((log) => {
+                              const media = getAppMedia({ id: log.app_id });
+                              return (
+                                <div
+                                  key={log.id}
+                                  className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-xs"
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <div className="flex items-center gap-3">
+                                      <img
+                                        src={media.icon}
+                                        alt={log.apps?.name || log.app_id}
+                                        className="h-9 w-9 rounded-xl border border-zinc-200 object-cover"
+                                      />
+                                      <div>
+                                        <div className="flex items-center gap-2">
+                                          <h3 className="font-heading text-base font-bold text-zinc-950">
+                                            {log.apps?.name || log.app_id}
+                                          </h3>
+                                          <span className="rounded-full bg-zinc-950 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
+                                            v{log.version}
+                                          </span>
+                                          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 uppercase">
+                                            Supabase Live
+                                          </span>
+                                        </div>
+                                        <p className="mt-0.5 font-mono text-[11px] text-zinc-500">
+                                          Released {formatShortDate(log.release_date)}
+                                        </p>
+                                      </div>
+                                    </div>
+
+                                    <div className="flex items-center gap-2">
+                                      <button
+                                        type="button"
+                                        onClick={() => openChangelogForm(log)}
+                                        className="inline-flex items-center gap-1 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-400 hover:text-zinc-950"
+                                      >
+                                        <Edit2 className="h-3 w-3" />
+                                        <span>Edit</span>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleDeleteChangelog(log.id)}
+                                        className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                                      >
+                                        <Trash2 className="h-3 w-3" />
+                                        <span>Delete</span>
+                                      </button>
+                                    </div>
+                                  </div>
+
+                                  {(log.added?.length > 0 ||
+                                    log.improved?.length > 0 ||
+                                    log.fixed?.length > 0) && (
+                                    <div className="mt-3 flex flex-wrap gap-1.5 border-t border-zinc-100 pt-3">
+                                      {(log.added || []).map((t, i) => (
+                                        <span
+                                          key={`add-${i}`}
+                                          className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800"
+                                        >
+                                          + {t}
+                                        </span>
+                                      ))}
+                                      {(log.improved || []).map((t, i) => (
+                                        <span
+                                          key={`imp-${i}`}
+                                          className="rounded-lg border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-800"
+                                        >
+                                          &uarr; {t}
+                                        </span>
+                                      ))}
+                                      {(log.fixed || []).map((t, i) => (
+                                        <span
+                                          key={`fix-${i}`}
+                                          className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800"
+                                        >
+                                          Fix: {t}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })
+                          )}
+                        </div>
+
+                        {/* Bundled Verified Studio Baseline Releases */}
+                        <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs">
+                          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3">
+                            <div>
+                              <h3 className="font-heading text-base font-bold text-zinc-950">
+                                Verified Repo &amp; Play Store Baseline ({baselineChangelogs.length})
+                              </h3>
+                              <p className="text-xs text-zinc-500">
+                                Synced from <code className="font-mono text-zinc-700">studioChangelogs.js</code> (legacy 2026-07-13 placeholder rows are automatically excluded on public pages).
+                              </p>
+                            </div>
+                          </div>
+                          <div className="space-y-3">
+                            {baselineChangelogs.map((log) => {
+                              const media = getAppMedia({ id: log.app_id });
+                              return (
+                                <div
+                                  key={log.id}
+                                  className="rounded-2xl border border-zinc-200 bg-zinc-50/60 p-4"
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2.5">
+                                      <img
+                                        src={media.icon}
+                                        alt={log.apps?.name || log.app_id}
+                                        className="h-8 w-8 rounded-xl border border-zinc-200 bg-white object-cover"
+                                      />
+                                      <div>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                          <span className="font-heading text-sm font-bold text-zinc-950">
+                                            {log.apps?.name || log.app_id}
+                                          </span>
+                                          <span className="rounded-full bg-zinc-950 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-300">
+                                            v{log.version}
+                                          </span>
+                                          {log.buildCode && (
+                                            <span className="rounded-full border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[10px] text-zinc-500">
+                                              Code {log.buildCode}
+                                            </span>
+                                          )}
+                                        </div>
+                                        <p className="font-mono text-[10.5px] text-zinc-500">
+                                          Released {formatShortDate(log.release_date)}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+
+                {/* 5. BLOG & DEV NOTES */}
+                {activeTab === 'blogs' && (
+                  <div className="space-y-5">
+                    {blogFormOpen ? (
+                      <form
+                        onSubmit={handleBlogSubmit}
+                        className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-8"
+                      >
+                        <div className="mb-6 flex items-center justify-between">
+                          <div>
+                            <h2 className="font-heading text-xl font-bold text-zinc-950">
+                              {editBlogId ? 'Edit Dev Note / Article' : 'Compose New Article'}
+                            </h2>
+                            {blogTitle.trim() && (
+                              <p className="mt-1 font-mono text-[11px] text-zinc-500">
+                                Public URL: /blog/{slugifyBlogTitle(blogTitle)}
+                              </p>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setBlogFormOpen(false)}
+                            className="rounded-full p-2 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-800"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+
+                        <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Article Title
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={blogTitle}
+                              onChange={(e) => setBlogTitle(e.target.value)}
+                              placeholder="e.g. Profiling LazyColumn Recomposition in Compose"
+                              className={inputCls}
+                            />
+                          </div>
+
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Category
+                            </label>
+                            <CustomDropdown
+                              options={[
+                                'Android',
+                                'AI',
+                                'Automation',
+                                'General',
+                                'App Guide',
+                                'Trending',
+                              ]}
+                              value={blogCategory}
+                              onChange={setBlogCategory}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Read Time (Minutes)
+                            </label>
+                            <input
+                              type="number"
+                              required
+                              min={1}
+                              value={blogReadTime}
+                              onChange={(e) => setBlogReadTime(e.target.value)}
+                              className={inputCls}
+                            />
+                          </div>
+
+                          <div className="flex items-end pb-2">
+                            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-zinc-950">
+                              <input
+                                type="checkbox"
+                                checked={blogPublished}
+                                onChange={(e) => setBlogPublished(e.target.checked)}
+                                className="h-4 w-4 rounded border-zinc-300 accent-zinc-950"
+                              />
+                              <span>Published Publicly</span>
+                            </label>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                            Markdown Content (headings, tables, code blocks, images supported)
+                          </label>
+                          <textarea
+                            rows={14}
+                            required
+                            value={blogContent}
+                            onChange={(e) => setBlogContent(e.target.value)}
+                            placeholder="Write article Markdown here..."
+                            className={`${inputCls} font-mono text-xs leading-relaxed`}
                           />
                         </div>
 
-                        <div className="admin-input-group">
-                          <label>Category</label>
-                          <CustomDropdown
-                            options={[
-                              { value: 'Android', label: 'Android' },
-                              { value: 'Automation', label: 'Automation' },
-                              { value: 'AI', label: 'AI' },
-                              { value: 'Other', label: 'Other' }
-                            ]}
-                            value={resourceCategory}
-                            onChange={setResourceCategory}
-                          />
+                        <div className="mt-6 flex justify-end gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => setBlogFormOpen(false)}
+                            className="rounded-full border border-zinc-200 px-5 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            className="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+                          >
+                            Save Article
+                          </button>
                         </div>
-                      </div>
+                      </form>
+                    ) : (
+                      <>
+                        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+                          <div>
+                            <h2 className="font-heading text-xl font-bold text-zinc-950">
+                              Supabase Blog Articles ({blogs.length})
+                            </h2>
+                            <p className="mt-0.5 text-xs text-zinc-500">
+                              Live editable posts in Supabase + {APP_GUIDES.length} static guides synced via Git.
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openBlogForm()}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            <span>Compose Article</span>
+                          </button>
+                        </div>
 
-                      <div className="admin-input-group" style={{ marginBottom: '2rem' }}>
-                        <label>URL Link</label>
-                        <input 
-                          type="url" required placeholder="e.g. https://github.com/..." value={resourceUrl} onChange={(e) => setResourceUrl(e.target.value)}
-                          className="admin-input"
-                        />
-                      </div>
+                        <div className="space-y-3.5">
+                          {blogs.map((b) => {
+                            const slug = getBlogSlug(b);
+                            return (
+                              <div
+                                key={b.id}
+                                className="flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center"
+                              >
+                                <div className="min-w-0">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <h3 className="font-heading text-base font-bold text-zinc-950">
+                                      {b.title}
+                                    </h3>
+                                    <span
+                                      className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                                        b.published
+                                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                                          : 'border-zinc-200 bg-zinc-100 text-zinc-600'
+                                      }`}
+                                    >
+                                      {b.published ? 'Published' : 'Draft'}
+                                    </span>
+                                  </div>
+                                  <p className="mt-1 truncate font-mono text-[11px] text-zinc-500">
+                                    {b.category} &middot; /blog/{slug} &middot; {b.likes || 0} likes
+                                  </p>
+                                </div>
 
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
-                        <button type="button" onClick={() => { setResourceFormOpen(false); setEditResourceId(null); }} className="btn btn-secondary">Cancel</button>
-                        <button type="submit" className="btn btn-primary" style={{ boxShadow: '0 4px 12px rgba(79, 70, 229, 0.2)' }}>
-                          {editResourceId ? 'Save Changes' : 'Add Resource'}
-                        </button>
-                      </div>
-                    </form>
-                  ) : (
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)' }}>Shared Developer Resources</h3>
-                        <button onClick={() => openResourceForm()} className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                          <Plus size={16} /> Add Resource
-                        </button>
-                      </div>
+                                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                                  {b.published && (
+                                    <Link
+                                      to={`/blog/${slug}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-blue-600 hover:border-blue-300"
+                                    >
+                                      <span>Open</span>
+                                      <ArrowUpRight className="h-3 w-3" />
+                                    </Link>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => setPreviewBlog(b)}
+                                    className="inline-flex items-center gap-1 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-400 hover:text-zinc-950"
+                                  >
+                                    <Eye className="h-3 w-3" />
+                                    <span>Preview</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => openBlogForm(b)}
+                                    className="inline-flex items-center gap-1 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-400 hover:text-zinc-950"
+                                  >
+                                    <Edit2 className="h-3 w-3" />
+                                    <span>Edit</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteBlog(b.id)}
+                                    className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                                  >
+                                    <Trash2 className="h-3 w-3" />
+                                    <span>Delete</span>
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
 
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                {/* 6. RESOURCES */}
+                {activeTab === 'resources' && (
+                  <div className="space-y-5">
+                    {resourceFormOpen ? (
+                      <form
+                        onSubmit={handleResourceSubmit}
+                        className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-8"
+                      >
+                        <div className="mb-6 flex items-center justify-between">
+                          <h2 className="font-heading text-xl font-bold text-zinc-950">
+                            {editResourceId ? 'Edit Resource' : 'Add Developer Resource'}
+                          </h2>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setResourceFormOpen(false);
+                              setEditResourceId(null);
+                            }}
+                            className="rounded-full p-2 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-800"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Resource Title
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              placeholder="e.g. Kotlin Coroutines Cheat Sheet"
+                              value={resourceTitle}
+                              onChange={(e) => setResourceTitle(e.target.value)}
+                              className={inputCls}
+                            />
+                          </div>
+
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Description
+                            </label>
+                            <textarea
+                              rows={3}
+                              required
+                              placeholder="Summary of the repository, boilerplate or cheat sheet..."
+                              value={resourceDescription}
+                              onChange={(e) => setResourceDescription(e.target.value)}
+                              className={inputCls}
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                              <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                                Type
+                              </label>
+                              <CustomDropdown
+                                options={['Cheat Sheet', 'Repository', 'Template', 'PDF']}
+                                value={resourceType}
+                                onChange={setResourceType}
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                                Category
+                              </label>
+                              <CustomDropdown
+                                options={['Android', 'Automation', 'AI', 'Other']}
+                                value={resourceCategory}
+                                onChange={setResourceCategory}
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="mb-1.5 block font-mono text-[11px] font-semibold text-zinc-600 uppercase">
+                              Destination URL
+                            </label>
+                            <input
+                              type="url"
+                              required
+                              placeholder="https://github.com/..."
+                              value={resourceUrl}
+                              onChange={(e) => setResourceUrl(e.target.value)}
+                              className={inputCls}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="mt-6 flex justify-end gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setResourceFormOpen(false);
+                              setEditResourceId(null);
+                            }}
+                            className="rounded-full border border-zinc-200 px-5 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            className="rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+                          >
+                            {editResourceId ? 'Save Changes' : 'Add Resource'}
+                          </button>
+                        </div>
+                      </form>
+                    ) : (
+                      <>
+                        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+                          <div>
+                            <h2 className="font-heading text-xl font-bold text-zinc-950">
+                              Supabase Resources ({resources.length})
+                            </h2>
+                            <p className="mt-0.5 text-xs text-zinc-500">
+                              Live editable links in Supabase + {STUDIO_RESOURCES.length} built-in Studio Kits on /resources.
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openResourceForm()}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            <span>Add Resource</span>
+                          </button>
+                        </div>
+
                         {resources.length === 0 ? (
-                          <p style={{ color: 'var(--text-secondary)', textAlign: 'center', fontStyle: 'italic', padding: '3rem 0' }}>No resources published yet.</p>
+                          <div className="rounded-3xl border border-zinc-200 bg-white py-14 text-center text-sm text-zinc-500">
+                            No resources published yet.
+                          </div>
                         ) : (
-                          resources.map(res => (
-                            <div key={res.id} className="admin-list-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-                              <div>
-                                <h4 style={{ fontWeight: '800', color: 'var(--text-primary)', fontSize: '1.05rem', margin: 0 }}>
-                                  {res.title}
-                                </h4>
-                                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.4rem', alignItems: 'center' }}>
-                                  <span className="badge badge-accent" style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                                    {res.type}
-                                  </span>
-                                  <span className="badge badge-secondary" style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.04em', background: 'rgba(255,255,255,0.04)', color: 'var(--text-secondary)' }}>
-                                    {res.category}
-                                  </span>
-                                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '300px', whiteSpace: 'nowrap' }}>
-                                    {res.url}
-                                  </span>
+                          <div className="space-y-3.5">
+                            {resources.map((res) => (
+                              <div
+                                key={res.id}
+                                className="flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center"
+                              >
+                                <div className="min-w-0">
+                                  <h3 className="font-heading text-base font-bold text-zinc-950">
+                                    {res.title}
+                                  </h3>
+                                  <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                    <span className="rounded-full border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-800 uppercase">
+                                      {res.type}
+                                    </span>
+                                    <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-600 uppercase">
+                                      {res.category}
+                                    </span>
+                                    <a
+                                      href={res.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1 truncate font-mono text-[11px] text-blue-600 hover:underline"
+                                    >
+                                      <span className="max-w-xs truncate">{res.url}</span>
+                                      <ExternalLink className="h-3 w-3 shrink-0" />
+                                    </a>
+                                  </div>
+                                </div>
+
+                                <div className="flex shrink-0 items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => openResourceForm(res)}
+                                    className="inline-flex items-center gap-1 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-400 hover:text-zinc-950"
+                                  >
+                                    <Edit2 className="h-3 w-3" />
+                                    <span>Edit</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteResource(res.id)}
+                                    className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                                  >
+                                    <Trash2 className="h-3 w-3" />
+                                    <span>Delete</span>
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
+                )}
+
+                {/* 7. CONTACT INBOX */}
+                {activeTab === 'messages' && (
+                  <div className="space-y-5">
+                    <div className="flex flex-col justify-between gap-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+                      <div>
+                        <h2 className="font-heading text-xl font-bold text-zinc-950">
+                          Contact Inbox ({messages.length})
+                        </h2>
+                        <p className="mt-0.5 text-xs text-zinc-500">
+                          User support inquiries submitted from /contact.
+                        </p>
+                      </div>
+
+                      <div className="flex gap-2">
+                        {['All', 'Unread'].map((tab) => (
+                          <button
+                            key={tab}
+                            type="button"
+                            onClick={() => setMessageFilter(tab)}
+                            className={`rounded-full border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                              messageFilter === tab
+                                ? 'border-zinc-950 bg-zinc-950 text-white'
+                                : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-950'
+                            }`}
+                          >
+                            {tab === 'Unread'
+                              ? `Unread (${unreadCount})`
+                              : `All (${messages.length})`}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {filteredMessages.length === 0 ? (
+                      <div className="rounded-3xl border border-zinc-200 bg-white py-14 text-center text-sm text-zinc-500">
+                        {messageFilter === 'Unread' ? 'Inbox zero — no unread messages!' : 'No messages in inbox.'}
+                      </div>
+                    ) : (
+                      <div className="space-y-3.5">
+                        {filteredMessages.map((msg) => {
+                          const appName = apps.find((a) => a.id === msg.app_id)?.name || msg.app_id;
+                          return (
+                            <div
+                              key={msg.id}
+                              className={`rounded-3xl border bg-white p-6 shadow-xs ${
+                                msg.is_read
+                                  ? 'border-zinc-200'
+                                  : 'border-zinc-950 ring-1 ring-zinc-950/10'
+                              }`}
+                            >
+                              <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+                                <div>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span className="font-heading text-base font-bold text-zinc-950">
+                                      {msg.name}
+                                    </span>
+                                    {!msg.is_read && (
+                                      <span className="rounded-full bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300 uppercase">
+                                        New
+                                      </span>
+                                    )}
+                                    {msg.app_id && (
+                                      <span className="rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-zinc-700">
+                                        {appName}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="mt-0.5 font-mono text-xs text-zinc-500">
+                                    {msg.email || 'No email provided'} &middot;{' '}
+                                    {new Date(msg.created_at).toLocaleString()}
+                                  </p>
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-2">
+                                  {msg.email && (
+                                    <a
+                                      href={`mailto:${msg.email}?subject=${encodeURIComponent(
+                                        `Re: ${appName ? `${appName} — ` : ''}Solomon J Support`
+                                      )}`}
+                                      className="inline-flex items-center gap-1 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800"
+                                    >
+                                      <span>Reply</span>
+                                      <ArrowUpRight className="h-3 w-3" />
+                                    </a>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => handleMarkMessageRead(msg.id, !msg.is_read)}
+                                    className="rounded-full border border-zinc-200 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-400 hover:text-zinc-950"
+                                  >
+                                    {msg.is_read ? 'Mark Unread' : 'Mark Read'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteMessage(msg.id)}
+                                    aria-label="Delete message"
+                                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </button>
                                 </div>
                               </div>
 
-                              <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                                <button onClick={() => openResourceForm(res)} className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                                  <Edit2 size={12} /> Edit
-                                </button>
-                                <button onClick={() => handleDeleteResource(res.id)} className="btn btn-primary" style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.3rem', backgroundColor: '#ef4444', borderColor: '#ef4444' }}>
-                                  <Trash2 size={12} /> Delete
-                                </button>
-                              </div>
+                              <p className="text-sm leading-relaxed whitespace-pre-wrap text-zinc-700">
+                                {msg.message}
+                              </p>
                             </div>
-                          ))
-                        )}
+                          );
+                        })}
                       </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* 6. CONTACT MESSAGES */}
-              {activeTab === 'messages' && (
-                <div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)', marginBottom: '1.5rem' }}>Contact Messages Inbox</h3>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                    {messages.length === 0 ? (
-                      <p style={{ color: 'var(--text-secondary)', textAlign: 'center', fontStyle: 'italic', padding: '3rem 0' }}>No messages in inbox.</p>
-                    ) : (
-                      messages.map(msg => (
-                        <div 
-                          key={msg.id}
-                          className="admin-list-card"
-                          style={{
-                            borderLeft: msg.is_read ? '1px solid var(--border-color)' : '3px solid var(--primary)',
-                            paddingLeft: msg.is_read ? '20px' : '18px'
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                            <div>
-                              <span style={{ fontWeight: '800', color: 'var(--text-primary)', fontSize: '1rem' }}>{msg.name}</span>
-                              <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginLeft: '0.65rem' }}>
-                                &lt;{msg.email || 'No email provided'}&gt;
-                              </span>
-                            </div>
-
-                            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                              <button 
-                                onClick={() => handleMarkMessageRead(msg.id, !msg.is_read)}
-                                className="btn btn-secondary" 
-                                style={{ padding: '6px 12px', fontSize: '0.75rem', fontWeight: '700' }}
-                              >
-                                {msg.is_read ? 'Mark Unread' : 'Mark Read'}
-                              </button>
-                              
-                              <button onClick={() => handleDeleteMessage(msg.id)} style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '0.4rem', marginLeft: '4px' }}>
-                                <Trash2 size={16} />
-                              </button>
-                            </div>
-                          </div>
-
-                          {msg.app_id && (
-                            <div style={{ marginBottom: '0.75rem' }}>
-                              <span className="badge badge-accent" style={{ fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: '800' }}>
-                                Regarding App: {apps.find(a => a.id === msg.app_id)?.name || msg.app_id}
-                              </span>
-                            </div>
-                          )}
-
-                          <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', lineHeight: '1.6', whiteSpace: 'pre-wrap', marginBottom: '0.75rem', marginTop: 0 }}>
-                            {msg.message}
-                          </p>
-                          
-                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'right' }}>
-                            Received: {new Date(msg.created_at).toLocaleString()}
-                          </div>
-                        </div>
-                      ))
                     )}
                   </div>
-                </div>
-              )}
-            </>
-          )}
-        </main>
+                )}
+              </>
+            )}
+          </main>
+        </div>
       </div>
 
-      {/* Blog Article Preview Modal Dialog */}
+      {/* Blog Preview Modal (Shared Markdown + Tables Renderer) */}
       {previewBlog && (
-        <div className="admin-modal-overlay" onClick={() => setPreviewBlog(null)}>
-          <div className="admin-modal-container" onClick={(e) => e.stopPropagation()}>
-            {/* Modal Header */}
-            <div className="admin-modal-header">
-              <div style={{ textAlign: 'left' }}>
-                <span className="badge badge-accent" style={{ textTransform: 'uppercase', letterSpacing: '0.05em', fontSize: '10px' }}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/70 p-4 backdrop-blur-xs sm:p-6"
+          onClick={() => setPreviewBlog(null)}
+        >
+          <div
+            className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-zinc-200 bg-zinc-50 px-6 py-5">
+              <div>
+                <span className="inline-flex rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-zinc-700 uppercase">
                   {previewBlog.category}
                 </span>
-                <h3 style={{ fontSize: '1.35rem', fontWeight: '800', color: 'var(--text-primary)', marginTop: '6px', marginBottom: 0, letterSpacing: '-0.01em' }}>
+                <h3 className="mt-1.5 font-heading text-xl font-bold text-zinc-950">
                   {previewBlog.title}
                 </h3>
               </div>
-              <button className="admin-modal-close" onClick={() => setPreviewBlog(null)}>×</button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="admin-modal-body">
-              {/* Metadata */}
-              <div style={{ display: 'flex', gap: '1.25rem', color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem', flexWrap: 'wrap' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <Clock size={14} /> {previewBlog.reading_time} min read
-                </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <Calendar size={14} /> {new Date(previewBlog.created_at || new Date()).toLocaleDateString()}
-                </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <Eye size={14} /> {previewBlog.views || 0} views
-                </span>
-              </div>
-
-              {/* Formatted Content */}
-              <div style={{ textAlign: 'left' }}>
-                {renderBlogPreviewContent(previewBlog.content)}
-              </div>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="admin-modal-footer">
-              <button className="btn btn-secondary" onClick={() => setPreviewBlog(null)}>Close Preview</button>
-              <button 
-                className="btn btn-primary" 
-                onClick={() => {
-                  setPreviewBlog(null);
-                  openBlogForm(previewBlog);
-                }}
-                style={{ boxShadow: '0 4px 12px rgba(79, 70, 229, 0.2)' }}
+              <button
+                type="button"
+                onClick={() => setPreviewBlog(null)}
+                aria-label="Close preview"
+                className="rounded-full p-2 text-zinc-500 hover:bg-zinc-200 hover:text-zinc-950"
               >
-                Edit Article
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
+              <div className="mb-6 flex flex-wrap gap-4 border-b border-zinc-100 pb-4 font-mono text-xs text-zinc-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5" /> {previewBlog.reading_time} min read
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5" />{' '}
+                  {formatShortDate(previewBlog.created_at || new Date())}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Eye className="h-3.5 w-3.5" /> {previewBlog.likes || 0} likes
+                </span>
+              </div>
+
+              <div>{renderArticleMarkdown(previewBlog.content)}</div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5 border-t border-zinc-200 bg-zinc-50 px-6 py-4">
+              <button
+                type="button"
+                onClick={() => setPreviewBlog(null)}
+                className="rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-100"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = previewBlog;
+                  setPreviewBlog(null);
+                  openBlogForm(target);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-5 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+              >
+                <Edit2 className="h-3 w-3" />
+                <span>Edit Article</span>
               </button>
             </div>
           </div>

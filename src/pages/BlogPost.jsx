@@ -1,171 +1,118 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Clock, ThumbsUp, Eye, Share2, MessageSquare, Send, Check } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import {
+  ArrowLeft,
+  Clock,
+  ThumbsUp,
+  Eye,
+  Share2,
+  MessageSquare,
+  Send,
+  Check,
+  ArrowRight,
+  ArrowUpRight,
+} from 'lucide-react';
 import { getBlogById, incrementBlogViews, incrementBlogLikes, checkIfUserLikedBlog, supabase } from '../data/db';
-
-const getKeywordsForLang = (lang) => {
-  const common = ['if', 'else', 'for', 'while', 'break', 'continue', 'try', 'catch', 'finally', 'return', 'throw', 'import', 'class'];
-  switch (lang?.toLowerCase()) {
-    case 'kotlin':
-    case 'java':
-      return [...common, 'val', 'var', 'fun', 'new', 'null', 'public', 'private', 'protected', 'static', 'void', 'int', 'float', 'double', 'boolean', 'as', 'by', 'when', 'package', 'interface', 'object', 'constructor', 'init', 'this', 'super', 'enum', 'annotation', 'companion', 'internal', 'expect', 'actual', 'suspend', 'inline', 'reified', 'infix', 'operator', 'tailrec', 'external', 'override', 'open', 'abstract', 'final', 'sealed'];
-    case 'python':
-      return [...common, 'def', 'print', 'from', 'as', 'in', 'is', 'and', 'or', 'not', 'lambda', 'with', 'assert', 'pass', 'global', 'nonlocal', 'yield', 'None', 'True', 'False'];
-    case 'js':
-    case 'javascript':
-    case 'ts':
-    case 'typescript':
-      return [...common, 'const', 'let', 'var', 'function', 'new', 'null', 'undefined', 'export', 'default', 'from', 'async', 'await', 'yield', 'typeof', 'instanceof', 'void', 'delete', 'in', 'of', 'this', 'super', 'extends', 'implements', 'interface', 'package', 'private', 'protected', 'public', 'static'];
-    default:
-      return [...common, 'val', 'var', 'fun', 'def', 'const', 'let', 'function', 'new', 'null'];
-  }
-};
-
-const getTypesForLang = (lang) => {
-  switch (lang?.toLowerCase()) {
-    case 'kotlin':
-    case 'java':
-      return ['String', 'Int', 'Float', 'Double', 'Boolean', 'Char', 'Byte', 'Short', 'Long', 'Unit', 'Any', 'Nothing', 'List', 'Map', 'Set', 'Array', 'OrtEnvironment', 'OrtSession', 'FileUtil', 'Interpreter', 'Matrix', 'PdfRenderer', 'Bitmap', 'PrintManager', 'PrintDocumentAdapter', 'PrintAttributes', 'Context', 'Flow', 'FileEntity'];
-    case 'python':
-      return ['str', 'int', 'float', 'bool', 'list', 'dict', 'set', 'tuple', 'object', 'None', 'self', 'AppiumBy', 'WebDriverWait', 'EC'];
-    default:
-      return ['String', 'Int', 'Float', 'Double', 'Boolean', 'List', 'Map', 'Set', 'Array'];
-  }
-};
-
-const getAvatarColor = (name) => {
-  const colors = [
-    'linear-gradient(135deg, #3b82f6, #1d4ed8)', // blue
-    'linear-gradient(135deg, #10b981, #047857)', // green
-    'linear-gradient(135deg, #8b5cf6, #5b21b6)', // purple
-    'linear-gradient(135deg, #f59e0b, #b45309)', // amber
-    'linear-gradient(135deg, #ec4899, #be185d)', // pink
-    'linear-gradient(135deg, #14b8a6, #0f766e)'  // teal
-  ];
-  if (!name) return colors[0];
-  const index = name.charCodeAt(0) % colors.length;
-  return colors[index];
-};
-
-const parseInlineElements = (text) => {
-  if (!text) return '';
-  // Escape HTML characters
-  let escaped = text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-    
-  // Bold: **text**
-  escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  
-  // Italic: *text*
-  escaped = escaped.replace(/\*(.*?)\*/g, '<em>$1</em>');
-  
-  // Inline Code: `code`
-  escaped = escaped.replace(/`(.*?)`/g, '<code style="font-family: monospace; background: var(--bg-card-hover); padding: 0.15rem 0.35rem; border-radius: 4px; border: 1px solid var(--border-color); font-size: 0.85em; color: var(--accent-purple);">$1</code>');
-  
-  // Links: [text](url)
-  escaped = escaped.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline; font-weight: 600;">$1</a>');
-  
-  return escaped;
-};
-
-const highlightCode = (code, lang) => {
-  if (!code) return '';
-  
-  // Escape HTML first
-  let escaped = code
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-    
-  const tokens = [];
-  let tokenCounter = 0;
-  
-  // Helper to store token
-  const addToken = (text, style) => {
-    const tokenId = `___TOKEN_${tokenCounter++}___`;
-    tokens.push({ id: tokenId, text, style });
-    return tokenId;
-  };
-  
-  // 1. Replace string literals first (protects content inside quotes from being matched as comments or numbers)
-  escaped = escaped.replace(/("(?:\\"|[^"])*"|'(?:\\'|[^'])*')/g, (match) => {
-    return addToken(match, 'color: #34d399;');
-  });
-  
-  // 2. Replace comments second
-  escaped = escaped.replace(/(\/\/.*|#.*)/g, (match) => {
-    return addToken(match, 'color: #64748b; font-style: italic;');
-  });
-
-  // 3. Replace numbers as tokens to prevent keyword styling overlap
-  escaped = escaped.replace(/\b(\d+(?:\.\d+)?f?)\b/g, (match) => {
-    return addToken(match, 'color: #fb923c;');
-  });
-  
-  // 4. Highlight language-specific keywords
-  const langKeywords = getKeywordsForLang(lang);
-  if (langKeywords.length > 0) {
-    const keywordsRegex = new RegExp(`\\b(${langKeywords.join('|')})\\b`, 'g');
-    escaped = escaped.replace(keywordsRegex, '<span style="color: #c084fc; font-weight: 600;">$1</span>');
-  }
-  
-  // 5. Highlight language-specific types
-  const langTypes = getTypesForLang(lang);
-  if (langTypes.length > 0) {
-    const typesRegex = new RegExp(`\\b(${langTypes.join('|')})\\b`, 'g');
-    escaped = escaped.replace(typesRegex, '<span style="color: #60a5fa; font-weight: 500;">$1</span>');
-  }
-
-  // 6. Annotation decorators (e.g. @Query)
-  escaped = escaped.replace(/(@\w+)/g, '<span style="color: #f43f5e;">$1</span>');
-  
-  // 7. Function invocation (e.g. postScale)
-  escaped = escaped.replace(/\b(\w+)(?=\()/g, '<span style="color: #38bdf8;">$1</span>');
-  
-  // 8. Restore all tokens back in reverse order
-  for (let i = tokens.length - 1; i >= 0; i--) {
-    const token = tokens[i];
-    escaped = escaped.replace(token.id, `<span style="${token.style}">${token.text}</span>`);
-  }
-  
-  return escaped;
-};
+import { getStaticGuideById, resolveBlogCover } from '../data/appGuides';
+import {
+  formatShortDate,
+  getGuideCategoryMeta,
+  getBlogSlug,
+  SUPABASE_BLOG_COMMENTS_ENABLED,
+  SUPABASE_BLOG_VIEWS_RPC_ENABLED,
+} from '../config/site';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { useSsrData } from '../context/SsrDataContext';
+import { renderArticleMarkdown, getAvatarColor } from '../utils/blogMarkdown';
 
 export default function BlogPost() {
   const { id } = useParams();
-  const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+  const { blogPosts: ssrBlogs } = useSsrData();
+  const viewedPostIdRef = useRef(null);
+  const loadedMetaRef = useRef(null);
+  const initialStatic =
+    getStaticGuideById(id) ||
+    (ssrBlogs || []).find((b) => getBlogSlug(b) === id || b.id === id) ||
+    null;
+  const [post, setPost] = useState(initialStatic);
+  const [loading, setLoading] = useState(!initialStatic);
   const [comments, setComments] = useState([]);
   const [commentName, setCommentName] = useState('');
   const [commentText, setCommentText] = useState('');
   const [hasLiked, setHasLiked] = useState(false);
   const [submittingComment, setSubmittingComment] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const canonicalSlug = post ? getBlogSlug(post) : '';
+
+  usePageMeta({
+    title: post ? `${post.title} | Solomon J` : 'App Guide | Solomon J',
+    description: post?.content
+      ? post.content.replace(/[#*`>]/g, '').substring(0, 155).trim()
+      : 'Practical Android & offline app guide by Solomon J.',
+    path: canonicalSlug ? `/blog/${canonicalSlug}` : `/blog/${id}`,
+  });
 
   useEffect(() => {
+    let cancelled = false;
     async function loadPostData() {
+      const staticMatch = getStaticGuideById(id);
+      if (staticMatch) {
+        if (!cancelled) {
+          loadedMetaRef.current = { id: staticMatch.id, slug: staticMatch.id };
+          setPost(staticMatch);
+          const localLiked = localStorage.getItem(`guide_like_${id}`) === '1';
+          setHasLiked(localLiked);
+          if (localLiked) {
+            setPost({ ...staticMatch, likes: (staticMatch.likes || 0) + 1 });
+          }
+          const localComments = JSON.parse(localStorage.getItem(`comments_${id}`) || '[]');
+          setComments(localComments);
+          setLoading(false);
+        }
+        return;
+      }
+
+      if (loadedMetaRef.current?.slug === id) {
+        if (!cancelled) setLoading(false);
+        return;
+      }
+
+      if (!initialStatic) {
+        setLoading(true);
+      }
       const data = await getBlogById(id);
-      if (data) {
+      if (!cancelled && data) {
+        const resolvedSlug = getBlogSlug(data);
+        loadedMetaRef.current = { id: data.id, slug: resolvedSlug };
         setPost(data);
-        document.title = `${data.title} | Solomon J Blog`;
-        // Increment views
-        incrementBlogViews(data.id, data.views);
-        
-        // Fetch comments
+        if (viewedPostIdRef.current !== data.id) {
+          viewedPostIdRef.current = data.id;
+          if (SUPABASE_BLOG_VIEWS_RPC_ENABLED) {
+            incrementBlogViews(data.id, data.views);
+          }
+        }
         await fetchComments(data.id);
-        
-        // Check if liked in database (backed by voter fingerprint)
         const likedDb = await checkIfUserLikedBlog(data.id);
         setHasLiked(likedDb);
+        if (resolvedSlug && resolvedSlug !== id) {
+          navigate(`/blog/${resolvedSlug}`, { replace: true });
+        }
       }
-      setLoading(false);
+      if (!cancelled) setLoading(false);
     }
     loadPostData();
-  }, [id]);
+    return () => {
+      cancelled = true;
+    };
+  }, [id, navigate]);
 
   const fetchComments = async (postId) => {
+    if (!SUPABASE_BLOG_COMMENTS_ENABLED) {
+      const localComments = JSON.parse(localStorage.getItem(`comments_${postId}`) || '[]');
+      setComments(localComments);
+      return;
+    }
     try {
       const { data, error } = await supabase
         .from('blog_comments')
@@ -176,11 +123,10 @@ export default function BlogPost() {
       if (!error && data) {
         setComments(data);
       } else {
-        // Fallback: load comments from localStorage
         const localComments = JSON.parse(localStorage.getItem(`comments_${postId}`) || '[]');
         setComments(localComments);
       }
-    } catch (err) {
+    } catch {
       const localComments = JSON.parse(localStorage.getItem(`comments_${postId}`) || '[]');
       setComments(localComments);
     }
@@ -188,31 +134,31 @@ export default function BlogPost() {
 
   const handleLike = async () => {
     if (!post) return;
-    
-    // Optimistic UI updates
     const previousHasLiked = hasLiked;
     const previousLikes = post.likes || 0;
-    
     const nextHasLiked = !previousHasLiked;
     const nextLikes = nextHasLiked ? previousLikes + 1 : Math.max(0, previousLikes - 1);
-    
+
     setHasLiked(nextHasLiked);
-    setPost(prev => ({ ...prev, likes: nextLikes }));
-    
+    setPost((prev) => ({ ...prev, likes: nextLikes }));
+
+    if (post.isStaticGuide) {
+      localStorage.setItem(`guide_like_${post.id}`, nextHasLiked ? '1' : '0');
+      return;
+    }
+
     try {
       const { data, error } = await incrementBlogLikes(post.id);
       if (error) {
-        // Rollback on error
         setHasLiked(previousHasLiked);
-        setPost(prev => ({ ...prev, likes: previousLikes }));
+        setPost((prev) => ({ ...prev, likes: previousLikes }));
       } else if (data) {
-        setPost(prev => ({ ...prev, likes: data.likes }));
+        setPost((prev) => ({ ...prev, likes: data.likes }));
         setHasLiked(data.userHasLiked);
       }
-    } catch (err) {
-      // Rollback on crash
+    } catch {
       setHasLiked(previousHasLiked);
-      setPost(prev => ({ ...prev, likes: previousLikes }));
+      setPost((prev) => ({ ...prev, likes: previousLikes }));
     }
   };
 
@@ -227,37 +173,35 @@ export default function BlogPost() {
       message: commentText.trim()
     };
 
-    try {
-      // Attempt insert in db
-      const { data, error } = await supabase
-        .from('blog_comments')
-        .insert([newComment])
-        .select();
-
-      if (!error && data) {
-        setComments(prev => [...prev, data[0]]);
-      } else {
-        // Fallback to localStorage
-        const commentWithMeta = {
-          ...newComment,
-          id: 'local_' + Math.random().toString(36).substring(2),
-          created_at: new Date().toISOString()
-        };
-        const localComments = JSON.parse(localStorage.getItem(`comments_${post.id}`) || '[]');
-        const updated = [...localComments, commentWithMeta];
-        localStorage.setItem(`comments_${post.id}`, JSON.stringify(updated));
-        setComments(updated);
-      }
-    } catch (err) {
+    const saveLocalComment = () => {
       const commentWithMeta = {
         ...newComment,
         id: 'local_' + Math.random().toString(36).substring(2),
-        created_at: new Date().toISOString()
+        created_at: new Date().toISOString(),
       };
       const localComments = JSON.parse(localStorage.getItem(`comments_${post.id}`) || '[]');
       const updated = [...localComments, commentWithMeta];
       localStorage.setItem(`comments_${post.id}`, JSON.stringify(updated));
       setComments(updated);
+    };
+
+    if (post.isStaticGuide || !SUPABASE_BLOG_COMMENTS_ENABLED) {
+      saveLocalComment();
+    } else {
+      try {
+        const { data, error } = await supabase
+          .from('blog_comments')
+          .insert([newComment])
+          .select();
+
+        if (!error && data) {
+          setComments((prev) => [...prev, data[0]]);
+        } else {
+          saveLocalComment();
+        }
+      } catch {
+        saveLocalComment();
+      }
     }
 
     setCommentName('');
@@ -267,7 +211,8 @@ export default function BlogPost() {
 
   const copyShareLink = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      const shareUrl = post ? `${window.location.origin}/blog/${getBlogSlug(post)}` : window.location.href;
+      await navigator.clipboard.writeText(shareUrl);
     } catch (err) {
       console.warn('Clipboard write failed:', err);
     }
@@ -275,518 +220,271 @@ export default function BlogPost() {
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
-  // Basic Markdown-like renderer for post content
-  const renderContent = (content) => {
-    if (!content) return null;
-    const lines = content.split('\n');
-    let insideCodeBlock = false;
-    let codeContent = [];
-    let codeLang = 'code';
-
-    return lines.map((line, index) => {
-      // Code Block Boundary
-      if (line.trim().startsWith('```')) {
-        if (insideCodeBlock) {
-          insideCodeBlock = false;
-          const key = `code-${index}`;
-          const codeString = codeContent.join('\n');
-          const currentLang = codeLang;
-          codeContent = [];
-          codeLang = 'code';
-          return (
-            <div key={key} style={{
-              margin: '1.5rem 0',
-              borderRadius: '8px',
-              overflow: 'hidden',
-              border: '1px solid #1e293b',
-              boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)'
-            }}>
-              {/* Code block header */}
-              <div style={{
-                backgroundColor: '#0f172a',
-                padding: '0.6rem 1rem',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                borderBottom: '1px solid #1e293b'
-              }}>
-                <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ef4444' }}></span>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#eab308' }}></span>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e' }}></span>
-                </div>
-                <span style={{ 
-                  fontSize: '0.7rem', 
-                  color: '#64748b', 
-                  fontFamily: 'monospace', 
-                  fontWeight: '700',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
-                }}>{currentLang}</span>
-              </div>
-              
-              <pre style={{
-                margin: 0,
-                background: '#1e293b',
-                color: '#e2e8f0',
-                padding: '1.25rem',
-                overflowX: 'auto',
-                fontFamily: "Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace",
-                fontSize: '0.85rem',
-                lineHeight: '1.6',
-                textAlign: 'left'
-              }}>
-                <code dangerouslySetInnerHTML={{ __html: highlightCode(codeString, currentLang) }} />
-              </pre>
-            </div>
-          );
-        } else {
-          insideCodeBlock = true;
-          const match = line.trim().match(/^```(\w+)/);
-          codeLang = match ? match[1] : 'code';
-          return null;
-        }
-      }
-
-      if (insideCodeBlock) {
-        codeContent.push(line);
-        return null;
-      }
-
-      // YouTube Video Embed: @[youtube](videoId)
-      if (line.trim().startsWith('@[youtube]')) {
-        const match = line.trim().match(/^@\[youtube\]\((.*?)\)/);
-        if (match) {
-          const videoId = match[1];
-          return (
-            <div key={index} style={{ 
-              position: 'relative', 
-              paddingBottom: '56.25%', 
-              height: 0, 
-              overflow: 'hidden', 
-              borderRadius: '16px',
-              border: '1px solid var(--border-color)',
-              boxShadow: 'var(--card-shadow)',
-              margin: '2rem 0'
-            }}>
-              <iframe 
-                src={`https://www.youtube.com/embed/${videoId}`} 
-                title="YouTube video player" 
-                frameBorder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                allowFullScreen
-                style={{ 
-                  position: 'absolute', 
-                  top: 0, 
-                  left: 0, 
-                  width: '100%', 
-                  height: '100%' 
-                }}
-              />
-            </div>
-          );
-        }
-      }
-
-      // Images: ![alt](url)
-      if (line.trim().startsWith('![')) {
-        const match = line.trim().match(/^!\[(.*?)\]\((.*?)\)/);
-        if (match) {
-          const alt = match[1];
-          const url = match[2];
-          return (
-            <div key={index} style={{ margin: '2rem 0', textAlign: 'center' }}>
-              <img 
-                src={url} 
-                alt={alt} 
-                style={{ 
-                  maxWidth: '100%', 
-                  borderRadius: '16px', 
-                  border: '1px solid var(--border-color)',
-                  boxShadow: 'var(--card-shadow)',
-                  maxHeight: '450px',
-                  objectFit: 'cover'
-                }} 
-              />
-              {alt && <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.5rem', fontStyle: 'italic' }}>{alt}</p>}
-            </div>
-          );
-        }
-      }
-
-      // Blockquotes: > quote text
-      if (line.trim().startsWith('> ')) {
-        const quoteText = line.replace(/^>\s*/, '');
-        return (
-          <blockquote key={index} style={{
-            borderLeft: '4px solid var(--primary)',
-            background: 'var(--bg-card-hover)',
-            padding: '1rem 1.5rem',
-            margin: '1.5rem 0',
-            borderRadius: '0 8px 8px 0',
-            color: 'var(--text-primary)',
-            fontSize: '1.05rem',
-            fontStyle: 'italic',
-            lineHeight: '1.6'
-          }} dangerouslySetInnerHTML={{ __html: parseInlineElements(quoteText) }} />
-        );
-      }
-
-      // Headers
-      if (line.startsWith('### ')) {
-        const text = line.replace('### ', '');
-        return <h3 key={index} style={{ fontSize: '1.35rem', fontWeight: '700', marginTop: '1.75rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-      if (line.startsWith('## ')) {
-        const text = line.replace('## ', '');
-        return <h2 key={index} style={{ fontSize: '1.65rem', fontWeight: '700', marginTop: '2rem', marginBottom: '1rem', color: 'var(--text-primary)' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-      if (line.startsWith('# ')) {
-        const text = line.replace('# ', '');
-        return <h1 key={index} style={{ fontSize: '2rem', fontWeight: '800', marginTop: '2.5rem', marginBottom: '1.25rem', color: 'var(--text-primary)' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-
-      // Lists
-      if (line.trim().startsWith('- ')) {
-        const text = line.trim().replace('- ', '');
-        return <li key={index} style={{ color: 'var(--text-secondary)', marginLeft: '1.5rem', marginBottom: '0.5rem', lineHeight: '1.7' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-      if (/^\d+\.\s/.test(line.trim())) {
-        const text = line.trim().replace(/^\d+\.\s/, '');
-        return <li key={index} style={{ color: 'var(--text-secondary)', marginLeft: '1.5rem', marginBottom: '0.5rem', lineHeight: '1.7' }} dangerouslySetInnerHTML={{ __html: parseInlineElements(text) }} />;
-      }
-
-      // Standard Paragraph
-      if (line.trim() === '') {
-        return <div key={index} style={{ height: '1rem' }} />;
-      }
-
-      return (
-        <p key={index} style={{
-          fontSize: '1.05rem',
-          lineHeight: '1.8',
-          color: 'var(--text-secondary)',
-          marginBottom: '1.25rem'
-        }} dangerouslySetInnerHTML={{ __html: parseInlineElements(line) }} />
-      );
-    });
-  };
-
   if (loading) {
     return (
-      <div style={{ padding: '120px 0', textAlign: 'center' }}>
-        <div className="loading-spinner"></div>
+      <div className="bg-white py-28 text-center">
+        <div className="loading-spinner" />
       </div>
     );
   }
 
   if (!post) {
     return (
-      <div className="container" style={{ padding: '120px 1.5rem', textAlign: 'center' }}>
-        <h2 style={{ marginBottom: '1rem' }}>Article Not Found</h2>
-        <Link to="/blog" className="btn btn-secondary" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-          <ArrowLeft style={{ width: '16px', height: '16px' }} /> Back to Blog
+      <div className="bg-white px-6 py-28 text-center">
+        <h1 className="font-heading text-2xl font-bold text-zinc-950">Guide Not Found</h1>
+        <Link
+          to="/blog"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-5 py-2.5 text-xs font-semibold text-zinc-950 hover:border-zinc-400"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to Guides
         </Link>
       </div>
     );
   }
 
+  const categoryStyle = getGuideCategoryMeta(post.category);
+  const coverImage = resolveBlogCover(post);
+
   return (
-    <div className="container" style={{ paddingTop: '100px', paddingBottom: '100px', maxWidth: '800px' }}>
-      {/* Back button */}
-      <Link to="/blog" style={{
-        textDecoration: 'none',
-        color: 'var(--text-secondary)',
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.5rem',
-        marginBottom: '2rem',
-        fontSize: '0.95rem',
-        transition: 'color 0.3s ease'
-      }} onMouseEnter={(e) => e.target.style.color = '#fff'} onMouseLeave={(e) => e.target.style.color = 'var(--text-secondary)'}>
-        <ArrowLeft style={{ width: '16px', height: '16px' }} /> Back to articles
-      </Link>
+    <div className="bg-white py-12 sm:py-16">
+      <div className="mx-auto w-full max-w-[1520px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-4xl">
+          <Link
+            to="/blog"
+            className="mb-6 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to all guides</span>
+          </Link>
 
-      {/* Article Header */}
-      <div style={{ marginBottom: '2.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-          <span style={{
-            fontSize: '0.75rem',
-            fontWeight: '700',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            padding: '0.25rem 0.6rem',
-            borderRadius: '6px',
-            color: post.category === 'AI' ? '#4f46e5' : post.category === 'Android' ? '#0f766e' : '#d97706',
-            backgroundColor: post.category === 'AI' ? 'rgba(79, 70, 229, 0.08)' : post.category === 'Android' ? 'rgba(15, 118, 110, 0.08)' : 'rgba(217, 119, 6, 0.08)',
-            border: '1px solid',
-            borderColor: post.category === 'AI' ? 'rgba(79, 70, 229, 0.2)' : post.category === 'Android' ? 'rgba(15, 118, 110, 0.2)' : 'rgba(217, 119, 6, 0.2)',
-          }}>
-            {post.category}
-          </span>
-          <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <Clock style={{ width: '14px', height: '14px' }} /> {post.reading_time} min read
-          </span>
-          <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-            {new Date(post.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
-          </span>
-        </div>
-
-        <h1 style={{
-          fontSize: '2.5rem',
-          fontWeight: '800',
-          lineHeight: '1.25',
-          color: 'var(--text-primary)',
-          marginBottom: '1.5rem'
-        }}>
-          {post.title}
-        </h1>
-
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          paddingBottom: '1.5rem',
-          borderBottom: '1px solid var(--border-glass)'
-        }}>
-          {/* Author */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '50%',
-              background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: '700',
-              color: '#fff'
-            }}>
-              SJ
-            </div>
-            <div>
-              <p style={{ fontWeight: '600', color: 'var(--text-primary)', fontSize: '0.95rem' }}>Solomon J</p>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Android & AI QA Engineer</p>
-            </div>
-          </div>
-
-          {/* Social actions */}
-          <div style={{ display: 'flex', gap: '0.75rem', position: 'relative' }}>
-            <button
-              onClick={handleLike}
-              disabled={hasLiked}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.5rem 1rem',
-                borderRadius: '8px',
-                border: '1px solid',
-                borderColor: hasLiked ? 'var(--accent-purple)' : 'var(--border-glass)',
-                backgroundColor: hasLiked ? 'rgba(139, 92, 246, 0.15)' : 'rgba(255,255,255,0.02)',
-                color: hasLiked ? 'var(--accent-purple)' : 'var(--text-secondary)',
-                cursor: hasLiked ? 'default' : 'pointer',
-                fontSize: '0.85rem',
-                fontWeight: '600',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              <ThumbsUp style={{ width: '16px', height: '16px', fill: hasLiked ? 'var(--accent-purple)' : 'none' }} />
-              {post.likes || 0}
-            </button>
-
-            <button
-              onClick={copyShareLink}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '38px',
-                height: '38px',
-                borderRadius: '8px',
-                border: '1px solid var(--border-glass)',
-                backgroundColor: 'rgba(255,255,255,0.02)',
-                color: 'var(--text-secondary)',
-                cursor: 'pointer',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              {copiedLink ? <Check style={{ width: '16px', height: '16px', color: '#10b981' }} /> : <Share2 style={{ width: '16px', height: '16px' }} />}
-            </button>
-
-            {copiedLink && (
-              <div style={{
-                position: 'absolute',
-                top: '-45px',
-                right: '0',
-                background: 'var(--accent-green)',
-                color: '#fff',
-                padding: '0.4rem 0.8rem',
-                borderRadius: '8px',
-                fontSize: '0.75rem',
-                fontWeight: '700',
-                whiteSpace: 'nowrap',
-                boxShadow: '0 4px 6px -1px rgba(0,0,0,0.15)',
-                zIndex: 10,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                animation: 'fadeIn 0.2s ease'
-              }}>
-                <Check style={{ width: '12px', height: '12px', color: '#fff' }} /> Link copied!
-                {/* Tooltip Arrow */}
-                <div style={{
-                  position: 'absolute',
-                  bottom: '-4px',
-                  right: '13px',
-                  width: '8px',
-                  height: '8px',
-                  background: 'var(--accent-green)',
-                  transform: 'rotate(45deg)'
-                }} />
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Article Content */}
-      <article style={{ marginBottom: '4rem' }}>
-        {renderContent(post.content)}
-      </article>
-
-      {/* Comments Section */}
-      <section style={{
-        borderTop: '1px solid var(--border-glass)',
-        paddingTop: '3rem'
-      }}>
-        <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <MessageSquare style={{ color: 'var(--accent-purple)' }} />
-          Discussion ({comments.length})
-        </h3>
-
-        {/* Comment Input */}
-        <form onSubmit={handleCommentSubmit} style={{
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-color)',
-          borderRadius: '16px',
-          padding: '1.5rem',
-          marginBottom: '2rem',
-          boxShadow: 'var(--card-shadow)'
-        }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem', marginBottom: '1rem' }}>
-            <input
-              type="text"
-              placeholder="Your Name"
-              required
-              value={commentName}
-              onChange={(e) => setCommentName(e.target.value)}
-              style={{
-                padding: '0.75rem',
-                backgroundColor: 'var(--bg-card)',
-                border: '1px solid var(--border-color)',
-                borderRadius: '8px',
-                color: 'var(--text-primary)',
-                outline: 'none',
-                fontSize: '0.95rem'
-              }}
-            />
-            <textarea
-              placeholder="What are your thoughts on this topic?"
-              required
-              rows={4}
-              value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
-              style={{
-                padding: '0.75rem',
-                backgroundColor: 'var(--bg-card)',
-                border: '1px solid var(--border-color)',
-                borderRadius: '8px',
-                color: 'var(--text-primary)',
-                outline: 'none',
-                fontSize: '0.95rem',
-                resize: 'vertical'
-              }}
-            />
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button
-              type="submit"
-              disabled={submittingComment}
-              className="btn btn-primary"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.65rem 1.25rem',
-                fontSize: '0.9rem'
-              }}
-            >
-              {submittingComment ? 'Posting...' : (
-                <>
-                  Post Comment <Send style={{ width: '14px', height: '14px' }} />
-                </>
-              )}
-            </button>
-          </div>
-        </form>
-
-        {/* Comments Feed */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          {comments.length === 0 ? (
-            <p style={{ color: 'var(--text-secondary)', textAlign: 'center', padding: '2rem 0', fontStyle: 'italic' }}>
-              No comments yet. Start the conversation!
-            </p>
-          ) : (
-            comments.map(c => (
-              <div
-                key={c.id}
-                style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: '16px',
-                  padding: '1.25rem',
-                  boxShadow: 'var(--card-shadow)'
-                }}
+          {/* Article Header */}
+          <header className="mb-8 border-b border-zinc-200 pb-8">
+            <div className="mb-4 flex flex-wrap items-center gap-2.5">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${categoryStyle.badge}`}
               >
-                <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
-                  {/* Dynamic Letter Avatar */}
-                  <div style={{
-                    width: '38px',
-                    height: '38px',
-                    borderRadius: '50%',
-                    background: getAvatarColor(c.name),
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: '700',
-                    color: '#fff',
-                    fontSize: '0.95rem',
-                    textTransform: 'uppercase',
-                    flexShrink: 0,
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-                  }}>
-                    {c.name ? c.name.charAt(0) : '?'}
-                  </div>
+                <span className={`h-1.5 w-1.5 rounded-full ${categoryStyle.dot}`} />
+                {post.category || 'Guide'}
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500">
+                <Clock className="h-3.5 w-3.5" /> {post.reading_time} min read
+              </span>
+              {post.views > 0 && (
+                <span className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500">
+                  <Eye className="h-3.5 w-3.5" /> {post.views} views
+                </span>
+              )}
+              <span className="font-mono text-xs text-zinc-400">
+                {formatShortDate(post.created_at)}
+              </span>
+            </div>
 
-                  {/* Commenter Name, Timestamp and Body */}
-                  <div style={{ flexGrow: 1 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.45rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                      <span style={{ fontWeight: '700', color: 'var(--text-primary)', fontSize: '0.95rem' }}>{c.name}</span>
-                      <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
-                        {new Date(c.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
-                      </span>
-                    </div>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', lineHeight: '1.6', whiteSpace: 'pre-wrap', margin: 0 }}>
-                      {c.message}
-                    </p>
+            <h1 className="font-heading text-3xl leading-tight font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-[2.6rem]">
+              {post.title}
+            </h1>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                {post.appId ? (
+                  <img
+                    src={`/images/apps/icons/${post.appId}.webp`}
+                    alt={post.appName}
+                    className="h-10 w-10 rounded-xl border border-zinc-200 object-cover"
+                  />
+                ) : (
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-950 font-heading text-xs font-bold text-white">
+                    SJ
                   </div>
+                )}
+                <div>
+                  <p className="font-heading text-sm font-bold text-zinc-950">
+                    {post.appName ? `${post.appName} · Guide` : 'Solomon J'}
+                  </p>
+                  <p className="font-mono text-[11px] text-zinc-500">Android App Studio</p>
                 </div>
               </div>
-            ))
+
+              <div className="relative flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleLike}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-colors ${
+                    hasLiked
+                      ? 'border-zinc-950 bg-zinc-950 text-white'
+                      : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-400 hover:bg-white'
+                  }`}
+                >
+                  <ThumbsUp className="h-3.5 w-3.5" />
+                  <span>{post.likes || 0}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={copyShareLink}
+                  aria-label="Share guide link"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 font-mono text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-400 hover:bg-white"
+                >
+                  {copiedLink ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-3.5 w-3.5" />
+                      <span>Share</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* Hero Cover Banner */}
+          {coverImage && (
+            <figure className="mb-10 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-950 shadow-sm">
+              <div className="aspect-[16/9] w-full overflow-hidden">
+                <img
+                  src={coverImage}
+                  alt={post.title}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </figure>
           )}
+
+          {/* Article Body */}
+          <article className="mb-14">{renderArticleMarkdown(post.content)}</article>
+
+          {/* Cross-promo App Studio Strip */}
+          <div className="mb-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-zinc-800 bg-zinc-950 p-6 text-white sm:p-7">
+            <div>
+              <span className="font-mono text-[10.5px] font-semibold tracking-wider text-emerald-400 uppercase">
+                {post.appName ? `Companion App · ${post.appName}` : 'Offline-First Studio'}
+              </span>
+              <h2 className="mt-1 font-heading text-xl font-bold text-white">
+                {post.appName
+                  ? `Try ${post.appName} on Android or in your browser`
+                  : 'Try the Android apps & free browser utilities'}
+              </h2>
+              <p className="mt-1 text-xs text-zinc-400">
+                No forced logins, zero cloud lock-in — built across Productivity, Finance &amp; Study.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to={post.toolSlug || '/tools'}
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-200 hover:border-zinc-500 hover:text-white"
+              >
+                <span>{post.toolLabel || 'Try Web Tools'}</span>
+              </Link>
+              {post.playUrl ? (
+                <a
+                  href={post.playUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-400"
+                >
+                  <span>Download {post.appName}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <Link
+                  to="/apps"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200"
+                >
+                  <span>Explore 11 Apps</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* Comments Section */}
+          <section className="border-t border-zinc-200 pt-10">
+            <h2 className="mb-6 flex items-center gap-2 font-heading text-2xl font-bold text-zinc-950">
+              <MessageSquare className="h-5 w-5 text-blue-600" />
+              <span>Discussion ({comments.length})</span>
+            </h2>
+
+            <form
+              onSubmit={handleCommentSubmit}
+              className="mb-8 rounded-3xl border border-zinc-200 bg-zinc-50/70 p-6"
+            >
+              <div className="space-y-3">
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  required
+                  value={commentName}
+                  onChange={(e) => setCommentName(e.target.value)}
+                  className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-950 outline-none focus:border-zinc-950"
+                />
+                <textarea
+                  placeholder="Share your thoughts or questions..."
+                  required
+                  rows={4}
+                  value={commentText}
+                  onChange={(e) => setCommentText(e.target.value)}
+                  className="w-full resize-y rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-950 outline-none focus:border-zinc-950"
+                />
+              </div>
+              <div className="mt-4 flex justify-end">
+                <button
+                  type="submit"
+                  disabled={submittingComment}
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-60"
+                >
+                  <span>{submittingComment ? 'Posting...' : 'Post Comment'}</span>
+                  {!submittingComment && <Send className="h-3.5 w-3.5" />}
+                </button>
+              </div>
+            </form>
+
+            <div className="flex flex-col gap-4">
+              {comments.length === 0 ? (
+                <p className="py-6 text-center text-sm text-zinc-500">
+                  No comments yet. Start the discussion!
+                </p>
+              ) : (
+                comments.map((c) => (
+                  <div
+                    key={c.id}
+                    className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-2xs"
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <div
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white uppercase"
+                        style={{ background: getAvatarColor(c.name) }}
+                      >
+                        {c.name ? c.name.charAt(0) : '?'}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="font-heading text-sm font-bold text-zinc-950">
+                            {c.name}
+                          </span>
+                          <span className="font-mono text-[11px] text-zinc-400">
+                            {new Date(c.created_at).toLocaleDateString(undefined, {
+                              month: 'short',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })}
+                          </span>
+                        </div>
+                        <p className="text-sm leading-relaxed whitespace-pre-wrap text-zinc-700">
+                          {c.message}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

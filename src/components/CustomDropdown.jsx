@@ -1,21 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Check } from 'lucide-react';
 
-export default function CustomDropdown({ options, value, onChange, style = {}, dropdownStyle = {} }) {
+export default function CustomDropdown({
+  options,
+  value,
+  onChange,
+  style = {},
+  dropdownStyle = {},
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Normalize options to always be an array of { value, label }
-  const normalizedOptions = options.map(opt => {
-    if (typeof opt === 'string') {
-      return { value: opt, label: opt };
-    }
-    return opt;
-  });
+  const normalizedOptions = options.map((opt) =>
+    typeof opt === 'string' ? { value: opt, label: opt } : opt
+  );
 
-  const selectedOption = normalizedOptions.find(opt => opt.value === value) || normalizedOptions[0];
+  const selectedOption =
+    normalizedOptions.find((opt) => opt.value === value) || normalizedOptions[0];
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -32,87 +34,46 @@ export default function CustomDropdown({ options, value, onChange, style = {}, d
   };
 
   return (
-    <div ref={dropdownRef} style={{ position: 'relative', width: '100%', ...style }}>
-      {/* Toggle Button */}
-      <div
-        onClick={() => setIsOpen(!isOpen)}
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '0.75rem 1rem',
-          border: '1px solid var(--border-color)',
-          backgroundColor: 'var(--bg-card)',
-          borderRadius: '8px',
-          color: 'var(--text-primary)',
-          cursor: 'pointer',
-          fontSize: '0.875rem',
-          userSelect: 'none',
-          transition: 'all 0.2s ease',
-          boxShadow: isOpen ? '0 0 0 2px rgba(99, 102, 241, 0.15)' : 'none',
-          borderColor: isOpen ? 'var(--primary)' : 'var(--border-color)'
-        }}
+    <div ref={dropdownRef} className="relative w-full" style={style}>
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className={`flex w-full items-center justify-between gap-2 rounded-xl border bg-white px-3.5 py-2.5 text-left text-sm font-medium text-zinc-950 transition-all outline-none select-none ${
+          isOpen
+            ? 'border-zinc-950 ring-2 ring-zinc-950/10'
+            : 'border-zinc-200 hover:border-zinc-400'
+        }`}
       >
-        <span>{selectedOption ? selectedOption.label : 'Select...'}</span>
-        <ChevronDown 
-          size={16} 
-          style={{ 
-            color: 'var(--text-secondary)',
-            transform: isOpen ? 'rotate(180deg)' : 'rotate(0)',
-            transition: 'transform 0.2s ease'
-          }} 
+        <span className="truncate">{selectedOption ? selectedOption.label : 'Select...'}</span>
+        <ChevronDown
+          size={15}
+          className={`shrink-0 text-zinc-500 transition-transform duration-150 ${
+            isOpen ? 'rotate-180 text-zinc-950' : ''
+          }`}
         />
-      </div>
+      </button>
 
-      {/* Options List Container */}
       {isOpen && (
         <div
-          style={{
-            position: 'absolute',
-            top: 'calc(100% + 4px)',
-            left: 0,
-            width: '100%',
-            backgroundColor: 'var(--bg-card)',
-            border: '1px solid var(--border-color)',
-            borderRadius: '8px',
-            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02)',
-            zIndex: 100,
-            maxHeight: '220px',
-            overflowY: 'auto',
-            padding: '4px',
-            ...dropdownStyle
-          }}
+          className="absolute top-[calc(100%+6px)] left-0 z-50 max-h-60 w-full min-w-[160px] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-xl"
+          style={dropdownStyle}
         >
-          {normalizedOptions.map(opt => {
+          {normalizedOptions.map((opt) => {
             const isSelected = opt.value === value;
             return (
-              <div
+              <button
+                type="button"
                 key={opt.value}
                 onClick={() => handleSelect(opt.value)}
-                style={{
-                  padding: '0.6rem 0.8rem',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  fontSize: '0.85rem',
-                  color: isSelected ? 'var(--primary)' : 'var(--text-primary)',
-                  backgroundColor: isSelected ? 'rgba(99, 102, 241, 0.06)' : 'transparent',
-                  fontWeight: isSelected ? '600' : '500',
-                  transition: 'background-color 0.15s ease',
-                  userSelect: 'none'
-                }}
-                onMouseEnter={(e) => {
-                  if (!isSelected) {
-                    e.currentTarget.style.backgroundColor = 'var(--bg-card-hover)';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isSelected) {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                  }
-                }}
+                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13.5px] transition-colors ${
+                  isSelected
+                    ? 'bg-zinc-950 font-semibold text-white'
+                    : 'font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950'
+                }`}
               >
-                {opt.label}
-              </div>
+                <span className="truncate">{opt.label}</span>
+                {isSelected && <Check size={13} className="shrink-0 text-emerald-400" />}
+              </button>
             );
           })}
         </div>
