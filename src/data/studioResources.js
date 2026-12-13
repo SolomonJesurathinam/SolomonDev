@@ -29,7 +29,7 @@ export const STUDIO_RESOURCES = [
 - [ ] Exact Storage / SAF scopes only (no unapproved MANAGE_EXTERNAL_STORAGE)
 
 ## 3. Monetization & Domain Compliance
-- [ ] Verify https://solomondev.pages.dev/app-ads.txt returns 200 OK
+- [ ] Verify https://solomonj.com/app-ads.txt returns 200 OK
 - [ ] Privacy URL points cleanly to /privacy?app=<app-id>
 
 ## 4. Offline Smoke Test (Real Device in Airplane Mode)

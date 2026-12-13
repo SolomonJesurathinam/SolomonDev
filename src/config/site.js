@@ -1,6 +1,5 @@
 // Single source of truth for canonicals, sitemap & brand metadata.
-// Switch SITE_URL to 'https://solomonj.com' once custom domain is bound on Cloudflare Pages.
-export const SITE_URL = 'https://solomondev.pages.dev';
+export const SITE_URL = 'https://solomonj.com';
 export const SITE_NAME = 'Solomon J';
 export const SITE_HANDLE = 'solomonj.com';
 export const AUTHOR_NAME = 'Solomon J';
