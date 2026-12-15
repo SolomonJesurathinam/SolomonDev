@@ -70,7 +70,28 @@ Breaking any rule below can silently break static SEO or trigger React hydration
 ## 4. Domain & Deployment Checklist
 
 - **Current Canonical Domain:** `SITE_URL = 'https://solomonj.com'` in [src/config/site.js](../src/config/site.js#L3) (matching [public/robots.txt](../public/robots.txt) and `dist/sitemap.xml`).
-- **Legacy Pages Host Cleanup (After AdMob Verification):** Keep `solomondev.pages.dev` active temporarily while Play Console review completes and AdMob verifies `https://solomonj.com/app-ads.txt`. Once AdMob shows `solomonj.com/app-ads.txt` verified, safely remove/retire `solomondev.pages.dev`. Meanwhile `www.solomonj.com` redirects (`301` preserving query strings) to `https://solomonj.com`.
+- **Legacy Pages Host Redirect (COMPLETED Dec 15, 2026 ✅):** AdMob verified `https://solomonj.com/app-ads.txt`, all 11 Play Store apps point to `https://solomonj.com` & `support@solomonj.com`, and a Cloudflare Account-level **Bulk Redirect (`301`)** permanently redirects `solomondev.pages.dev/*` → `https://solomonj.com/$1` (preserving paths & query strings), while `www.solomonj.com` redirects (`301`) to `https://solomonj.com`.
 - **Pre-Deploy Verification:** Always run `npm run verify` (and `npm run audit:chrome` when changing layout/SSR routes) before pushing to `main`, then verify `https://solomonj.com/sitemap.xml` inside Google Search Console.
 - **Optional Supabase Schema Upgrades:**
   - Server-side persistent blog views/comments can be turned on later via SQL in `AdminAnalyticsOverview.jsx` + toggling `SUPABASE_BLOG_COMMENTS_ENABLED` / `SUPABASE_BLOG_VIEWS_RPC_ENABLED` inside [src/config/site.js](../src/config/site.js).
+
+---
+
+## 5. Pending Website Polish & Audit Backlog (Logged Dec 14, 2026)
+
+Production build (`npm run verify` + `npm run audit:chrome` across 15 routes on 390px & 1440px) is green with 0 errors. Defer these non-blocking hygiene items to the next website maintenance pass:
+
+1. **Clean up legacy `solomondev.pages.dev` URLs & duplicate hero/body images in 2 Supabase blog posts:**
+   - Posts `jetpack-compose-performance-5-mistakes-killing-your-frame-rate` and `gemini-nano-on-android-building-truly-private-on-device-ai` still store `https://solomondev.pages.dev/blog/android_studio.png` and `https://solomondev.pages.dev/blog/gemini_ai_nano.png` in Supabase `blog_posts.content` (rewritten to local `.webp` at render time, so not broken, but serialized into `window.__SSR_DATA__` and rendered twice—once as hero cover and once inline). Remove the duplicate inline image markdown in Supabase.
+   - Update fallback seed copy `"SolomonDev portfolio"` -> `"Solomon J portfolio"` in [src/data/db.js](../src/data/db.js#L67).
+2. **ESLint & React 19 Hook Cleanup (`npm run lint` — 64 findings):**
+   - Remove unused `import React from 'react'` statements across JSX files.
+   - Fix React 19 hook rules: `react-hooks/refs` in `PuzzleArcadeTool.jsx` and `DailyFocusGridTool.jsx`, `react-hooks/immutability` (`fetchComments` declaration order) in `BlogPost.jsx`, and `react-hooks/set-state-in-effect` in `IpynbChartFrame.jsx`, `AppDetail.jsx`, `BugReports.jsx`, `FeatureRequests.jsx`, `DailyFocusGridTool.jsx`, and `TanglishBibleTool.jsx`.
+3. **Bundle Size & SSR Hygiene:**
+   - Code-split route/tool chunks to bring the main `dist/assets/index-*.js` (`574.67 kB` / `140.64 kB` gzip) under Vite's `500 kB` threshold for faster mobile Core Web Vitals.
+   - Eliminate the `Multiple GoTrueClient instances detected` warning during `prerender.js` SSR builds.
+4. **Post-AdMob Verification Domain Retirement — COMPLETED ✅ (`Dec 15, 2026`):**
+   - AdMob verified `https://solomonj.com/app-ads.txt`, all 11 Play Store apps updated to `https://solomonj.com` + `support@solomonj.com`, and Cloudflare Account-level Bulk Redirect (`301`) permanently redirects `solomondev.pages.dev/*` → `https://solomonj.com/$1`.
+5. **Admin Live Daily Installs & AdMob Telemetry via Supabase (Logged Dec 15, 2026 — Post-Course Reward Project):**
+   - Reuse the existing `ds:5` exact-download scraper & GitHub Actions cron from `C:\Users\solom\AG Projects\App Count` (`backend/src/services/scraper.js` + `scripts/dailyTracker.js` + `.github/workflows/daily-tracker.yml`) alongside the AdMob Reporting API (`today` + `yesterday` earnings/impressions).
+   - Upsert daily per-app snapshots (`exact_downloads`, `new_downloads`, `admob_earnings_usd`, `admob_impressions`, `ecpm`) into a private RLS-protected `daily_metrics` table in Supabase so `/admin/dashboard` displays single-day downloads & revenue per app automatically.
