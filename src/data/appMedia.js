@@ -146,7 +146,7 @@ export const APP_MEDIA = {
   'tanglish-bible': {
     displayCategory: 'Education',
     tagline: 'Romanized Tamil Bible, Widget & Audio TTS',
-    badge: 'v1.0.3 · 5.0★ · Widget',
+    badge: 'v1.1.0 · 5.0★ · Widget',
     accent: '#ca8a04',
     icon: '/images/apps/icons/tanglish-bible.webp',
     rawScreen: '/images/apps/screens/tanglish-bible-raw.webp',
@@ -163,7 +163,7 @@ export const APP_MEDIA = {
   zip: {
     displayCategory: 'Games',
     tagline: 'One-Stroke Number Path Logic Puzzle',
-    badge: 'v1.0.1 · 12×12 Mode',
+    badge: 'v1.1.0 · 12×12 Mode',
     accent: '#7c3aed',
     icon: '/images/apps/icons/zip.webp',
     rawScreen: '/images/apps/screens/zip-raw.webp',
@@ -180,7 +180,7 @@ export const APP_MEDIA = {
   wend: {
     displayCategory: 'Games',
     tagline: 'Serpentine Word Path Brain Puzzle',
-    badge: 'v1.0.1 · 100 Levels',
+    badge: 'v1.0.2 · 100 Levels',
     accent: '#ea580c',
     icon: '/images/apps/icons/wend.webp',
     rawScreen: '/images/apps/screens/wend-raw.webp',

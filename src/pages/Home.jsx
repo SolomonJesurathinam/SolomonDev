@@ -78,7 +78,7 @@ export default function Home() {
   usePageMeta({
     title: 'Solomon J — Android Apps & Web Tools',
     description:
-      'Android app studio of Solomon J — 11 fast, offline-first utility, finance, and quiz apps (233K+ downloads) plus free browser tools with zero uploads.',
+      'Android app studio of Solomon J — 11 fast, offline-first utility, finance, and quiz apps (234K+ downloads) plus free browser tools with zero uploads.',
     path: '/',
   });
 
@@ -178,7 +178,7 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="text-xs leading-snug text-zinc-600">
-                  <strong className="font-semibold text-zinc-950">233K+ downloads</strong> across 11 live Play Store apps
+                  <strong className="font-semibold text-zinc-950">234K+ downloads</strong> across 11 live Play Store apps
                   <span className="block font-mono text-[11px] text-zinc-500">
                     44K+ active devices · 5.0★ rated apps · Zero mandatory logins
                   </span>
@@ -402,7 +402,7 @@ export default function Home() {
                 03 / Privacy &amp; User Promise
               </p>
               <h2 className="mt-1.5 font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Why 233K+ users trust these apps
+                Why 234K+ users trust these apps
               </h2>
             </div>
             <Link
@@ -779,7 +779,7 @@ export default function Home() {
                 <strong className="font-mono text-zinc-950">5.0</strong>
               </span>
               <span className="h-3.5 w-px bg-zinc-300" aria-hidden="true" />
-              <span>Verified 5★ Google Play reviews · 233K+ installs</span>
+              <span>Verified 5★ Google Play reviews · 234K+ installs</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
             </a>
           </div>

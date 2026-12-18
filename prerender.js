@@ -53,6 +53,14 @@ function escapeAttr(str) {
   return String(str || '').replace(/"/g, '&quot;');
 }
 
+// Cloudflare Pages serves directory index.html routes with trailing slashes (308 from non-slash).
+// Keeping canonical, og:url, JSON-LD, and sitemap.xml trailing-slash avoids Google Search Console
+// "Page with redirect" warnings on every subpage.
+function toCanonicalUrl(routeUrl) {
+  const clean = String(routeUrl || '/').startsWith('/') ? String(routeUrl || '/') : `/${routeUrl}`;
+  return clean === '/' ? `${SITE_URL}/` : `${SITE_URL}${clean.replace(/\/+$/, '')}/`;
+}
+
 // Fetch env variables for Supabase
 let supabaseUrl = '';
 let supabaseAnonKey = '';
@@ -198,7 +206,7 @@ async function runPrerender() {
       url: '/',
       name: 'Home',
       title: 'Solomon J — Android Apps & Web Tools',
-      desc: 'Android app studio of Solomon J — 11 fast, offline-first utility, finance, and quiz apps with 233K+ downloads plus free browser utilities.',
+      desc: 'Android app studio of Solomon J — 11 fast, offline-first utility, finance, and quiz apps with 234K+ downloads plus free browser utilities.',
     },
     {
       url: '/apps',
@@ -288,7 +296,7 @@ async function runPrerender() {
   const seoErrors = [];
 
   for (const route of routes) {
-    const fullUrl = `${SITE_URL}${route.url}`;
+    const fullUrl = toCanonicalUrl(route.url);
     let htmlContent;
     try {
       htmlContent = render(route.url, { blogPosts: combinedBlogs });
@@ -370,7 +378,7 @@ async function runPrerender() {
         '@type': 'Person',
         name: 'Solomon J',
         jobTitle: 'Independent Android & QA Engineer',
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         sameAs: [GITHUB_URL, PLAY_STORE_DEV_URL],
       },
     ];
@@ -386,7 +394,7 @@ async function runPrerender() {
           '@type': 'ListItem',
           position: 2,
           name: parentSegment[0].charAt(0).toUpperCase() + parentSegment[0].slice(1),
-          item: `${SITE_URL}${parentUrl}`,
+          item: toCanonicalUrl(parentUrl),
         });
         crumbs.push({ '@type': 'ListItem', position: 3, name: route.name, item: fullUrl });
       } else {
@@ -505,10 +513,10 @@ async function runPrerender() {
     fs.writeFileSync(path.resolve(targetFolder, 'index.html'), outputHtml, 'utf-8');
   }
 
-  // Generate dist/sitemap.xml
+  // Generate dist/sitemap.xml (trailing-slash URLs matching Cloudflare Pages 200 OK endpoints)
   const today = new Date().toISOString().split('T')[0];
   const sitemapItems = routes.map((r) => {
-    const loc = `${SITE_URL}${r.url === '/' ? '/' : r.url}`;
+    const loc = toCanonicalUrl(r.url);
     const priority =
       r.url === '/'
         ? '1.0'

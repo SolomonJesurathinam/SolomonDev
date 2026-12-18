@@ -1,5 +1,70 @@
 export const STUDIO_CHANGELOGS = [
   {
+    id: 'cl-tanglish-bible-1-1-0',
+    app_id: 'tanglish-bible',
+    version: '1.1.0',
+    buildCode: 5,
+    release_date: '2026-12-15',
+    apps: { name: 'Tanglish Bible' },
+    added: [
+      'Added Google UMP GDPR & US State privacy consent controls in Settings while keeping Home, Scripture, Search & Saved 100% ad-free',
+      'Added subtle Tanglish Bible branding & direct Play Store links across Verse Card, WhatsApp text, and Verse-of-the-Day shares',
+      'Expanded Google Play localized store listings across 6 international Tamil diaspora markets (UK, Canada, Australia, Singapore, Malaysia & Tamil India)',
+    ],
+    improved: [
+      'Enabled R8 shrinking with full AppWidget ProGuard rules & verified all 22 automated widget/service checks',
+      'Updated Privacy Policy & Support links to solomonj.com plus added gentle milestone in-app review prompts',
+    ],
+    fixed: [
+      'Fixed Light Mode contrast bugs across Bible Journey milestones so all 15 chapter numbers and labels stay crisp',
+    ],
+    removed: [],
+  },
+  {
+    id: 'cl-zip-1-1-0',
+    app_id: 'zip',
+    version: '1.1.0',
+    buildCode: 3,
+    release_date: '2026-12-14',
+    apps: { name: 'Zip' },
+    added: [
+      'Added Google UMP GDPR & US State privacy consent with Settings Ad Privacy controls',
+      'Added AdMob + Unity Ads bidding mediation, on-demand Rewarded hints, and Home/Level-Select adaptive banners',
+      'Added in-app review prompts on milestone victories & direct Wend word-puzzle discovery in Settings',
+    ],
+    improved: [
+      'Removed artificial 2-second splash delay for instant puzzle startup and enabled R8 release shrinking',
+      'Balanced starter booster inventory (3 hints) and updated Privacy/Support links to solomonj.com',
+    ],
+    fixed: [
+      'Eliminated background rewarded-ad preloading leaks and removed debug test-unit fallback in production',
+      'Fixed smooth progression from Hard Level 50 into Impossible 12×12 mode and ensured singleTop launch stability',
+    ],
+    removed: [],
+  },
+  {
+    id: 'cl-wend-1-0-2',
+    app_id: 'wend',
+    version: '1.0.2',
+    buildCode: 3,
+    release_date: '2026-12-14',
+    apps: { name: 'Wend' },
+    added: [
+      'Added Google UMP GDPR & US State privacy consent plus AdMob + Unity Ads bidding mediation',
+      'Added a single slim Adaptive Banner on the Campaign Map only — keeping Home and Gameplay 100% ad-free',
+      'Added milestone in-app review prompts, Play Store share links, and Zip puzzle discovery in Settings',
+    ],
+    improved: [
+      'Removed 2.4-second splash delay and blocking dictionary load on startup for instant launch',
+      'Enabled R8 release shrinking, dynamic PackageInfo versioning, and passed all 111 automated tests',
+    ],
+    fixed: [
+      'Fixed a critical silent coin-balance reset bug (energy == 20 || >= 500) so earned coins persist reliably',
+      'Eliminated eager rewarded-ad preloading on startup and dismissal so rewarded hints load strictly on demand',
+    ],
+    removed: [],
+  },
+  {
     id: 'cl-ipynb-viewer-pro-3-0',
     app_id: 'ipynb-viewer-pro',
     version: '3.0',

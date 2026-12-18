@@ -9,7 +9,7 @@ export const apps = [
     version: "3.0",
     versionCode: 22,
     lastUpdated: "2026-12-11",
-    installsLabel: "225K+ installs",
+    installsLabel: "226K+ installs",
     activeLabel: "40.8K+ active",
     shortDesc: "Offline-first Jupyter Notebook (.ipynb) & data science studio with Native rendering, 2D/3D Plotly charts, folder sync, and Dark/Light PDF exports.",
     longDesc: `Ipynb Viewer 3.0 is a fast, offline-first Jupyter Notebook (.ipynb) and data science viewer for developers, researchers, and students on Android.
@@ -209,7 +209,7 @@ For support, privacy inquiries, or data deletion requests regarding Ipynb Viewer
     version: "1.4",
     versionCode: 5,
     lastUpdated: "2026-07-10",
-    installsLabel: "197+ installs",
+    installsLabel: "200+ installs",
     activeLabel: "Offline AI",
     shortDesc: "Offline PDF companion with powerful tools (merge, split, protect, compress) and smart organization.",
     longDesc: `PDFolio is your ultimate offline PDF companion, combining powerful tools and smart organization in one sleek app. Designed to be fast, lightweight, and private, PDFolio gives you everything you need to view, create, edit, and manage your PDF documents with ease.
@@ -250,7 +250,7 @@ For questions regarding the PDF reader, contact: **${SUPPORT_EMAIL}**
     version: "1.4.1",
     versionCode: 9,
     lastUpdated: "2026-12-08",
-    installsLabel: "1K+ installs",
+    installsLabel: "1.1K+ installs",
     activeLabel: "Loan + Peer Ledger",
     shortDesc: "Track bank EMIs & money lent to friends. Smart loan calculator, payoff plans, Debt-to-Income checks & 9 AM alerts.",
     longDesc: `EMI Buddy v1.4.1 is your private offline financial assistant for loans and personal peer lending. Calculate Equated Monthly Installments (EMIs) across home, auto, and personal loans in seconds, compare payoff accelerators side-by-side, and keep your borrowing healthy with Debt-to-Income (DTI) checks.
@@ -339,7 +339,7 @@ For inquiries: **${SUPPORT_EMAIL}**
     version: "3.0.0",
     versionCode: 4,
     lastUpdated: "2026-12-04",
-    installsLabel: "1.3K+ installs",
+    installsLabel: "1.4K+ installs",
     activeLabel: "5.0★ · 3,650 Qs",
     shortDesc: "3,650+ verified Tamil GK questions across 12 TNPSC topics, all 1,330 Thirukkurals, and 6 offline 3D arcade games.",
     longDesc: `Tamil Quiz v3.0.0 is a completely rebuilt Flutter 3D offline general knowledge and TNPSC exam companion in Tamil.
@@ -461,15 +461,15 @@ If you have questions, please reach out to: **${SUPPORT_EMAIL}**
     name: "Tanglish Bible",
     packageId: "com.solomonj.tanglishbible.tanglish_bible",
     category: "Education",
-    version: "1.0.3",
-    versionCode: 4,
-    lastUpdated: "2026-09-06",
-    installsLabel: "450+ installs",
-    activeLabel: "360+ active · 5.0★",
+    version: "1.1.0",
+    versionCode: 5,
+    lastUpdated: "2026-12-15",
+    installsLabel: "500+ installs",
+    activeLabel: "390+ active · 5.0★",
     shortDesc: "Read the Bible in Roman Tamil (Tanglish), Tamil & English offline with Audio TTS, Home Widget & WhatsApp Verse Cards.",
-    longDesc: `Tanglish Bible v1.0.3 is a fast, offline-first Roman Tamil (Tanglish), Tamil, and English Bible built for readers who understand Tamil naturally but prefer Latin/Romanized script.
+    longDesc: `Tanglish Bible v1.1.0 is a fast, offline-first Roman Tamil (Tanglish), Tamil, and English Bible built for readers who understand Tamil naturally but prefer Latin/Romanized script—with 100% ad-free scripture reading across Home, Reader, Search, and Saved views.
 
-Includes a customizable Home Screen Verse-of-the-Day Widget Studio, WhatsApp Status Verse Card Maker, Reading Journey streaks, Audio Text-to-Speech (TTS), full-text chapter search across all 66 books, and local DB Backup & Restore.`,
+Includes a customizable Home Screen Verse-of-the-Day Widget Studio, WhatsApp Status Verse Card Maker, Reading Journey streaks with crisp Light & Dark contrast, Audio Text-to-Speech (TTS), full-text chapter search across all 66 books, Google UMP privacy controls, and local DB Backup & Restore.`,
     features: [
       "Complete 66 Books Offline in Roman Tamil (Tanglish), தமிழ் & English",
       "Home Screen Verse Widget Studio with custom wallpapers, darkness slider & quick language toggle",
@@ -519,15 +519,15 @@ If you have questions, please reach out to: **${SUPPORT_EMAIL}**
     name: "Zip",
     packageId: "com.solomonj.zipgame",
     category: "Games",
-    version: "1.0.1",
-    versionCode: 2,
-    lastUpdated: "2026-08-30",
-    installsLabel: "430+ installs",
-    activeLabel: "200+ active",
+    version: "1.1.0",
+    versionCode: 3,
+    lastUpdated: "2026-12-14",
+    installsLabel: "440+ installs",
+    activeLabel: "205+ active",
     shortDesc: "Connect numbers in a single continuous stroke! 150+ Hamiltonian puzzles, Impossible 12×12 mode, 10 3D skins & Boosters.",
-    longDesc: `Zip v1.0.1 is a tactile one-line Hamiltonian path puzzle game where you connect numbered checkpoints in exact sequence while filling every open tile on the board.
+    longDesc: `Zip v1.1.0 is a tactile one-line Hamiltonian path puzzle game where you connect numbered checkpoints in exact sequence while filling every open tile on the board.
 
-Progress through 150+ crafted levels up to Impossible 12×12 challenges, customize grid sizes in the Playground Lab, equip strategic Boosters (Magnet, Freeze, X-Ray), unlock 10 3D board skins, and share solved grids to WhatsApp—all stored locally offline.`,
+Now with instant launch startup, smooth progression from Hard Level 50 into Impossible 12×12 challenges, a Playground Lab for custom boards, strategic Boosters (Magnet, Freeze, X-Ray), 10 3D board skins, Google UMP privacy controls, and offline progress stored privately on device.`,
     features: [
       "150+ Solvable Hamiltonian Path Levels scaling from 5×5 to Impossible 12×12 mode",
       "Playground Lab: Generate custom solvable boards up to 12×12 anytime",
@@ -580,15 +580,15 @@ If you have any questions or concerns regarding this Privacy Policy or data prac
     name: "Wend",
     packageId: "com.solomonj.wend",
     category: "Games",
-    version: "1.0.1",
-    versionCode: 2,
-    lastUpdated: "2026-11-16",
+    version: "1.0.2",
+    versionCode: 3,
+    lastUpdated: "2026-12-14",
     installsLabel: "Zen Word Puzzle",
     activeLabel: "100 Campaign Levels",
     shortDesc: "A minimalist word path puzzle game. Connect letters along tactile winding paths, navigate maze obstacles, and solve brain-teasing levels.",
-    longDesc: `Wend is an engaging word path puzzle and brain game designed for casual players and word puzzle enthusiasts alike. Your goal is to trace letter paths across grid boards, navigate around central obstacle walls, and discover hidden words to solve each handcrafted challenge.
+    longDesc: `Wend v1.0.2 is an engaging word path puzzle and brain game designed for casual players and word puzzle enthusiasts alike. Trace letter paths across grid boards, navigate around central obstacle walls, and discover hidden words with instant launch startup and 100% ad-free puzzle gameplay.
 
-Featuring clean tactile visuals, gentle haptic vibration feedback, 100 progressive campaign levels across 4 chapters, daily puzzle challenges, and strategic booster powers (Spark, Scan, Reveal), Wend stores all of your progress, stars, and coin balances strictly locally on your device for a 100% private, offline-first experience.`,
+Featuring clean tactile visuals, gentle haptic vibration feedback, 100 progressive campaign levels across 4 chapters, daily puzzle challenges, strategic booster powers (Spark, Scan, Reveal), and Google UMP privacy controls, Wend stores all of your progress, stars, and coin balances strictly locally on your device.`,
     features: [
       "Tactile Word Paths: Drag and connect adjacent letter tiles to discover hidden words",
       "100 Handcrafted Campaign Levels: Progress through Apprentice, Decryption, Master, and Grandmaster chapters",

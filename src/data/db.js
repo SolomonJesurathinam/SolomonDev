@@ -64,7 +64,7 @@ val interpreter = Interpreter(model, options)
 interpreter.run(inputBuffer, outputBuffer)
 \`\`\`
 
-By utilizing hardware acceleration (NNAPI or GPU delegates), on-device models perform efficiently without draining battery life. We are using these patterns across the SolomonDev portfolio, particularly in our offline-first tools.`,
+By utilizing hardware acceleration (NNAPI or GPU delegates), on-device models perform efficiently without draining battery life. We are using these patterns across the Solomon J portfolio, particularly in our offline-first tools.`,
           reading_time: 5,
           likes: 24,
           views: 142,

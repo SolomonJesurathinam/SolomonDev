@@ -33,7 +33,8 @@ export function usePageMeta({
 }) {
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+    const cleanPath = path.startsWith('/') ? path : `/${path}`;
+    const normalizedPath = cleanPath === '/' ? '/' : `${cleanPath.replace(/\/+$/, '')}/`;
     const fullUrl = `${SITE_URL}${normalizedPath}`;
 
     if (title) document.title = title;

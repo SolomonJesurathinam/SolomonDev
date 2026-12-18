@@ -81,8 +81,14 @@ for (const img of imgFiles) {
 
 // 3. Parse dist/sitemap.xml routes and audit every prerendered HTML document
 const sitemapXml = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
-const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => {
-  const parsed = new URL(m[1].trim());
+const rawSitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+for (const rawLoc of rawSitemapLocs) {
+  if (!rawLoc.endsWith('/')) {
+    errors.push(`Sitemap URL missing trailing slash (causes Cloudflare Pages 308 redirect): ${rawLoc}`);
+  }
+}
+const sitemapLocs = rawSitemapLocs.map((rawLoc) => {
+  const parsed = new URL(rawLoc);
   return parsed.pathname.length > 1 && parsed.pathname.endsWith('/')
     ? parsed.pathname.slice(0, -1)
     : parsed.pathname;
@@ -131,9 +137,14 @@ for (const loc of sitemapLocs) {
   }
 
   const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1] || '';
-  const expectedCanonical = `${SITE_URL}${loc === '/' ? '/' : loc}`;
+  const expectedCanonical = `${SITE_URL}${loc === '/' ? '/' : `${loc}/`}`;
   if (canonical !== expectedCanonical) {
     errors.push(`Canonical mismatch on ${loc}: got "${canonical}", expected "${expectedCanonical}"`);
+  }
+
+  const ogUrl = html.match(/<meta\b[^>]*property="og:url"[^>]*content="([^"]+)"/i)?.[1] || '';
+  if (ogUrl !== expectedCanonical) {
+    errors.push(`og:url mismatch on ${loc}: got "${ogUrl}", expected "${expectedCanonical}"`);
   }
 
   const ogImg = html.match(/<meta\b[^>]*property="og:image"[^>]*content="([^"]+)"/i)?.[1] || '';

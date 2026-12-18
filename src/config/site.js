@@ -10,7 +10,7 @@ export const PLAY_STORE_DEV_URL = 'https://play.google.com/store/apps/developer?
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-solomonj.png`;
 
 export const PORTFOLIO_METRICS = [
-  { value: '233K+', label: 'Play Store downloads', accent: 'text-blue-600' },
+  { value: '234K+', label: 'Play Store downloads', accent: 'text-blue-600' },
   { value: '44K+', label: 'Active Android devices', accent: 'text-orange-600' },
   { value: '11', label: 'Published Android apps', accent: 'text-emerald-600' },
   { value: '5.0★', label: 'Rated across utility & quiz apps', accent: 'text-amber-600' },

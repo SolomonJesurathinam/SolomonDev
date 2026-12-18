@@ -58,8 +58,9 @@ Breaking any rule below can silently break static SEO or trigger React hydration
 3. **Heading Hierarchy & Single `<h1>`:**
    - Every public page must render **exactly one `<h1>`** and must not skip heading levels (`<h1>` -> `<h2>` -> `<h3>`).
    - Markdown articles in [blogMarkdown.jsx](../src/utils/blogMarkdown.jsx) automatically render `### ` lines as `<h2>` if the article contains no explicit `## ` heading.
-4. **Zero Orphan Sitemap Routes:**
+4. **Zero Orphan Sitemap Routes & Trailing-Slash Canonicals (Cloudflare Pages):**
    - Every route written into `dist/sitemap.xml` must have at least 1 in-app `<Link>` inside prerendered HTML. Shared sub-pages (`/changelogs`, `/roadmap`, `/features`, `/bugs`, `/resources`, `/privacy`, `/contact`) live cleanly in [Footer.jsx](../src/components/Footer.jsx), while dual-app tools (`Zip` + `Wend`) use `secondaryAppId` / `secondaryAppName` in [ToolShell.jsx](../src/components/ToolShell.jsx).
+   - Because Cloudflare Pages serves directory `index.html` routes with trailing slashes (`308` redirect from non-slash), `prerender.js` (`toCanonicalUrl()`), `usePageMeta.js`, and `scripts/audit-dist.mjs` enforce trailing-slash URLs (`https://solomonj.com/<route>/`) across `sitemap.xml`, `<link rel="canonical">`, `og:url`, and JSON-LD.
 5. **Preserve Protected Compliance Assets:**
    - `public/app-ads.txt` (Google AdMob `pub-1715775523919691` + Unity Ads `148993340`)
    - `public/google3f727a4ee007d4cb.html` (Search Console ownership verification)
