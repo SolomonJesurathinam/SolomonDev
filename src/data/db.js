@@ -705,3 +705,27 @@ export const deleteResource = async (id) => {
   const { error } = await supabase.from('resources').delete().eq('id', id);
   return { error };
 };
+
+// 17. Fetch Private Daily Telemetry Metrics (Admin RLS-protected)
+export const getDailyMetrics = async (days = 45) => {
+  const since = new Date();
+  since.setUTCDate(since.getUTCDate() - days);
+  const sinceStr = since.toISOString().slice(0, 10);
+
+  const { data, error } = await supabase
+    .from('app_daily_metrics')
+    .select('*')
+    .gte('metric_date', sinceStr)
+    .order('metric_date', { ascending: true });
+  return { data: data || [], error };
+};
+
+// 18. Fetch Recent Telemetry Sync Runs (Admin RLS-protected)
+export const getTelemetrySyncRuns = async (limit = 10) => {
+  const { data, error } = await supabase
+    .from('telemetry_sync_runs')
+    .select('*')
+    .order('ran_at', { ascending: false })
+    .limit(limit);
+  return { data: data || [], error };
+};

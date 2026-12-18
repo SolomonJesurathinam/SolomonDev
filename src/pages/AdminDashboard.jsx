@@ -23,6 +23,7 @@ import {
   AlertCircle,
   ExternalLink,
   Rocket,
+  TrendingUp,
 } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import {
@@ -48,6 +49,8 @@ import {
   addResource,
   updateResource,
   deleteResource,
+  getDailyMetrics,
+  getTelemetrySyncRuns,
 } from '../data/db';
 import { APP_GUIDES } from '../data/appGuides';
 import { STUDIO_CHANGELOGS } from '../data/studioChangelogs';
@@ -59,6 +62,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { renderArticleMarkdown } from '../utils/blogMarkdown';
 import CustomDropdown from '../components/CustomDropdown';
 import AdminAnalyticsOverview from '../components/admin/AdminAnalyticsOverview';
+import AdminLiveMetrics from '../components/admin/AdminLiveMetrics';
 
 const FEATURE_STATUSES = ['All', 'Under Review', 'Planned', 'In Progress', 'Released', 'Rejected'];
 const BUG_STATUSES = ['All', 'Open', 'Investigating', 'Fixed', 'Closed'];
@@ -83,7 +87,7 @@ const inputCls =
 
 export default function AdminDashboard() {
   const [session, setSession] = useState(null);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState('metrics');
   const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState(null);
@@ -98,6 +102,8 @@ export default function AdminDashboard() {
   const [changelogs, setChangelogs] = useState([]);
   const [messages, setMessages] = useState([]);
   const [resources, setResources] = useState([]);
+  const [dailyMetrics, setDailyMetrics] = useState([]);
+  const [syncRuns, setSyncRuns] = useState([]);
 
   // Filters & Search
   const [featureFilter, setFeatureFilter] = useState('All');
@@ -161,6 +167,8 @@ export default function AdminDashboard() {
         logsData,
         msgResult,
         resData,
+        metricsRes,
+        runsRes,
       ] = await Promise.all([
         getBlogs(true),
         getFeatureRequests(),
@@ -169,6 +177,8 @@ export default function AdminDashboard() {
         getChangelogs('', false),
         getContactMessages(),
         getResources(),
+        getDailyMetrics(45),
+        getTelemetrySyncRuns(10),
       ]);
 
       setBlogs(blogData || []);
@@ -178,6 +188,8 @@ export default function AdminDashboard() {
       setChangelogs(logsData || []);
       setMessages(msgResult?.data || []);
       setResources(resData || []);
+      setDailyMetrics(metricsRes?.data || []);
+      setSyncRuns(runsRes?.data || []);
 
       if (appData?.length > 0) {
         setChangeApp((prev) => prev || appData[0].id);
@@ -530,6 +542,7 @@ export default function AdminDashboard() {
   );
 
   const navItems = [
+    { id: 'metrics', label: 'Live Metrics', icon: TrendingUp, count: null },
     { id: 'overview', label: 'Analytics & Ops', icon: BarChart3, count: null },
     {
       id: 'bugs',
@@ -699,6 +712,17 @@ export default function AdminDashboard() {
               </div>
             ) : (
               <>
+                {/* 0. LIVE PLAY + ADMOB + UNITY METRICS */}
+                {activeTab === 'metrics' && (
+                  <AdminLiveMetrics
+                    metrics={dailyMetrics}
+                    syncRuns={syncRuns}
+                    apps={apps}
+                    loading={loading}
+                    onRefresh={loadDashboardData}
+                  />
+                )}
+
                 {/* 1. ANALYTICS & OVERVIEW */}
                 {activeTab === 'overview' && (
                   <AdminAnalyticsOverview
